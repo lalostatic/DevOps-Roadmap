@@ -1,4 +1,4 @@
-# DevOps Roadmap 2026
+# DevOps Roadmap
 
 Curso abierto en español, generado con **Python** y publicado como sitio estático para **GitHub Pages**.
 
