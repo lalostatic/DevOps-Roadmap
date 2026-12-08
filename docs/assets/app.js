@@ -1,24 +1,115 @@
 const STORE_KEY = "devops-roadmap-2026";
 const SOUND_KEY = STORE_KEY + "-sound";
+const LAB_WEEK_IDS = new Set(["01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13"]);
+const LAB_ID_BY_WEEK = {
+  "01": "git",
+  "02": "code",
+  "03": "linux",
+  "04": "network",
+  "05": "server",
+  "06": "containers",
+  "07": "orchestration",
+  "08": "iac",
+  "09": "cicd",
+  "10": "observability",
+  "11": "cloud",
+  "12": "workflow",
+  "13": "devsecops",
+};
+const REVIEW_INTERVAL_DAYS = [1, 3, 7, 14, 30];
+const LAB_SKILLS = {
+  "01": "Historial Git y ramas",
+  "02": "Automatización JavaScript y pruebas",
+  "03": "Linux, VFS y scripting",
+  "04": "DNS, firewall y TLS",
+  "05": "Reverse proxy y operación de servidores",
+  "06": "Dockerfile seguro y eficiente",
+  "07": "Probes y recursos de Kubernetes",
+  "08": "Plan y gestión de drift IaC",
+  "09": "Pipeline CI/CD y secretos",
+  "10": "Diagnóstico con métricas y logs",
+  "11": "IAM, red y cifrado Cloud",
+  "12": "WIP, revisión y Definition of Done",
+  "13": "Auditoría DevSecOps",
+};
+
+const REVIEW_CONCEPTS = {
+  "git:command": ["Grafo Git", "¿Qué debe tener el commit final para conservar ambas historias?", "Un commit de merge con dos padres; usa `git merge --no-ff` si Git haría fast-forward.", "semana-01.html#laboratorio"],
+  "git:optimization": ["Optimizar Git", "¿Cómo integras una rama con cuatro acciones o menos?", "Crea la rama, confirma el cambio, vuelve a main y fusiona con --no-ff.", "semana-01.html#laboratorio"],
+  "code:worker": ["Web Worker", "¿Por qué las pruebas del script corren en un worker?", "El cálculo queda fuera del hilo de UI y se puede detener si excede el tiempo límite.", "semana-02.html#laboratorio"],
+  "code:runtime": ["Automatización JS", "¿Qué estructura devuelve findDown?", "Una lista con los nombres de servidores cuyo status es down.", "semana-02.html#laboratorio"],
+  "code:timeout": ["Límite de ejecución", "¿Qué hacer ante un script que excede el tiempo?", "Detener el worker y acotar el trabajo para que no bloquee la interfaz.", "semana-02.html#laboratorio"],
+  "code:assertion": ["Pruebas unitarias", "¿Qué compara una aserción de automatización?", "El resultado de la función con el valor esperado para entradas conocidas.", "semana-02.html#laboratorio"],
+  "code:syntax": ["Sintaxis JS", "¿Cómo diagnosticar un error de parseo?", "Revisa llaves, paréntesis y la forma de la función antes de ejecutar el test.", "semana-02.html#laboratorio"],
+  "linux:command": ["Shell Linux", "¿Cómo guardas solo errores de un log en otro archivo?", "`cat archivo.log | grep ERROR > /tmp/errores.txt`.", "semana-03.html#laboratorio"],
+  "network:dns": ["DNS", "¿Qué revisar primero si el nombre resuelve a una IP antigua?", "El registro DNS y el TTL; confirma que el destino coincide con el servicio actual.", "semana-04.html#laboratorio"],
+  "network:firewall": ["Firewall", "¿Qué regla mínima permite HTTPS?", "Permitir el puerto 443 al destino requerido, no abrir todos los puertos.", "semana-04.html#laboratorio"],
+  "network:tls": ["TLS", "¿Qué condiciones debe cumplir el certificado?", "Debe estar vigente y su SAN/CN debe coincidir con el hostname solicitado.", "semana-04.html#laboratorio"],
+  "server:proxy": ["Reverse proxy", "¿Qué origina un 502 con upstream connection refused?", "El proxy llega al host pero el backend está detenido o escucha en otro puerto.", "semana-05.html#laboratorio"],
+  "server:host": ["Headers HTTP", "¿Por qué preservar el header Host?", "El backend puede usarlo para enrutar o validar el hostname original.", "semana-05.html#laboratorio"],
+  "server:app": ["Salud del servidor", "¿Qué confirma que el flujo volvió a la app?", "El backend escucha en su puerto y el proxy recibe una respuesta HTTP 200.", "semana-05.html#laboratorio"],
+  "containers:base": ["Dockerfile", "¿Por qué fijar una imagen base ligera?", "Evita cambios impredecibles de latest y reduce superficie/tamaño de la imagen.", "semana-06.html#laboratorio"],
+  "containers:copy": ["Ownership del contenedor", "¿Cómo evitas copiar archivos como root?", "Usa `COPY --chown=usuario:grupo` en el Dockerfile.", "semana-06.html#laboratorio"],
+  "containers:user": ["Usuario no-root", "¿Qué instrucción evita ejecutar la app como root?", "Define `USER` con una cuenta sin privilegios antes del CMD.", "semana-06.html#laboratorio"],
+  "containers:layers": ["Capas Docker", "¿Cómo reduces capas innecesarias?", "Combina operaciones relacionadas en un RUN y conserva instrucciones claras.", "semana-06.html#laboratorio"],
+  "orchestration:replicas": ["Kubernetes", "¿Dónde declaras el número deseado de pods?", "En `spec.replicas` del Deployment.", "semana-07.html#laboratorio"],
+  "orchestration:request": ["Recursos Kubernetes", "¿Qué representa memory request?", "La memoria que el scheduler reserva como base para ubicar el contenedor.", "semana-07.html#laboratorio"],
+  "orchestration:limit": ["OOMKilled", "¿Qué indica un memory limit demasiado bajo?", "El kernel puede terminar el contenedor por OOM; ajusta límites según consumo medido.", "semana-07.html#laboratorio"],
+  "orchestration:readiness": ["Readiness probe", "¿Qué controla readinessProbe?", "Si el pod recibe tráfico; no equivale a liveness ni reinicia por sí sola.", "semana-07.html#laboratorio"],
+  "iac:plan-invalid": ["Terraform plan", "¿Qué haces antes de aplicar infraestructura?", "Valida la configuración y revisa el diff completo del plan.", "semana-08.html#laboratorio"],
+  "iac:no-drift": ["IaC drift", "¿Qué significa un plan sin drift?", "El estado real ya coincide con lo deseado; un apply no debería mutar recursos.", "semana-08.html#laboratorio"],
+  "iac:apply-without-plan": ["IaC apply", "¿Por qué revisar el plan antes de apply?", "Plan muestra los cambios; apply muta recursos y debe seguir a una revisión.", "semana-08.html#laboratorio"],
+  "cicd:lint": ["Pipeline · lint", "¿Qué valida lint antes de construir?", "Formato y reglas estáticas para fallar pronto con feedback claro.", "semana-09.html#laboratorio"],
+  "cicd:build": ["Pipeline · build", "¿Qué debe producir build?", "Un artefacto reproducible que después se prueba y despliega.", "semana-09.html#laboratorio"],
+  "cicd:test": ["Pipeline · test", "¿Por qué test precede a deploy?", "Evita publicar un cambio que no cumple las pruebas automáticas.", "semana-09.html#laboratorio"],
+  "cicd:deploy": ["Secretos en CI", "¿Cómo pasa un token a un job de CI?", "Como secreto del entorno/CI; nunca hardcodeado en el YAML.", "semana-09.html#laboratorio"],
+  "observability:diagnosis": ["Observabilidad", "¿Qué aporta correlacionar métricas y logs?", "Las métricas detectan el síntoma; los logs ayudan a localizar la causa.", "semana-10.html#laboratorio"],
+  "observability:service": ["Latencia p99", "¿Cómo identificar el servicio causante del p99 alto?", "Cruza el dashboard por servicio y confirma con trazas o logs.", "semana-10.html#laboratorio"],
+  "observability:evidence": ["Diagnóstico con evidencia", "¿Por qué inspeccionar antes de mitigar?", "Una señal concreta evita cambios a ciegas y ayuda a elegir una mitigación causal.", "semana-10.html#laboratorio"],
+  "observability:mitigation": ["Pool de conexiones", "¿Qué indica `db_pool exhausted`?", "La app agota conexiones disponibles; valida límites y amplía el pool con criterio.", "semana-10.html#laboratorio"],
+  "cloud:plan-invalid": ["Cloud drift", "¿Qué revisar antes de aplicar un plan cloud?", "IAM, exposición de red, cifrado y el alcance exacto del diff.", "semana-11.html#laboratorio"],
+  "cloud:no-drift": ["Cloud drift", "¿Qué implica un plan sin cambios?", "El estado real ya coincide con la configuración declarada.", "semana-11.html#laboratorio"],
+  "cloud:apply-without-plan": ["Cloud apply", "¿Qué debes revisar antes de mutar recursos?", "El plan, permisos IAM y el acceso de red resultante.", "semana-11.html#laboratorio"],
+  "workflow:definition-of-done": ["Definition of Done", "¿Qué criterios cierran un PR?", "Pruebas verdes, revisión completada y pipeline aprobado.", "semana-12.html#laboratorio"],
+  "devsecops:secret": ["Secretos", "¿Basta con borrar un token del último commit?", "No: rótalo/revócalo y sácalo del repositorio e historial según el incidente.", "semana-13.html#laboratorio"],
+  "devsecops:dependency": ["Dependencias", "¿Cómo remediar una dependencia vulnerable?", "Actualiza a una versión parcheada y vuelve a correr el escáner y pruebas.", "semana-13.html#laboratorio"],
+  "devsecops:permissions": ["Mínimo privilegio", "¿Por qué ejecutar contenedores sin root?", "Limita el impacto si la aplicación o una dependencia se compromete.", "semana-13.html#laboratorio"],
+};
 
 const defaultState = () => ({
+  version: 3,
   comfort: null,
   weeks: {},
   cards: {},
   feynman: {},
   drills: {},
+  labs: {},
+  mistakes: {},
+  review: {},
+  project: {},
+  certificate: null,
 });
 
 function loadState() {
   try {
-    return { ...defaultState(), ...JSON.parse(sessionStorage.getItem(STORE_KEY) || "{}") };
-  } catch {
+    const stored = localStorage.getItem(STORE_KEY);
+    if (stored) return { ...defaultState(), ...JSON.parse(stored), version: 3 };
+    const legacy = sessionStorage.getItem(STORE_KEY);
+    if (legacy) {
+      const migrated = { ...defaultState(), ...JSON.parse(legacy), version: 3 };
+      localStorage.setItem(STORE_KEY, JSON.stringify(migrated));
+      return migrated;
+    }
+    return defaultState();
+  } catch (error) {
+    console.error("No se pudo leer o migrar el progreso guardado.", error);
     return defaultState();
   }
 }
 
 function saveState(state) {
-  sessionStorage.setItem(STORE_KEY, JSON.stringify(state));
+  state.version = 3;
+  localStorage.setItem(STORE_KEY, JSON.stringify(state));
   window.dispatchEvent(new Event("progress-change"));
 }
 
@@ -209,8 +300,7 @@ function weekState(id) {
   return s;
 }
 
-function percentFor(id, meta) {
-  const s = loadState();
+function percentFor(id, meta, s = loadState()) {
   const w = s.weeks[id] || {};
   let score = 0;
   if (w.lecture) score += 25;
@@ -219,6 +309,7 @@ function percentFor(id, meta) {
   const tasks = meta?.tasks || 4;
   const done = (w.pset || []).filter(Boolean).length;
   score += Math.round((done / tasks) * 35);
+  if (LAB_WEEK_IDS.has(id)) score = Math.round(score * 0.8) + (s.labs?.[LAB_ID_BY_WEEK[id]]?.solved ? 20 : 0);
   return Math.min(100, score);
 }
 
@@ -327,14 +418,29 @@ function setNav() {
 }
 
 function paintHomeProgress() {
+  const state = loadState();
   document.querySelectorAll("[data-week-progress]").forEach((el) => {
     const id = el.getAttribute("data-week-progress");
     const tasks = Number(el.getAttribute("data-tasks") || 4);
-    const p = percentFor(id, { tasks });
+    const p = percentFor(id, { tasks }, state);
     const bar = el.querySelector("i");
     if (bar) bar.style.width = p + "%";
     const label = el.querySelector("[data-pct]");
     if (label) label.textContent = p + "%";
+    const lab = state.labs?.[LAB_ID_BY_WEEK[id]];
+    const labDone = Boolean(lab?.solved);
+    const mapItem = el.closest(".spine-item");
+    if (mapItem) {
+      mapItem.classList.toggle("is-lab-complete", labDone);
+      mapItem.dataset.labComplete = labDone ? "true" : "false";
+    }
+    const weekCard = el.closest(".week-card");
+    if (weekCard) {
+      weekCard.classList.toggle("is-lab-complete", labDone);
+      weekCard.dataset.labComplete = labDone ? "true" : "false";
+      const marker = weekCard.querySelector("[data-lab-status]");
+      if (marker) marker.textContent = labDone ? "Reto resuelto" : "Reto pendiente";
+    }
   });
   const total = document.querySelector("[data-total-progress]");
   if (total) {
@@ -345,7 +451,7 @@ function paintHomeProgress() {
       const id = el.getAttribute("data-week-progress");
       if (!id || seen.has(id)) return;
       seen.add(id);
-      vals.push(percentFor(id, { tasks: Number(el.getAttribute("data-tasks") || 4) }));
+      vals.push(percentFor(id, { tasks: Number(el.getAttribute("data-tasks") || 4) }, state));
     });
     const avg = vals.length ? Math.round(vals.reduce((n, v) => n + v, 0) / vals.length) : 0;
     total.textContent = avg + "%";
@@ -362,6 +468,28 @@ function bindComfort() {
       saveState(next);
       Sfx.play("select");
       document.querySelectorAll("[data-comfort]").forEach((b) => b.classList.toggle("is-on", b === btn));
+    });
+  });
+}
+
+function bindLabs() {
+  document.querySelectorAll("[data-lab-open]").forEach((button) => {
+    button.addEventListener("click", async () => {
+      const root = button.closest("[data-lab]");
+      if (!root || root.dataset.loaded === "true") return;
+      button.disabled = true;
+      const status = root.querySelector("[data-lab-load-status]");
+      if (status) status.textContent = "Preparando el laboratorio…";
+      try {
+        const { openLab } = await import("./labs/lab-engine.js");
+        await openLab(root);
+        root.dataset.loaded = "true";
+        if (status) status.textContent = "";
+      } catch (error) {
+        console.error(`No se pudo cargar el laboratorio ${root.dataset.lab}.`, error);
+        button.disabled = false;
+        if (status) status.textContent = "No se pudo cargar el laboratorio. Recarga la página para volver a intentarlo.";
+      }
     });
   });
 }
@@ -768,16 +896,380 @@ function bindSelectFx() {
   });
 }
 
+function bindSmartReview() {
+  const root = document.querySelector("[data-smart-review]");
+  if (!root) return;
+  const cardRoot = root.querySelector("[data-review-card]");
+  const empty = root.querySelector("[data-review-empty]");
+  const status = root.querySelector("[data-review-status]");
+  const mix = root.querySelector("[data-review-mix]");
+  const seen = new Set();
+  const render = () => {
+    const state = loadState();
+    const now = Date.now();
+    const mistakes = Object.entries(state.mistakes || {})
+      .filter(([key, count]) => REVIEW_CONCEPTS[key] && Number(count) > 0)
+      .map(([key, count]) => ({
+        key,
+        count,
+        due: Number(state.review?.[key]?.next) || 0,
+        box: Number(state.review?.[key]?.box) || 1,
+      }))
+      .sort((a, b) => a.due - b.due || b.count - a.count);
+    if (!mistakes.length) {
+      empty.hidden = false;
+      cardRoot.replaceChildren();
+      status.textContent = "";
+      mix.hidden = true;
+      return;
+    }
+    empty.hidden = true;
+    const candidates = mistakes.filter((card) => !seen.has(card.key));
+    if (!candidates.length) {
+      cardRoot.replaceChildren();
+      status.textContent = "Repasaste todas las tarjetas disponibles en esta sesión.";
+      mix.hidden = false;
+      return;
+    }
+    const dueNow = candidates.filter((card) => card.due <= now);
+    const selected = (dueNow.length ? dueNow : candidates)[0];
+    const [title, question, answer, href] = REVIEW_CONCEPTS[selected.key];
+    cardRoot.replaceChildren();
+    const article = document.createElement("article");
+    article.className = "review-card";
+    const heading = document.createElement("p");
+    heading.className = "n";
+    heading.textContent = `${title} · ${selected.count} tropiezo(s) registrado(s)`;
+    const prompt = document.createElement("h3");
+    prompt.textContent = question;
+    const reveal = document.createElement("button");
+    reveal.type = "button";
+    reveal.className = "btn btn-ghost";
+    reveal.textContent = "Mostrar respuesta";
+    const response = document.createElement("p");
+    response.className = "review-answer";
+    response.textContent = answer;
+    response.hidden = true;
+    reveal.addEventListener("click", () => {
+      response.hidden = !response.hidden;
+      reveal.textContent = response.hidden ? "Mostrar respuesta" : "Ocultar respuesta";
+    });
+    const quick = document.createElement("a");
+    quick.className = "chip";
+    quick.href = href;
+    quick.textContent = "Abrir mini-incidente";
+    const actions = document.createElement("div");
+    actions.className = "review-actions";
+    [["again", "Otra vez"], ["ok", "La sé"]].forEach(([rating, label]) => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = rating === "again" ? "btn btn-ghost" : "btn";
+      button.textContent = label;
+      button.addEventListener("click", () => {
+        const nextState = loadState();
+        nextState.review = nextState.review || {};
+        const box = rating === "again" ? 1 : Math.min(REVIEW_INTERVAL_DAYS.length, selected.box + 1);
+        const delay = rating === "again"
+          ? 10 * 60 * 1000
+          : REVIEW_INTERVAL_DAYS[Math.min(box - 1, REVIEW_INTERVAL_DAYS.length - 1)] * 24 * 60 * 60 * 1000;
+        nextState.review[selected.key] = { box, next: Date.now() + delay, lastRating: rating };
+        seen.add(selected.key);
+        saveState(nextState);
+        render();
+      });
+      actions.append(button);
+    });
+    article.append(heading, prompt, reveal, response, quick, actions);
+    cardRoot.append(article);
+    status.textContent = dueNow.length
+      ? `${dueNow.length} tarjeta(s) vencida(s) · caja ${selected.box}`
+      : `Próximo repaso ${new Date(selected.due).toLocaleString()} · caja ${selected.box}`;
+    mix.hidden = true;
+  };
+  mix.addEventListener("click", () => {
+    seen.clear();
+    render();
+  });
+  render();
+}
+
+function isRecord(value) {
+  return value !== null && typeof value === "object" && !Array.isArray(value);
+}
+
+function cleanProgressMap(value, label) {
+  if (value === undefined) return {};
+  if (!isRecord(value) || Object.keys(value).length > 5000) throw new Error(`${label} no tiene un formato válido.`);
+  const entries = Object.entries(value);
+  if (entries.some(([key]) => ["__proto__", "prototype", "constructor"].includes(key) || key.length > 128)) {
+    throw new Error(`${label} contiene una clave no permitida.`);
+  }
+  return Object.fromEntries(entries);
+}
+
+function normalizeProgressImport(envelope) {
+  if (!isRecord(envelope) || envelope.schema !== "devops-roadmap-progress" || ![2, 3].includes(envelope.version)) {
+    throw new Error("El archivo no es una exportación compatible de DevOps Roadmap.");
+  }
+  const imported = envelope.progress;
+  if (!isRecord(imported) || ![2, 3].includes(imported.version)) throw new Error("La versión del estado no es compatible.");
+  if (![null, "standard", "hacker"].includes(imported.comfort ?? null)) throw new Error("La vía guardada no es válida.");
+  const certificate = imported.certificate;
+  if (certificate != null && (
+    !isRecord(certificate) ||
+    certificate.schema !== "devops-roadmap-certificate" ||
+    certificate.version !== 1 ||
+    typeof certificate.generatedAt !== "string" ||
+    Number.isNaN(Date.parse(certificate.generatedAt)) ||
+    typeof certificate.hash !== "string" ||
+    !/^[a-f0-9]{64}$/.test(certificate.hash) ||
+    !Array.isArray(certificate.projectCriteria) ||
+    !certificate.projectCriteria.every((item) => typeof item === "string") ||
+    !Array.isArray(certificate.skills) ||
+    !certificate.skills.every((skill) => isRecord(skill) && typeof skill.chapter === "string" && typeof skill.name === "string")
+  )) {
+    throw new Error("El certificado incluido no tiene un formato válido.");
+  }
+  const state = {
+    ...defaultState(),
+    comfort: imported.comfort ?? null,
+    weeks: cleanProgressMap(imported.weeks, "Semanas"),
+    cards: cleanProgressMap(imported.cards, "Tarjetas"),
+    feynman: cleanProgressMap(imported.feynman, "Notas Feynman"),
+    drills: cleanProgressMap(imported.drills, "Ejercicios"),
+    labs: cleanProgressMap(imported.labs, "Laboratorios"),
+    review: cleanProgressMap(imported.review, "Repaso"),
+    mistakes: cleanProgressMap(imported.mistakes, "Errores"),
+    project: isRecord(imported.project) ? imported.project : {},
+    certificate: certificate || null,
+  };
+  if (Object.values(state.weeks).some((week) =>
+    !isRecord(week) ||
+    (week.pset !== undefined && (!Array.isArray(week.pset) || week.pset.some((item) => typeof item !== "boolean"))) ||
+    ["lecture", "shorts", "quizDone"].some((key) => week[key] !== undefined && typeof week[key] !== "boolean") ||
+    (week.quiz !== undefined && (!Number.isInteger(week.quiz) || week.quiz < 0))
+  )) {
+    throw new Error("El progreso de capítulos tiene un formato inválido.");
+  }
+  if ([state.feynman, state.drills].some((map) => Object.values(map).some((value) => typeof value !== "string"))) {
+    throw new Error("Las notas guardadas tienen un formato inválido.");
+  }
+  if (Object.values(state.cards).some((week) =>
+    !isRecord(week) ||
+    Object.values(week).some((card) =>
+      !isRecord(card) ||
+      !Number.isInteger(card.box) || card.box < 1 || card.box > 5 ||
+      !Number.isFinite(card.next) || card.next < 0
+    )
+  )) {
+    throw new Error("Las tarjetas de memoria tienen un formato inválido.");
+  }
+  if (Object.values(state.labs).some((lab) =>
+    !isRecord(lab) ||
+    (lab.solved !== undefined && typeof lab.solved !== "boolean") ||
+    ["attempts", "failures", "hintsUsed"].some((key) => lab[key] !== undefined && (!Number.isInteger(lab[key]) || lab[key] < 0)) ||
+    (lab.bestActions !== undefined && lab.bestActions !== null && (!Number.isInteger(lab.bestActions) || lab.bestActions < 0)) ||
+    (lab.mistakes !== undefined && (!isRecord(lab.mistakes) || Object.values(lab.mistakes).some((count) => !Number.isInteger(count) || count < 0)))
+  )) {
+    throw new Error("El progreso de laboratorios tiene un formato inválido.");
+  }
+  if (Object.values(state.review).some((card) =>
+    !isRecord(card) ||
+    !Number.isInteger(card.box) || card.box < 1 || card.box > REVIEW_INTERVAL_DAYS.length ||
+    !Number.isFinite(card.next) || card.next < 0 ||
+    !["again", "ok"].includes(card.lastRating)
+  )) {
+    throw new Error("Las tarjetas de repaso tienen un formato inválido.");
+  }
+  if (Object.values(state.mistakes).some((count) => !Number.isInteger(count) || count < 0)) {
+    throw new Error("El historial de errores tiene valores inválidos.");
+  }
+  if (state.project.tasks && (!Array.isArray(state.project.tasks) || state.project.tasks.some((item) => typeof item !== "boolean"))) {
+    throw new Error("La lista del proyecto final tiene un formato inválido.");
+  }
+  state.version = 3;
+  return state;
+}
+
+function bindProgressPortability() {
+  const exportButton = document.querySelector("[data-progress-export]");
+  const importInput = document.querySelector("[data-progress-import]");
+  const status = document.querySelector("[data-progress-io-status]");
+  exportButton?.addEventListener("click", () => {
+    const envelope = {
+      schema: "devops-roadmap-progress",
+      version: 3,
+      exportedAt: new Date().toISOString(),
+      progress: loadState(),
+    };
+    const blob = new Blob([JSON.stringify(envelope, null, 2)], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = `devops-roadmap-progreso-${new Date().toISOString().slice(0, 10)}.json`;
+    link.click();
+    URL.revokeObjectURL(url);
+    if (status) status.textContent = "Progreso exportado a un archivo JSON local.";
+  });
+  importInput?.addEventListener("change", async () => {
+    const file = importInput.files?.[0];
+    if (!file) return;
+    try {
+      if (file.size > 2 * 1024 * 1024) throw new Error("El archivo supera el límite de 2 MB.");
+      const imported = normalizeProgressImport(JSON.parse(await file.text()));
+      if (!window.confirm("Importar reemplazará el progreso de este navegador. ¿Continuar?")) return;
+      localStorage.setItem(STORE_KEY, JSON.stringify(imported));
+      window.dispatchEvent(new Event("progress-change"));
+      if (status) status.textContent = "Progreso importado. Actualizando la página…";
+      window.setTimeout(() => location.reload(), 150);
+    } catch (error) {
+      console.error("No se pudo importar el archivo de progreso.", error);
+      if (status) status.textContent = `No se importó: ${error.message}`;
+    } finally {
+      importInput.value = "";
+    }
+  });
+}
+
+async function certificateHash(payload) {
+  if (!window.crypto?.subtle) throw new Error("SHA-256 requiere un navegador seguro actualizado.");
+  const bytes = new TextEncoder().encode(JSON.stringify(payload));
+  const digest = await window.crypto.subtle.digest("SHA-256", bytes);
+  return [...new Uint8Array(digest)].map((byte) => byte.toString(16).padStart(2, "0")).join("");
+}
+
+function bindProjectCertificate() {
+  const root = document.querySelector("[data-certificate-area]");
+  if (!root) return;
+  const checks = [...root.querySelectorAll("[data-project-task]")];
+  const generate = root.querySelector("[data-certificate-generate]");
+  const status = root.querySelector("[data-certificate-status]");
+  const preview = root.querySelector("[data-certificate-preview]");
+  const updateChecklist = () => {
+    const state = loadState();
+    const tasks = state.project?.tasks || [];
+    checks.forEach((input, index) => { input.checked = Boolean(tasks[index]); });
+    generate.disabled = !checks.length || !checks.every((input) => input.checked);
+  };
+  const renderCertificate = (certificate) => {
+    preview.replaceChildren();
+    preview.hidden = false;
+    const title = document.createElement("h2");
+    title.textContent = "DevOps Roadmap · Resumen de habilidades";
+    const date = document.createElement("p");
+    date.textContent = `Proyecto completado: ${new Date(certificate.generatedAt).toLocaleString()}`;
+    const skillsTitle = document.createElement("h3");
+    skillsTitle.textContent = "Retos interactivos resueltos";
+    const list = document.createElement("ul");
+    const skills = certificate.skills || [];
+    if (skills.length) {
+      skills.forEach((skill) => {
+        const item = document.createElement("li");
+        item.textContent = `${skill.chapter} · ${skill.name}`;
+        list.append(item);
+      });
+    } else {
+      const item = document.createElement("li");
+      item.textContent = "No hay laboratorios interactivos marcados como resueltos.";
+      list.append(item);
+    }
+    const hashLabel = document.createElement("p");
+    hashLabel.className = "certificate-hash";
+    hashLabel.textContent = `Huella SHA-256: ${certificate.hash}`;
+    const disclaimer = document.createElement("p");
+    disclaimer.className = "tiny";
+    disclaimer.textContent = "Resumen autogenerado en este navegador; no está firmado por una institución ni acredita identidad.";
+    const actions = document.createElement("div");
+    actions.className = "certificate-actions";
+    const verify = document.createElement("button");
+    verify.type = "button";
+    verify.className = "btn btn-ghost";
+    verify.textContent = "Verificar integridad";
+    verify.addEventListener("click", async () => {
+      try {
+        const { hash, ...payload } = loadState().certificate;
+        const actual = await certificateHash(payload);
+        status.textContent = actual === hash ? "Huella válida: el resumen coincide con su SHA-256." : "Huella no válida: el resumen fue modificado.";
+      } catch (error) {
+        status.textContent = error.message;
+      }
+    });
+    const print = document.createElement("button");
+    print.type = "button";
+    print.className = "btn";
+    print.textContent = "Imprimir resumen";
+    print.addEventListener("click", () => {
+      document.body.classList.add("is-printing-certificate");
+      window.addEventListener("afterprint", () => document.body.classList.remove("is-printing-certificate"), { once: true });
+      window.print();
+    });
+    actions.append(verify, print);
+    preview.append(title, date, skillsTitle, list, hashLabel, disclaimer, actions);
+  };
+  checks.forEach((input) => {
+    input.addEventListener("change", () => {
+      const state = loadState();
+      state.project = { tasks: checks.map((item) => item.checked) };
+      state.certificate = null;
+      saveState(state);
+      preview.hidden = true;
+      status.textContent = "";
+      updateChecklist();
+    });
+  });
+  generate.addEventListener("click", async () => {
+    if (generate.disabled) return;
+    status.textContent = "Calculando resumen y huella…";
+    try {
+      const state = loadState();
+      const skills = Object.entries(LAB_SKILLS)
+        .filter(([week]) => state.labs?.[LAB_ID_BY_WEEK[week]]?.solved)
+        .map(([week, name]) => ({ chapter: week === "13" ? "Bonus" : `Capítulo ${week}`, name }));
+      const payload = {
+        schema: "devops-roadmap-certificate",
+        version: 1,
+        generatedAt: new Date().toISOString(),
+        projectCriteria: checks.map((input) => input.closest("label").innerText.trim()),
+        skills,
+      };
+      const certificate = { ...payload, hash: await certificateHash(payload) };
+      state.certificate = certificate;
+      saveState(state);
+      renderCertificate(certificate);
+      status.textContent = "Resumen creado. Puedes comprobar su huella antes de imprimirlo.";
+    } catch (error) {
+      console.error("No se pudo generar el resumen del proyecto.", error);
+      status.textContent = `No se pudo generar: ${error.message}`;
+    }
+  });
+  updateChecklist();
+  const saved = loadState().certificate;
+  if (saved?.schema === "devops-roadmap-certificate" && typeof saved.hash === "string") renderCertificate(saved);
+}
+
+function refreshVisibleProgress() {
+  const page = location.pathname.split("/").pop() || "index.html";
+  if (page === "index.html" || page === "temario.html") paintHomeProgress();
+  const week = document.querySelector("[data-week]");
+  if (week) paintWeekBar(week.getAttribute("data-week"));
+}
+
 setNav();
 paintHomeProgress();
 bindComfort();
 bindWeek();
+bindLabs();
+bindSmartReview();
+bindProgressPortability();
+bindProjectCertificate();
 bindBook();
 bindGlobalFlash();
 bindSelectFx();
 bindSound();
 bindPageTransitions();
 bindPrefetch();
+window.addEventListener("progress-change", refreshVisibleProgress);
+window.addEventListener("storage", refreshVisibleProgress);
 
 function bindPrefetch() {
   const seen = new Set();

@@ -13,6 +13,22 @@ ROOT = Path(__file__).resolve().parent
 OUT = ROOT.parent / "docs"
 STATIC = ROOT / "static"
 
+LABS = {
+    "01": ("git", "Grafo de commits", "Reconstruye el historial con comandos Git y deja la rama principal con la corrección integrada."),
+    "02": ("code", "Automatización JavaScript", "Edita una función de inventario y pásala por pruebas automáticas en un Web Worker."),
+    "03": ("linux", "Terminal Linux", "Investiga los logs, guarda un resumen del incidente y corrige los permisos del archivo."),
+    "04": ("network", "Incidente de red", "Repara DNS, firewall y TLS para que el flujo de paquetes vuelva a la aplicación."),
+    "05": ("server", "Incidente de servidor", "Corrige el reverse proxy y el servicio para recuperar respuestas HTTP 200."),
+    "06": ("containers", "Dockerfile saludable", "Reduce capas, fija la imagen base y ejecuta el servicio como usuario no root."),
+    "07": ("orchestration", "Estabiliza Kubernetes", "Corrige probes y memoria para que los pods lleguen a Running."),
+    "08": ("iac", "Plan de infraestructura", "Detecta drift, revisa el plan y aplica el estado deseado simulado."),
+    "09": ("cicd", "Pipeline CI/CD", "Repara los stages y variables antes de hacer Push to main."),
+    "10": ("observability", "Incidente de observabilidad", "Diagnostica el servicio que eleva la latencia p99 y aplica la mitigación correcta."),
+    "11": ("cloud", "Incidente Cloud", "Detecta drift de red e IAM y aplica una configuración segura simulada."),
+    "12": ("workflow", "Flujo de PR y WIP", "Desbloquea el tablero cumpliendo WIP y Definition of Done."),
+    "13": ("devsecops", "Auditoría DevSecOps", "Parchea secretos, dependencias vulnerables y permisos excesivos en un repo simulado."),
+}
+
 TOOL_CAT = {
     "Seguimiento del trabajo": ("semana-12.html", "Prácticas"),
     "Control de versiones": ("semana-01.html", "Git"),
@@ -74,7 +90,7 @@ def drill_html(key: str, title: str, prompt: str, hint: str, kicker: str = "Prac
       <p class="n">{e(kicker)}</p>
       <h3>{e(title)}</h3>
       <p>{e(prompt)}</p>
-      <textarea data-drill-note rows="4" placeholder="Escribe aquí. Se borra al cerrar el navegador."></textarea>
+      <textarea data-drill-note rows="4" placeholder="Escribe aquí. Se guarda en este navegador."></textarea>
       <p class="drill-actions"><button type="button" class="btn btn-ghost" data-hint-open aria-expanded="false">Me atoré</button></p>
       <div class="hint-body" hidden>
         <p class="n">Pista</p>
@@ -196,8 +212,9 @@ def index_items_html(compact: bool = False) -> str:
             ]
         )
         goal = "" if compact else f"<p>{e(w['goal'])}</p>"
+        lab_progress = ' data-has-lab="true"' if w["id"] in LABS else ""
         rows.append(
-            f"""<article class="spine-item" data-index-item data-index-kind="semana" data-week-progress="{w['id']}" data-tasks="{len(w['pset_std'])}" data-hay="{e(hay.lower())}">
+            f"""<article class="spine-item" data-index-item data-index-kind="semana" data-week-progress="{w['id']}" data-tasks="{len(w['pset_std'])}"{lab_progress} data-hay="{e(hay.lower())}">
   <a class="spine-dot" href="{href}" aria-hidden="true"><span>{e(week_num(w))}</span></a>
   <div class="spine-body">
     <p class="n">{e(week_label(w))} · {e(w['hours'])} · <span data-pct>0%</span></p>
@@ -385,7 +402,7 @@ def layout(title: str, active: str, body: str, extra_head: str = "", body_class:
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500&family=IBM+Plex+Mono:wght@400&family=Source+Sans+3:wght@400;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'"/>
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500&family=IBM+Plex+Mono:wght@400&family=Source+Sans+3:wght@400;600;700&display=swap"/></noscript>
-  <link rel="stylesheet" href="assets/app.css?v=4"/>
+  <link rel="stylesheet" href="assets/app.css?v=6"/>
   {extra_head}
 </head>
 <body{body_attr}>
@@ -418,7 +435,7 @@ def layout(title: str, active: str, body: str, extra_head: str = "", body_class:
   {index_panel()}
   <main id="contenido">{body}</main>
   {footer()}
-  <script src="assets/app.js?v=4" defer></script>
+  <script src="assets/app.js?v=6" defer></script>
 </body>
 </html>
 """
@@ -428,6 +445,7 @@ def week_cards() -> str:
     cards = []
     for w in WEEKS:
         skills = "".join(f'<span class="chip">{e(s)}</span>' for s in w["skills"][:3])
+        lab_status = '<span class="tiny lab-map-status" data-lab-status>Reto pendiente</span>' if w["id"] in LABS else ""
         cards.append(
             f"""<a class="week-card" href="semana-{w['id']}.html">
   <span class="week-num">{e(week_num(w))}</span>
@@ -435,6 +453,7 @@ def week_cards() -> str:
   <h3>{e(w['title'])}</h3>
   <p>{e(w['goal'])}</p>
   <div class="chip-row">{skills}</div>
+  {lab_status}
   <div class="bar" data-week-progress="{w['id']}" data-tasks="{len(w['pset_std'])}"><i></i></div>
   <span class="tiny" data-pct>0%</span>
 </a>"""
@@ -464,7 +483,7 @@ def home() -> str:
         <div class="stat"><b>Estándar / Hacker</b><span>dos vías, un temario</span></div>
         <div class="stat"><b data-total-progress>0%</b><span>tu progreso en este navegador</span></div>
       </div>
-      <p class="muted" style="margin:22px 0 10px">Antes de entrar, como en CS50: elige comodidad. No bloquea páginas; sugiere la vía del problem set.</p>
+      <p class="muted" style="margin:22px 0 10px">Antes de entrar, como en CS50: elige comodidad. Ajusta pistas, telemetría y criterios de optimización en los laboratorios.</p>
       <div class="comfort">
         <button type="button" data-comfort="standard"><strong>Menos cómodo</strong><br/><span class="tiny">Vía estándar. Pasos guiados, un concepto a la vez.</span></button>
         <button type="button" data-comfort="hacker"><strong>Más cómodo</strong><br/><span class="tiny">Vía hacker. Más filo, menos andamio.</span></button>
@@ -597,7 +616,7 @@ def metodo() -> str:
     <article class="panel"><h3>2. Cortos</h3><p>Piezas de dos minutos. Un concepto, un gancho mental. Luego el recorrido guiado.</p></article>
     <article class="panel"><h3>3. Problem set</h3><p>La vía estándar o la hacker. Rúbrica: correctitud, diseño, estilo. El aprendizaje ocurre aquí.</p></article>
   </div>
-  <p class="muted" style="margin-top:24px">Después: quiz de recuerdo, Feynman (cerrar y enseñar) y tarjetas. Lo que marques o escribas dura mientras no cierres el navegador. No hay cuentas.</p>
+  <p class="muted" style="margin-top:24px">Después: quiz de recuerdo, Feynman (cerrar y enseñar) y tarjetas. El progreso se conserva localmente en este navegador; no hay cuentas.</p>
 </div></section>
 """
 
@@ -653,6 +672,23 @@ def week_page(w: dict) -> str:
     shorts_drill = drill_html("shorts", *as_drill(d["shorts"], "Después de los cortos")) if d.get("shorts") else ""
     walk_drill = drill_html("walk", *as_drill(d["walk"], "Después del recorrido")) if d.get("walk") else ""
     encore_drill = drill_html("encore", *d["encore"], kicker="Ejercicio extra") if d.get("encore") else ""
+    lab_id, lab_title, lab_description = LABS.get(w["id"], (None, None, None))
+    lab_toc = '<a href="#laboratorio">Laboratorio</a>' if lab_id else ""
+    lab_section = ""
+    if lab_id:
+        lab_section = f"""
+    <section id="laboratorio" class="lab-section">
+      <h2>Laboratorio interactivo</h2>
+      <p class="muted">Simulación local en el navegador; no ejecuta comandos en tu sistema ni se conecta a servicios externos.</p>
+      <div class="interactive-lab" data-lab="{e(lab_id)}">
+        <div class="lab-launch">
+          <div><p class="n">Reto práctico</p><h3>{e(lab_title)}</h3><p>{e(lab_description)}</p></div>
+          <button type="button" class="btn" data-lab-open>Abrir laboratorio</button>
+        </div>
+        <p class="lab-load-status tiny" data-lab-load-status role="status" aria-live="polite"></p>
+      </div>
+    </section>
+"""
     return f"""
 <div class="read-progress" aria-hidden="true"><i data-read-bar></i></div>
 <div class="wrap week-layout" data-week="{w['id']}" data-tasks="{len(w['pset_std']) + len(w['pset_hack'])}">
@@ -664,6 +700,7 @@ def week_page(w: dict) -> str:
     <a href="#cortos">Cortos</a>
     <a href="#recorrido">Recorrido</a>
     <a href="#pset">Problem set</a>
+{f"    {lab_toc}" if lab_toc else ""}
     <a href="#refuerzo">Refuerzo</a>
     <a href="#quiz">Recuerdo</a>
     <a href="#feynman">Feynman</a>
@@ -683,7 +720,7 @@ def week_page(w: dict) -> str:
       </div>
       <div class="bar"><i data-week-bar></i></div>
       <p class="why">{e(w['why'])}</p>
-      <p class="session-note">Leer, practicar, volver a leer. Lo que escribas se queda en esta pestaña hasta que cierres el navegador. No hay cuentas.</p>
+      <p class="session-note">Leer, practicar, volver a leer. Tu progreso se guarda localmente en este navegador; no hay cuentas ni servidor.</p>
     </section>
 
     <section id="conferencia">
@@ -717,6 +754,8 @@ def week_page(w: dict) -> str:
       <div data-pane="std">{''.join(std)}</div>
       <div data-pane="hacker" hidden>{''.join(hack)}</div>
     </section>
+
+{lab_section}
 
     <section id="refuerzo">
       <h2>Refuerzo</h2>
@@ -819,11 +858,46 @@ def repaso() -> str:
   </div>
   <p class="muted deck-empty" data-deck-empty hidden>Hoy no hay cartas pendientes en este filtro. Las que ya recuerdas vuelven más tarde. Abre el mazo completo para practicar, o sigue con una semana.</p>
 </div></section>
+<section class="section smart-review-section" data-smart-review>
+  <div class="wrap">
+    <p class="kicker">Adaptativo · repaso espaciado</p>
+    <h2>Volver sobre los tropiezos</h2>
+    <p class="muted">Los laboratorios convierten los errores frecuentes en tarjetas de recuerdo y enlaces a mini-incidentes.</p>
+    <p class="tiny" data-review-empty>No hay tropiezos registrados todavía. Los retos guardarán aquí conceptos para repasar.</p>
+    <div data-review-card></div>
+    <p class="tiny" data-review-status role="status" aria-live="polite"></p>
+    <button class="btn btn-ghost" type="button" data-review-mix hidden>Mezclar tarjetas de hoy</button>
+  </div>
+</section>
+<section class="section progress-portability">
+  <div class="wrap">
+    <p class="kicker">Portabilidad</p>
+    <h2>Tu progreso, en tus manos</h2>
+    <p class="muted">Exporta o importa una copia JSON de tus vías, retos, repasos y notas. El archivo permanece en tu dispositivo.</p>
+    <div class="actions">
+      <button class="btn" type="button" data-progress-export>Exportar progreso JSON</button>
+      <label class="btn btn-ghost" for="progress-import">Importar progreso JSON</label>
+      <input id="progress-import" type="file" accept="application/json,.json" data-progress-import hidden/>
+    </div>
+    <p class="tiny" data-progress-io-status role="status" aria-live="polite"></p>
+  </div>
+</section>
 """
 
 
 def proyecto() -> str:
-    return """
+    checklist = [
+        "Repositorio Git limpio con historial legible y README reproducible.",
+        "Contenedor no-root o plataforma documentada para ejecutar la app.",
+        "Pipeline que valida, prueba y construye el mismo artefacto.",
+        "Infraestructura o despliegue reproducible con procedimiento de rollback.",
+        "Métricas o logs verifican salud; secretos fuera del repositorio.",
+    ]
+    checklist_html = "".join(
+        f'<label class="project-check"><input type="checkbox" data-project-task="{index}"/><span>{e(item)}</span></label>'
+        for index, item in enumerate(checklist)
+    )
+    return f"""
 <section class="page-head"><div class="wrap">
   <p class="kicker">Capstone</p>
   <h1>Proyecto final</h1>
@@ -848,6 +922,17 @@ def proyecto() -> str:
   </div>
   <p style="margin-top:28px"><a class="btn" href="semana-01.html">Volver a la semana 1</a></p>
 </div></section>
+<section class="section certificate-section" data-certificate-area>
+  <div class="wrap">
+    <p class="kicker">Entrega final</p>
+    <h2>Comprobar el proyecto</h2>
+    <p class="muted">Marca cada criterio al verificarlo en tu proyecto. El certificado resume las habilidades acreditadas por los retos resueltos y añade una huella SHA-256 para comprobar que el resumen no cambió.</p>
+    <div class="project-checklist">{checklist_html}</div>
+    <button class="btn" type="button" data-certificate-generate disabled>Generar resumen verificable</button>
+    <p class="tiny" data-certificate-status role="status" aria-live="polite"></p>
+    <article class="certificate-preview" data-certificate-preview hidden aria-live="polite"></article>
+  </div>
+</section>
 """
 
 
@@ -873,6 +958,8 @@ def main() -> None:
     assets.mkdir(parents=True)
     shutil.copyfile(STATIC / "app.css", assets / "app.css")
     shutil.copyfile(STATIC / "app.js", assets / "app.js")
+    if (STATIC / "labs").is_dir():
+        shutil.copytree(STATIC / "labs", assets / "labs")
     write(assets / "favicon.svg", favicon())
     og_candidates = [STATIC / "og.jpg", Path("/workspace/public/og.jpg")]
     for og in og_candidates:
