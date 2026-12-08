@@ -29,6 +29,12 @@ python3 course/build.py
 
 La salida queda en `docs/`. No hay dependencias: solo Python 3 de la biblioteca estándar.
 
+## Instalación móvil y uso sin conexión
+
+Abre el sitio con conexión y espera a que termine de cargar: el navegador descarga los capítulos y laboratorios para poder usarlos sin conexión. En Android, usa **Instalar aplicación** al pie de página cuando aparezca o el menú del navegador. En iPhone o iPad, abre el sitio en Safari y elige **Compartir → Añadir a pantalla de inicio**. La instalación requiere HTTPS y depende del navegador.
+
+El progreso permanece en el almacenamiento local de cada navegador o aplicación; exporta tu JSON desde Repaso antes de borrar datos o cambiar de dispositivo. Los enlaces externos, Codespaces y las fuentes de Google necesitan conexión; sin ellas se usan fuentes de respaldo. Las actualizaciones del curso se descargan con conexión y se activan al cerrar todas las ventanas o pestañas del curso y volver a abrirlo.
+
 ## Método
 
 El curso se lee como un **cuaderno de conferencia**: portada, índice, prólogo y semanas completas en una sola página. Hay transiciones suaves al cambiar de semana y sonidos opcionales (papel, tinta, acierto); el altavoz del encabezado los silencia.

@@ -3,8 +3,11 @@
 from __future__ import annotations
 
 import html
+import hashlib
 import json
 import shutil
+import struct
+import zlib
 from pathlib import Path
 
 from content import BOOKS, COURSE, DRILLS, PEDAGOGY, TOOLS, WEEKS
@@ -366,6 +369,8 @@ def footer() -> str:
       <div>
         <p class="brand-name">{e(COURSE['title'])} <span>{COURSE['year']}</span></p>
         <p>{e(COURSE['authors'])}</p>
+        <button class="btn btn-ghost" type="button" data-pwa-install hidden>Instalar aplicación</button>
+        <p class="tiny" data-pwa-status role="status" aria-live="polite"></p>
       </div>
       <nav class="footer-nav" aria-label="Sitio">
         <a href="index.html">Portada</a>
@@ -393,11 +398,16 @@ def layout(title: str, active: str, body: str, extra_head: str = "", body_class:
   <title>{e(page_title)}</title>
   <meta name="description" content="{e(COURSE['lede'])}"/>
   <meta name="theme-color" content="#0b0f14"/>
+  <meta name="apple-mobile-web-app-capable" content="yes"/>
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
+  <meta name="apple-mobile-web-app-title" content="DevOps Roadmap"/>
   <meta property="og:title" content="{e(page_title)}"/>
   <meta property="og:description" content="{e(COURSE['lede'])}"/>
   <meta property="og:type" content="website"/>
   <meta property="og:image" content="assets/og.jpg"/>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml"/>
+  <link rel="manifest" href="manifest.webmanifest"/>
+  <link rel="apple-touch-icon" href="assets/icon-192.png"/>
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500&family=IBM+Plex+Mono:wght@400&family=Source+Sans+3:wght@400;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'"/>
@@ -436,6 +446,7 @@ def layout(title: str, active: str, body: str, extra_head: str = "", body_class:
   <main id="contenido">{body}</main>
   {footer()}
   <script src="assets/app.js?v=6" defer></script>
+  <script src="assets/pwa.js" defer></script>
 </body>
 </html>
 """
@@ -951,6 +962,58 @@ def write(path: Path, text: str) -> None:
     path.write_text(text, encoding="utf-8")
 
 
+def pwa_icon(size: int) -> bytes:
+    def chunk(kind: bytes, data: bytes) -> bytes:
+        return struct.pack(">I", len(data)) + kind + data + struct.pack(">I", zlib.crc32(kind + data))
+
+    pixels = bytearray()
+    for y in range(size):
+        pixels.append(0)
+        for x in range(size):
+            nx, ny = x / size, y / size
+            color = (11, 15, 20)
+            if 0.23 <= nx < 0.29 and 0.2 <= ny < 0.8:
+                color = (200, 16, 46)
+            radius = ((nx - 0.42) ** 2 + (ny - 0.5) ** 2) ** 0.5
+            if (0.25 <= radius <= 0.30 and nx >= 0.42) or (0.39 <= nx < 0.44 and 0.2 <= ny < 0.8):
+                color = (244, 239, 230)
+            pixels.extend(color)
+    header = struct.pack(">IIBBBBB", size, size, 8, 2, 0, 0, 0)
+    return b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", header) + chunk(b"IDAT", zlib.compress(bytes(pixels), 9)) + chunk(b"IEND", b"")
+
+
+def write_pwa() -> None:
+    manifest = {
+        "id": "./",
+        "name": "DevOps Roadmap 2026",
+        "short_name": "DevOps Roadmap",
+        "description": "Curso interactivo de DevOps en español.",
+        "start_url": "./index.html",
+        "scope": "./",
+        "display": "standalone",
+        "background_color": "#0b0f14",
+        "theme_color": "#0b0f14",
+        "lang": "es",
+        "icons": [
+            {"src": f"assets/icon-{size}.png", "sizes": f"{size}x{size}", "type": "image/png", "purpose": "any maskable"}
+            for size in (192, 512)
+        ],
+    }
+    write(OUT / "manifest.webmanifest", json.dumps(manifest, ensure_ascii=False, indent=2) + "\n")
+    for size in (192, 512):
+        (OUT / "assets" / f"icon-{size}.png").write_bytes(pwa_icon(size))
+    shutil.copyfile(STATIC / "pwa.js", OUT / "assets" / "pwa.js")
+    files = sorted(path for path in OUT.rglob("*") if path.is_file() and path.name not in {".nojekyll", "service-worker.js"})
+    urls = [f"./{path.relative_to(OUT).as_posix()}" for path in files]
+    template = (STATIC / "service-worker.js").read_text(encoding="utf-8")
+    fingerprint = hashlib.sha256(template.encode())
+    for path, url in zip(files, urls):
+        fingerprint.update(url.encode())
+        fingerprint.update(path.read_bytes())
+    worker = template.replace("__CACHE_VERSION__", fingerprint.hexdigest()[:16]).replace("__PRECACHE_URLS__", json.dumps(urls))
+    write(OUT / "service-worker.js", worker)
+
+
 def main() -> None:
     if OUT.exists():
         shutil.rmtree(OUT)
@@ -975,6 +1038,7 @@ def main() -> None:
     for w in WEEKS:
         title = f"Semana {w['num']}: {w['title']}" if w["num"] != 13 else w["title"]
         write(OUT / f"semana-{w['id']}.html", layout(title, "temario", week_page(w), body_class="is-read"))
+    write_pwa()
     print(f"Wrote {len(list(OUT.rglob('*')))} paths to {OUT}")
 
 

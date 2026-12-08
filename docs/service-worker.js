@@ -1,0 +1,41 @@
+const CACHE_PREFIX = `devops-roadmap:${self.registration.scope}:`;
+const CACHE_NAME = `${CACHE_PREFIX}09c12d67a6a13d3f`;
+const PRECACHE_URLS = ["./assets/app.css", "./assets/app.js", "./assets/favicon.svg", "./assets/icon-192.png", "./assets/icon-512.png", "./assets/labs/code-lab.js", "./assets/labs/git-lab.js", "./assets/labs/lab-engine.js", "./assets/labs/linux-lab.js", "./assets/labs/observability-lab.js", "./assets/labs/platform-labs.js", "./assets/og.jpg", "./assets/pwa.js", "./index.html", "./manifest.webmanifest", "./metodo.html", "./proyecto.html", "./repaso.html", "./semana-01.html", "./semana-02.html", "./semana-03.html", "./semana-04.html", "./semana-05.html", "./semana-06.html", "./semana-07.html", "./semana-08.html", "./semana-09.html", "./semana-10.html", "./semana-11.html", "./semana-12.html", "./semana-13.html", "./temario.html"];
+
+self.addEventListener("install", (event) => {
+  event.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.addAll(
+    PRECACHE_URLS.map((url) => new Request(url, { cache: "reload" })),
+  )));
+});
+
+self.addEventListener("activate", (event) => {
+  event.waitUntil(
+    caches.keys().then(async (keys) => {
+      await Promise.all(keys.filter((key) => key.startsWith(CACHE_PREFIX) && key !== CACHE_NAME)
+        .map((key) => caches.delete(key)));
+      await self.clients.claim();
+    }),
+  );
+});
+
+self.addEventListener("fetch", (event) => {
+  const url = new URL(event.request.url);
+  const scope = new URL(self.registration.scope);
+  if (event.request.method !== "GET" || url.origin !== scope.origin || !url.pathname.startsWith(scope.pathname)) return;
+  const path = url.pathname === scope.pathname ? new URL("index.html", scope).href : url.href;
+  event.respondWith(
+    caches.open(CACHE_NAME).then(async (cache) => {
+      const cached = await cache.match(path, { ignoreSearch: true });
+      if (cached) return cached;
+      try {
+        return await fetch(event.request);
+      } catch (error) {
+        if (event.request.mode !== "navigate") throw error;
+        return new Response("No hay conexión y esta página no está disponible sin conexión.", {
+          status: 503,
+          headers: { "Content-Type": "text/plain; charset=utf-8" },
+        });
+      }
+    }),
+  );
+});
