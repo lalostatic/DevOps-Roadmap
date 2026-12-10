@@ -2105,6 +2105,61 @@ html.is-leaving-back body { animation: pageOutBack 90ms var(--ease) forwards; }
 .git-node text { fill: var(--fg); text-anchor: middle; font: 11px var(--font-mono); }
 .git-branch { fill: var(--git-graph-branch); font: 10px var(--font-mono); }
 .git-branch.is-current { fill: var(--git-graph-current); }
+.git-simulator { display: grid; gap: 14px; }
+.git-mission-nav { display: flex; gap: 8px; overflow-x: auto; padding: 2px 1px 8px; }
+.git-mission-tab {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 0 0 auto;
+  min-height: 40px;
+  padding: 7px 11px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--bg-elevated);
+  color: var(--fg-muted);
+  font: inherit;
+  font-size: var(--text-xs);
+  cursor: pointer;
+}
+.git-mission-tab[aria-current="step"] { border-color: var(--accent); color: var(--fg); }
+.git-mission-tab.is-complete span { color: var(--ok); font-weight: 700; }
+.git-simulator-grid { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 14px; }
+.git-mission-panel, .git-repository-panel {
+  min-width: 0;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--bg-elevated);
+}
+.git-mission-panel h3, .git-repository-panel h3 { margin: 0 0 8px; }
+.git-mission-panel > p:not(.n), .git-repository-panel > p { color: var(--fg-muted); }
+.git-objectives { display: grid; gap: 8px; padding-left: 22px; }
+.git-objectives li { padding-left: 2px; color: var(--fg-muted); }
+.git-objectives li[data-passed="true"] { color: var(--ok); }
+.git-hint-controls { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
+.git-hint-text { white-space: pre-line; color: var(--fg-muted); }
+.git-mission-success { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; padding: 12px; border: 1px solid color-mix(in oklab, var(--ok) 55%, var(--border)); border-radius: var(--radius-sm); color: var(--ok); }
+.git-branch-list { display: flex; flex-wrap: wrap; gap: 7px; }
+.git-ref-chip { padding: 4px 8px; border: 1px solid var(--border); border-radius: 999px; color: var(--fg-muted); font: var(--text-xs) var(--font-mono); }
+.git-ref-chip[data-current="true"] { border-color: var(--ok); color: var(--ok); }
+.git-terminal-output { min-height: 96px; max-height: 230px; overflow-y: auto; white-space: pre-wrap; }
+.git-terminal-form label { max-width: 55%; overflow: hidden; text-overflow: ellipsis; }
+.git-terminal-form input { min-width: 100px; }
+.lab-shell-grid { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(250px, .75fr); align-items: start; gap: 16px; }
+.lab-shell-grid > * { min-width: 0; }
+.lab-mission-aside { padding: 14px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--bg-elevated); }
+.lab-mission-aside h3 { margin-top: 0; }
+.lab-mission-aside ul { padding-left: 20px; }
+.lab-mission-aside li[data-passed="true"] { color: var(--ok); }
+.lab-mission-aside button + button { margin-left: 6px; }
+.lab-mission-success { margin: 10px 0; color: var(--ok); font-weight: 700; }
+.lab-stage-full { grid-column: 1 / -1; }
+.lab-mission-progress { color: var(--fg-muted); font-size: var(--text-xs); }
+.lab-shell .lab-feedback { grid-column: 1 / -1; }
+.lab-simulator-state { padding: 12px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--bg-elevated); }
+.lab-simulator-state h4 { margin: 0 0 8px; }
+.lab-simulator-state pre { max-height: 260px; overflow: auto; margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; font: var(--text-xs)/1.5 var(--font-mono); }
 .observe-metrics {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -2166,6 +2221,10 @@ html.is-leaving-back body { animation: pageOutBack 90ms var(--ease) forwards; }
 @media (max-width: 620px) {
   .lab-launch, .lab-header { align-items: stretch; flex-direction: column; }
   .lab-header-actions { justify-content: flex-start; }
+  .git-simulator-grid { grid-template-columns: minmax(0, 1fr); }
+  .git-mission-panel, .git-repository-panel { padding: 12px; }
+  .git-terminal-form label { max-width: 46%; white-space: normal; }
+  .lab-shell-grid { grid-template-columns: minmax(0, 1fr); }
   .observe-metrics { grid-template-columns: 1fr; }
   .observe-metric { grid-template-columns: 1fr auto; align-items: center; }
   .observe-metric i, .observe-metric small { grid-column: 1 / -1; }

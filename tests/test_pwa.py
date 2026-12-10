@@ -18,6 +18,12 @@ class PwaBuildTests(unittest.TestCase):
             (output / "index.html").write_text("home", encoding="utf-8")
             (output / "semana-02.html").write_text("chapter", encoding="utf-8")
             (output / "assets" / "labs" / "code-lab.js").write_text("lab", encoding="utf-8")
+            (output / "assets" / "labs" / "engine").mkdir()
+            (output / "assets" / "labs" / "engine" / "git-engine.mjs").write_text("engine", encoding="utf-8")
+            (output / "assets" / "labs" / "missions").mkdir()
+            (output / "assets" / "labs" / "missions" / "git-missions.mjs").write_text("missions", encoding="utf-8")
+            (output / "assets" / "labs" / "lab-core" / "components").mkdir(parents=True)
+            (output / "assets" / "labs" / "lab-core" / "components" / "mission-panel.mjs").write_text("core", encoding="utf-8")
             with patch.object(build, "OUT", output):
                 build.write_pwa()
                 worker = (output / "service-worker.js").read_text(encoding="utf-8")
@@ -25,6 +31,9 @@ class PwaBuildTests(unittest.TestCase):
                 self.assertIn("./index.html", urls)
                 self.assertIn("./semana-02.html", urls)
                 self.assertIn("./assets/labs/code-lab.js", urls)
+                self.assertIn("./assets/labs/engine/git-engine.mjs", urls)
+                self.assertIn("./assets/labs/missions/git-missions.mjs", urls)
+                self.assertIn("./assets/labs/lab-core/components/mission-panel.mjs", urls)
                 self.assertNotIn("./service-worker.js", urls)
                 self.assertTrue(all((output / url[2:]).is_file() for url in urls))
                 manifest = json.loads((output / "manifest.webmanifest").read_text(encoding="utf-8"))
@@ -51,7 +60,7 @@ class ThemeBuildTests(unittest.TestCase):
         self.assertIn('data-theme-toggle aria-pressed="false" aria-label="Cambiar tema de color"', page)
         self.assertIn('class="icon-sun"', page)
         self.assertIn('class="icon-moon"', page)
-        self.assertIn("assets/app.css?v=7", page)
+        self.assertIn("assets/app.css?v=8", page)
 
 
 if __name__ == "__main__":

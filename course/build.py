@@ -423,7 +423,7 @@ def layout(title: str, active: str, body: str, extra_head: str = "", body_class:
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500&family=IBM+Plex+Mono:wght@400&family=Source+Sans+3:wght@400;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'"/>
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500&family=IBM+Plex+Mono:wght@400&family=Source+Sans+3:wght@400;600;700&display=swap"/></noscript>
-  <link rel="stylesheet" href="assets/app.css?v=7"/>
+  <link rel="stylesheet" href="assets/app.css?v=8"/>
   {extra_head}
 </head>
 <body{body_attr}>
@@ -465,7 +465,7 @@ def layout(title: str, active: str, body: str, extra_head: str = "", body_class:
   {index_panel()}
   <main id="contenido">{body}</main>
   {footer()}
-  <script src="assets/app.js?v=7" defer></script>
+  <script src="assets/app.js?v=8" defer></script>
   <script src="assets/pwa.js" defer></script>
 </body>
 </html>

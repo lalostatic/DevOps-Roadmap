@@ -1,3 +1,7 @@
+import { createLabShell } from "./lab-core/components/lab-shell.mjs";
+import { createMissionPanel } from "./lab-core/components/mission-panel.mjs";
+import { progressStore } from "./lab-core/progress-store.mjs";
+
 const STORAGE_KEY = "devops-roadmap-2026";
 const SLA_SECONDS = 5 * 60;
 
@@ -40,39 +44,79 @@ export class LabEngine {
   }
 
   mount() {
-    const hints = this.mode === "standard" ? `
-      <div class="lab-hint-controls">
-        <button class="btn btn-ghost" type="button" data-lab-hint>Mostrar pista</button>
-        <span class="tiny" data-lab-hint-count>0 de 3 pistas</span>
-      </div>
-      <p class="lab-hint-text" data-lab-hint-text hidden></p>` : "";
-    this.root.innerHTML = `
-      <div class="lab-frame">
-        <header class="lab-header">
-          <div>
-            <p class="n">Laboratorio · ${this.mode === "hacker" ? "Vía Hacker" : "Vía Estándar"}</p>
-            <h3>${this.definition.title}</h3>
-            <p>${this.definition.description}</p>
-          </div>
-          <div class="lab-header-actions">
-            <span class="lab-sla" data-lab-sla${this.mode === "standard" ? " hidden" : ""} aria-live="polite"></span>
-            <button type="button" class="btn btn-ghost" data-lab-inject>Inyectar fallo / Reiniciar reto</button>
-          </div>
-        </header>
-        <p class="lab-mode-note">${this.mode === "hacker"
-          ? "Sin pistas · SLA de 5:00 · resuelve con el menor número de acciones."
-          : "Pistas progresivas · validación paso a paso · los errores incluyen contexto."}</p>
-        <div class="lab-stage" data-lab-stage></div>
-        <div class="lab-feedback" data-lab-feedback role="status" aria-live="polite"></div>
-        ${hints}
-      </div>`;
-    this.stage = this.root.querySelector("[data-lab-stage]");
-    this.feedback = this.root.querySelector("[data-lab-feedback]");
+    const chapterId = this.chapterId();
+    const missionCount = this.definition.id === "git" ? 4 : 1;
+    progressStore.registerChapter(chapterId, missionCount, this.definition.id);
+    this.shell = createLabShell(this.root, {
+      title: this.definition.title,
+      description: this.definition.description,
+      mode: this.mode,
+      missionCount,
+      onReset: () => this.startIncident(),
+    });
+    this.stage = this.shell.simulator;
+    this.feedback = this.root.ownerDocument.createElement("div");
+    this.feedback.className = "lab-feedback";
+    this.feedback.dataset.labFeedback = "";
+    this.feedback.setAttribute("role", "status");
+    this.feedback.setAttribute("aria-live", "polite");
+    this.shell.shell.append(this.feedback);
+    if (this.definition.id !== "git") this.mountSharedMissionPanel(chapterId);
+    else {
+      this.shell.panel.hidden = true;
+      this.shell.simulator.classList.add("lab-stage-full");
+    }
     this.definition.render(this.stage, this);
-    this.root.querySelector("[data-lab-inject]").addEventListener("click", () => this.startIncident());
-    this.root.querySelector("[data-lab-hint]")?.addEventListener("click", () => this.showHint());
     window.addEventListener("pagehide", () => this.destroy(), { once: true });
     this.startIncident();
+  }
+
+  chapterId() {
+    const ids = {
+      git: "01-git", code: "02-lenguaje", linux: "03-linux", network: "04-redes",
+      server: "05-servidores", containers: "06-contenedores", orchestration: "07-kubernetes",
+      iac: "08-iac", cicd: "09-cicd", observability: "10-observabilidad",
+      cloud: "11-cloud", workflow: "12-ingenieria", devsecops: "13-devsecops",
+    };
+    return ids[this.definition.id];
+  }
+
+  mountSharedMissionPanel(chapterId) {
+    const hints = [...(this.definition.hints || [])].slice(0, 3);
+    while (hints.length < 3) hints.push("Inspecciona el estado y prueba una acción coherente con el objetivo.");
+    const alreadyCompleted = progressStore.isMissionCompleted(chapterId, `${this.definition.id}-simulation`);
+    this.missionState = { completed: Boolean(alreadyCompleted || this.labProgress.solved) };
+    const mission = {
+      id: `${this.definition.id}-simulation`,
+      chapterId,
+      title: this.definition.title,
+      description: this.definition.description,
+      objective: this.definition.solved || this.definition.description,
+      hints,
+      setupState: () => ({ completed: false }),
+      validate: (state) => ({
+        completed: Boolean(state.completed),
+        objectives: [{ id: "resolved", label: "Completa la simulación del capítulo.", passed: Boolean(state.completed) }],
+      }),
+    };
+    this.missionPanel = createMissionPanel(this.shell.panel, {
+      mission,
+      mode: this.mode,
+      progress: progressStore,
+      onReset: () => this.startIncident(),
+      onNext: () => this.startIncident(),
+      onHint: () => {
+        this.labProgress.hintsUsed += 1;
+        this.persist();
+      },
+    });
+    this.missionPanel.update(this.missionState);
+    this.refreshMissionProgress = () => {
+      const current = progressStore.getChapterProgress(chapterId);
+      this.shell.progress.textContent = `${current.completed}/${current.total} retos`;
+    };
+    this.refreshMissionProgress();
+    this.unsubscribeProgress = progressStore.subscribe(this.refreshMissionProgress);
   }
 
   startIncident() {
@@ -91,12 +135,12 @@ export class LabEngine {
       : this.mode === "hacker"
       ? "INCIDENT OPEN · SERVICIO NO DISPONIBLE"
       : "Incidente iniciado. Inspecciona el estado y corrige el problema.";
-    const hintText = this.root.querySelector("[data-lab-hint-text]");
-    if (hintText) {
-      hintText.hidden = true;
-      hintText.textContent = "";
+    if (this.missionPanel) {
+      this.missionPanel.model.hintIndex = 0;
+      const saved = progressStore.isMissionCompleted(this.chapterId(), `${this.definition.id}-simulation`);
+      this.missionState.completed = Boolean(saved || this.labProgress.solved);
+      this.missionPanel.update(this.missionState);
     }
-    this.updateHintCount();
     this.definition.reset(this);
     if (this.mode === "hacker") {
       this.updateTimer();
@@ -109,7 +153,7 @@ export class LabEngine {
   }
 
   updateTimer() {
-    const timer = this.root.querySelector("[data-lab-sla]");
+    const timer = this.shell?.header.querySelector("[data-lab-sla]");
     if (!timer) return;
     const minutes = Math.floor(this.secondsLeft / 60);
     const seconds = String(this.secondsLeft % 60).padStart(2, "0");
@@ -118,20 +162,17 @@ export class LabEngine {
   }
 
   updateHintCount() {
-    const counter = this.root.querySelector("[data-lab-hint-count]");
-    if (counter) counter.textContent = `${this.hintIndex} de 3 pistas`;
-    const button = this.root.querySelector("[data-lab-hint]");
-    if (button) button.disabled = this.hintIndex >= Math.min(3, this.definition.hints.length);
+    if (!this.missionPanel) return;
+    this.missionPanel.model.hintIndex = this.hintIndex;
+    this.missionPanel.update(this.missionState);
   }
 
   showHint() {
-    if (this.mode !== "standard" || this.hintIndex >= Math.min(3, this.definition.hints.length)) return;
-    const hint = this.definition.hints[this.hintIndex++];
-    const hintText = this.root.querySelector("[data-lab-hint-text]");
-    hintText.textContent = hint;
-    hintText.hidden = false;
+    if (this.mode !== "standard" || !this.missionPanel) return;
+    const hint = this.missionPanel.model.revealHint();
+    if (!hint) return;
+    this.hintIndex = this.missionPanel.model.hintIndex;
     this.labProgress.hintsUsed += 1;
-    this.updateHintCount();
     this.persist();
   }
 
@@ -164,6 +205,10 @@ export class LabEngine {
     this.finished = true;
     window.clearInterval(this.timer);
     this.labProgress.solved = true;
+    if (this.missionPanel) {
+      this.missionState.completed = true;
+      this.missionPanel.update(this.missionState);
+    }
     this.labProgress.bestActions = typeof this.labProgress.bestActions !== "number"
       ? this.actions
       : Math.min(this.labProgress.bestActions, this.actions);
@@ -182,6 +227,7 @@ export class LabEngine {
   }
 
   persist() {
+    this.progress = progressStore.getData();
     this.progress.labs[this.definition.id] = this.labProgress;
     this.progress.version = 3;
     try {
@@ -198,30 +244,40 @@ export class LabEngine {
 
   destroy() {
     window.clearInterval(this.timer);
+    this.unsubscribeProgress?.();
+    this.missionPanel?.destroy();
     this.definition.destroy?.();
   }
 }
 
 const loaders = {
   git: () => import("./git-lab.js"),
-  code: () => import("./code-lab.js"),
-  linux: () => import("./linux-lab.js"),
-  observability: () => import("./observability-lab.js"),
-  network: () => import("./platform-labs.js").then(({ definitions }) => ({ definition: definitions.network })),
-  server: () => import("./platform-labs.js").then(({ definitions }) => ({ definition: definitions.server })),
-  containers: () => import("./platform-labs.js").then(({ definitions }) => ({ definition: definitions.containers })),
-  orchestration: () => import("./platform-labs.js").then(({ definitions }) => ({ definition: definitions.orchestration })),
-  iac: () => import("./platform-labs.js").then(({ definitions }) => ({ definition: definitions.iac })),
-  cicd: () => import("./platform-labs.js").then(({ definitions }) => ({ definition: definitions.cicd })),
-  cloud: () => import("./platform-labs.js").then(({ definitions }) => ({ definition: definitions.cloud })),
-  workflow: () => import("./platform-labs.js").then(({ definitions }) => ({ definition: definitions.workflow })),
-  devsecops: () => import("./platform-labs.js").then(({ definitions }) => ({ definition: definitions.devsecops })),
+  code: () => import("./chapters/chapters-02-05.mjs").then(({ definitions }) => ({ definition: definitions.code })),
+  linux: () => import("./chapters/chapters-02-05.mjs").then(({ definitions }) => ({ definition: definitions.linux })),
+  network: () => import("./chapters/chapters-02-05.mjs").then(({ definitions }) => ({ definition: definitions.network })),
+  server: () => import("./chapters/chapters-02-05.mjs").then(({ definitions }) => ({ definition: definitions.server })),
+  containers: () => import("./chapters/chapters-06-09.mjs").then(({ definitions }) => ({ definition: definitions.containers })),
+  orchestration: () => import("./chapters/chapters-06-09.mjs").then(({ definitions }) => ({ definition: definitions.orchestration })),
+  iac: () => import("./chapters/chapters-06-09.mjs").then(({ definitions }) => ({ definition: definitions.iac })),
+  cicd: () => import("./chapters/chapters-06-09.mjs").then(({ definitions }) => ({ definition: definitions.cicd })),
+  observability: () => import("./chapters/chapters-10-13.mjs").then(({ definitions }) => ({ definition: definitions.observability })),
+  cloud: () => import("./chapters/chapters-10-13.mjs").then(({ definitions }) => ({ definition: definitions.cloud })),
+  workflow: () => import("./chapters/chapters-10-13.mjs").then(({ definitions }) => ({ definition: definitions.workflow })),
+  devsecops: () => import("./chapters/chapters-10-13.mjs").then(({ definitions }) => ({ definition: definitions.devsecops })),
 };
 
 export async function openLab(root) {
   const load = loaders[root.dataset.lab];
   if (!load) throw new Error(`Unknown lab: ${root.dataset.lab}`);
   const { definition } = await load();
+  if (!definition) throw new Error(`No hay una definición para el laboratorio ${root.dataset.lab}.`);
+  if (definition.missions) {
+    const saved = readProgress();
+    const { MissionLab } = await import("./lab-core/mission-lab.mjs");
+    const missionLab = new MissionLab(root, definition, saved.comfort === "hacker" ? "hacker" : "standard");
+    missionLab.mount();
+    return missionLab;
+  }
   const engine = new LabEngine(root, definition);
   engine.mount();
 }

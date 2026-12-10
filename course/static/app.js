@@ -16,6 +16,36 @@ const LAB_ID_BY_WEEK = {
   "12": "workflow",
   "13": "devsecops",
 };
+const LAB_CHAPTER_ID_BY_WEEK = {
+  "01": "01-git",
+  "02": "02-lenguaje",
+  "03": "03-linux",
+  "04": "04-redes",
+  "05": "05-servidores",
+  "06": "06-contenedores",
+  "07": "07-kubernetes",
+  "08": "08-iac",
+  "09": "09-cicd",
+  "10": "10-observabilidad",
+  "11": "11-cloud",
+  "12": "12-ingenieria",
+  "13": "13-devsecops",
+};
+const LAB_MISSION_COUNT_BY_WEEK = {
+  "01": 4,
+  "02": 3,
+  "03": 3,
+  "04": 3,
+  "05": 3,
+  "06": 3,
+  "07": 3,
+  "08": 3,
+  "09": 3,
+  "10": 3,
+  "11": 3,
+  "12": 3,
+  "13": 3,
+};
 const REVIEW_INTERVAL_DAYS = [1, 3, 7, 14, 30];
 const LAB_SKILLS = {
   "01": "Historial Git y ramas",
@@ -84,6 +114,7 @@ const defaultState = () => ({
   feynman: {},
   drills: {},
   labs: {},
+  labMissions: {},
   mistakes: {},
   review: {},
   project: {},
@@ -356,7 +387,14 @@ function percentFor(id, meta, s = loadState()) {
   const tasks = meta?.tasks || 4;
   const done = (w.pset || []).filter(Boolean).length;
   score += Math.round((done / tasks) * 35);
-  if (LAB_WEEK_IDS.has(id)) score = Math.round(score * 0.8) + (s.labs?.[LAB_ID_BY_WEEK[id]]?.solved ? 20 : 0);
+  if (LAB_WEEK_IDS.has(id)) {
+    const lab = s.labs?.[LAB_ID_BY_WEEK[id]];
+    const completed = s.labMissions?.[LAB_CHAPTER_ID_BY_WEEK[id]];
+    const missionRatio = lab?.solved
+      ? 1
+      : Math.min(1, (Array.isArray(completed) ? completed.length : 0) / LAB_MISSION_COUNT_BY_WEEK[id]);
+    score = Math.round(score * 0.8) + Math.round(missionRatio * 20);
+  }
   return Math.min(100, score);
 }
 
@@ -1085,6 +1123,7 @@ function normalizeProgressImport(envelope) {
     feynman: cleanProgressMap(imported.feynman, "Notas Feynman"),
     drills: cleanProgressMap(imported.drills, "Ejercicios"),
     labs: cleanProgressMap(imported.labs, "Laboratorios"),
+    labMissions: cleanProgressMap(imported.labMissions, "Misiones de laboratorio"),
     review: cleanProgressMap(imported.review, "Repaso"),
     mistakes: cleanProgressMap(imported.mistakes, "Errores"),
     project: isRecord(imported.project) ? imported.project : {},

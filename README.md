@@ -52,7 +52,9 @@ El progreso y las notas se guardan en `localStorage` del navegador y permanecen 
 
 Los laboratorios interactivos de los 12 capítulos y el Bonus se cargan bajo demanda. Incluyen simulaciones locales de Git, Linux, JavaScript, red, servidores, contenedores, Kubernetes, IaC, CI/CD, observabilidad, Cloud, flujo de PR y DevSecOps; no ejecutan comandos del equipo ni administran infraestructura real. El editor JavaScript ejecuta pruebas sintéticas en un Web Worker con límite de tiempo; el worker mejora la capacidad de respuesta, pero no es un sandbox para ejecutar código ajeno. El certificado del Proyecto es un resumen local imprimible con huella SHA-256; no está firmado ni acredita identidad.
 
-El laboratorio de Git muestra el grafo y el estado de la rama, los cambios y el área de preparación. Prepara `service.conf` con `git add` antes de crear un commit; los comandos sugeridos se pueden editar y los errores explican cómo avanzar. Usa las flechas ↑/↓ para recuperar comandos, Tab para autocompletar y los controles de la terminal para limpiar la salida o reiniciar el reto. Las pistas se revelan progresivamente.
+El laboratorio de Git incluye cuatro misiones sobre commits, ramas, Fast-Forward y fusión de tres vías. El motor y el repositorio son simulados en memoria: prepara los archivos con `git add`, ejecuta los comandos en la terminal y observa el grafo y los objetivos cambiar en vivo. El progreso de las misiones se guarda localmente; al completar las cuatro, el laboratorio Git queda resuelto en el progreso global. La vía estándar muestra objetivos y pistas progresivas; la vía hacker muestra solo el objetivo final.
+
+Los laboratorios comparten contratos JavaScript, `ProgressStore`, `LabShell`, `MissionPanel` y `TerminalBase` en `course/static/labs/lab-core/`. El store conserva la estructura existente de `devops-roadmap-2026` y sincroniza los retos resueltos con el porcentaje del curso. Los módulos de laboratorios se incluyen automáticamente en el precache del Service Worker.
 
 Para profundizar en Git, consulta el [libro Pro Git en español](https://git-scm.com/book/es/v2); los laboratorios del curso usan ejercicios y explicaciones originales.
 
