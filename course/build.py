@@ -397,7 +397,18 @@ def layout(title: str, active: str, body: str, extra_head: str = "", body_class:
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
   <title>{e(page_title)}</title>
   <meta name="description" content="{e(COURSE['lede'])}"/>
-  <meta name="theme-color" content="#0b0f14"/>
+  <meta name="theme-color" content="#f6f7f9"/>
+  <script>
+    (() => {{
+      let theme;
+      try {{ theme = localStorage.getItem("devops-roadmap-theme"); }} catch (error) {{ theme = null; }}
+      if (theme !== "light" && theme !== "dark") {{
+        theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      }}
+      document.documentElement.dataset.theme = theme;
+      document.querySelector('meta[name="theme-color"]').content = theme === "dark" ? "#0b0f14" : "#f6f7f9";
+    }})();
+  </script>
   <meta name="apple-mobile-web-app-capable" content="yes"/>
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
   <meta name="apple-mobile-web-app-title" content="DevOps Roadmap"/>
@@ -412,7 +423,7 @@ def layout(title: str, active: str, body: str, extra_head: str = "", body_class:
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500&family=IBM+Plex+Mono:wght@400&family=Source+Sans+3:wght@400;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'"/>
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500&family=IBM+Plex+Mono:wght@400&family=Source+Sans+3:wght@400;600;700&display=swap"/></noscript>
-  <link rel="stylesheet" href="assets/app.css?v=6"/>
+  <link rel="stylesheet" href="assets/app.css?v=7"/>
   {extra_head}
 </head>
 <body{body_attr}>
@@ -428,6 +439,15 @@ def layout(title: str, active: str, body: str, extra_head: str = "", body_class:
           <span class="menu-short">Menú</span>
           <span class="menu-long">Buscar temario</span>
           <kbd>/</kbd>
+        </button>
+        <button class="sound-btn theme-btn" type="button" data-theme-toggle aria-pressed="false" aria-label="Cambiar tema de color">
+          <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.7"/>
+            <path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+          </svg>
+          <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M20.2 15.1A8.5 8.5 0 0 1 8.9 3.8 8.6 8.6 0 1 0 20.2 15.1Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+          </svg>
         </button>
         <button class="sound-btn" type="button" data-sound-toggle aria-pressed="true" aria-label="Activar o silenciar sonido">
           <svg class="icon-sound-on" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
@@ -445,7 +465,7 @@ def layout(title: str, active: str, body: str, extra_head: str = "", body_class:
   {index_panel()}
   <main id="contenido">{body}</main>
   {footer()}
-  <script src="assets/app.js?v=6" defer></script>
+  <script src="assets/app.js?v=7" defer></script>
   <script src="assets/pwa.js" defer></script>
 </body>
 </html>
@@ -991,8 +1011,8 @@ def write_pwa() -> None:
         "start_url": "./index.html",
         "scope": "./",
         "display": "standalone",
-        "background_color": "#0b0f14",
-        "theme_color": "#0b0f14",
+        "background_color": "#f6f7f9",
+        "theme_color": "#f6f7f9",
         "lang": "es",
         "icons": [
             {"src": f"assets/icon-{size}.png", "sizes": f"{size}x{size}", "type": "image/png", "purpose": "any maskable"}

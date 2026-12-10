@@ -42,5 +42,17 @@ class PwaBuildTests(unittest.TestCase):
                 self.assertNotEqual(worker, (output / "service-worker.js").read_text(encoding="utf-8"))
 
 
+class ThemeBuildTests(unittest.TestCase):
+    def test_theme_bootstrap_precedes_stylesheet_and_toggle_is_accessible(self):
+        page = build.layout("Prueba", "inicio", "<p>Contenido</p>")
+        self.assertLess(page.index("document.documentElement.dataset.theme"), page.index("assets/app.css"))
+        self.assertIn('window.matchMedia("(prefers-color-scheme: dark)")', page)
+        self.assertIn('localStorage.getItem("devops-roadmap-theme")', page)
+        self.assertIn('data-theme-toggle aria-pressed="false" aria-label="Cambiar tema de color"', page)
+        self.assertIn('class="icon-sun"', page)
+        self.assertIn('class="icon-moon"', page)
+        self.assertIn("assets/app.css?v=7", page)
+
+
 if __name__ == "__main__":
     unittest.main()

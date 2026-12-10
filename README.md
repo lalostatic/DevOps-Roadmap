@@ -52,6 +52,10 @@ El progreso y las notas se guardan en `localStorage` del navegador y permanecen 
 
 Los laboratorios interactivos de los 12 capítulos y el Bonus se cargan bajo demanda. Incluyen simulaciones locales de Git, Linux, JavaScript, red, servidores, contenedores, Kubernetes, IaC, CI/CD, observabilidad, Cloud, flujo de PR y DevSecOps; no ejecutan comandos del equipo ni administran infraestructura real. El editor JavaScript ejecuta pruebas sintéticas en un Web Worker con límite de tiempo; el worker mejora la capacidad de respuesta, pero no es un sandbox para ejecutar código ajeno. El certificado del Proyecto es un resumen local imprimible con huella SHA-256; no está firmado ni acredita identidad.
 
+El laboratorio de Git muestra el grafo y el estado de la rama, los cambios y el área de preparación. Prepara `service.conf` con `git add` antes de crear un commit; los comandos sugeridos se pueden editar y los errores explican cómo avanzar. Usa las flechas ↑/↓ para recuperar comandos, Tab para autocompletar y los controles de la terminal para limpiar la salida o reiniciar el reto. Las pistas se revelan progresivamente.
+
+Para profundizar en Git, consulta el [libro Pro Git en español](https://git-scm.com/book/es/v2); los laboratorios del curso usan ejercicios y explicaciones originales.
+
 ## Créditos
 
 Roadmap original: TechWorld With Milan. Este repositorio es un curso derivado en español, no un reemplazo del PDF original.

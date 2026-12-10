@@ -113,6 +113,53 @@ function saveState(state) {
   window.dispatchEvent(new Event("progress-change"));
 }
 
+const THEME_KEY = "devops-roadmap-theme";
+
+function applyTheme(theme) {
+  const isDark = theme === "dark";
+  document.documentElement.dataset.theme = isDark ? "dark" : "light";
+  document.querySelectorAll("[data-theme-toggle]").forEach((button) => {
+    button.setAttribute("aria-pressed", isDark ? "true" : "false");
+    button.setAttribute("aria-label", isDark ? "Cambiar a modo claro" : "Cambiar a modo oscuro");
+  });
+  const themeColor = document.querySelector('meta[name="theme-color"]');
+  if (themeColor) themeColor.content = isDark ? "#0b0f14" : "#f6f7f9";
+}
+
+function bindThemeToggle() {
+  const button = document.querySelector("[data-theme-toggle]");
+  if (!button) return;
+
+  button.addEventListener("click", () => {
+    const theme = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+    applyTheme(theme);
+    try {
+      localStorage.setItem(THEME_KEY, theme);
+    } catch (error) {
+      console.error("No se pudo guardar la preferencia de tema.", error);
+    }
+  });
+
+  const systemTheme = window.matchMedia("(prefers-color-scheme: dark)");
+  systemTheme.addEventListener("change", (event) => {
+    try {
+      if (!localStorage.getItem(THEME_KEY)) applyTheme(event.matches ? "dark" : "light");
+    } catch (error) {
+      console.error("No se pudo leer la preferencia de tema guardada.", error);
+      applyTheme(event.matches ? "dark" : "light");
+    }
+  });
+
+  window.addEventListener("storage", (event) => {
+    if (event.key !== THEME_KEY) return;
+    if (event.newValue === "light" || event.newValue === "dark") {
+      applyTheme(event.newValue);
+    } else if (event.newValue === null) {
+      applyTheme(systemTheme.matches ? "dark" : "light");
+    }
+  });
+}
+
 const Sfx = {
   enabled: localStorage.getItem(SOUND_KEY) !== "off",
   ctx: null,
@@ -1266,6 +1313,7 @@ bindBook();
 bindGlobalFlash();
 bindSelectFx();
 bindSound();
+bindThemeToggle();
 bindPageTransitions();
 bindPrefetch();
 window.addEventListener("progress-change", refreshVisibleProgress);
