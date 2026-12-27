@@ -57,13 +57,15 @@ Pass `--push` and `--watch` to `publish` only when ready to push `main` to GitHu
 
 ### Phase 1: Declarative Chapter Authoring & Schema Validation
 1. Author or update chapter data under `course/chapters/<NN>-<slug>.json` using micro-lessons of 3–5 minutes (`standard` with hints and command chips; `hacker` with SLA countdown, zero hints, and edge-case rules).
-2. Check exact JSON contract fields in [the schema reference](references/chapter-schema-guide.md).
-3. Run `validate` and inspect `--output` JSON to ensure zero schema errors and zero cross-chapter analogy leaks.
+2. Populate universal everyday analogies (`storyLead`), `visualTheme`, `guidedSteps`, and checkpoint `hint` fields via `course/domain_stories.py` without introducing age/level labels in visible copy.
+3. Check exact JSON contract fields in [the schema reference](references/chapter-schema-guide.md).
+4. Run `validate` and inspect `--output` JSON to ensure zero schema errors and zero cross-chapter analogy leaks.
 
 ### Phase 2: Offline 3D Graphics & Persistent WebGL Lifecycle
-1. Keep Three.js locally vendored under `course/static/vendor/three/` (`three.module.js`, `three.core.js`)—never add external CDN URLs that break offline PWA support.
-2. Put reusable PBR helpers (procedural textures, `PMREMGenerator` reflections, `PCFSoftShadowMap`, `ACESFilmicToneMapping`, holographic sprites, energy tubes, particle fields) in `course/static/game/graphics-3d.mjs`.
+1. Keep Three.js and its postprocessing/shader modules (`EffectComposer`, `UnrealBloomPass`, `OutputPass`) locally vendored under `course/static/vendor/three/`—never add external CDN URLs that break offline PWA support.
+2. Put reusable PBR + HDR helpers (procedural circuit bump maps, atmospheric sky domes, volumetric beacons, `createBloomPipeline`, `PMREMGenerator` reflections, crisp `toneMapped: false` dark labels) in `course/static/game/graphics-3d.mjs`, keeping `bloomPass.threshold >= 0.88` (dark) / `>= 0.98` (light) and low daylight fog (`<= 0.0045` campus).
 3. Instantiate `stage3dBox` and `mountMissionScene3D(...)` **once** outside `render()` inside sandbox components (`terminal-sandbox.mjs`, `universal-lab.mjs`), calling only `scene3d.updateState(...)` inside `render()` and `scene3d.destroy()` inside component `destroy()`.
+4. Trigger non-blocking micro-celebrations (`burstCelebration`, optional WebAudio tones) via `course/static/components/feedback-fx.mjs` on solved checkpoints and 3D missions.
 
 ### Phase 3: Build & Automated Suites
 1. Run `build` to execute `course/build.py` and regenerate all HTML, ESM modules, CSS, and Service Worker assets under `docs/`.
@@ -72,8 +74,8 @@ Pass `--push` and `--watch` to `publish` only when ready to push `main` to GitHu
 ### Phase 4: Headless Browser Visual & Responsive QA
 1. Stop any prior local preview server process and launch a fresh HTTP daemon on an unused port from `docs/`.
 2. Using the browser verification checklist from `verify --output`, inspect at minimum:
-   - **Desktop (`1280x800`)** and **Mobile (`390x844`)** on `index.html` (`Campus 3D` in light and dark themes; all 13 station pills visible/accessible; mobile HUD stacked below canvas without occlusion).
-   - **Representative chapters** (Chapter 01 Git, a mid-course container/K8s chapter like 06/07, and Chapter 13 DevSecOps): 1 intact canvas per `.mission-3d-host`, real simulator command updating the 3D scene live, single-line stage switcher tabs, comfortable bottom padding, and **0 console errors**.
+   - **Desktop (`1280x800`)** and **Mobile (`390x844`)** on `index.html` (`Campus 3D` in light and dark themes; crisp daylight geometry without fog washout; crisp readable 3D plaques without bloom glare when toggling themes; zero prohibited age/level strings; all 13 station pills visible/accessible; mobile HUD stacked below canvas without occlusion).
+   - **Representative chapters** (Chapter 01 Git, a mid-course container/K8s chapter like 06/07, and Chapter 13 DevSecOps): 1 intact canvas per `.mission-3d-host`, real simulator command (including Bit 1-click guided step in `Estándar`) updating the 3D scene live, single-line stage switcher tabs, comfortable bottom padding, and **0 console errors**.
 3. Stop the temporary preview server once screenshots confirm all visual fixes.
 
 ### Phase 5: Strict Publish to GitHub Pages
