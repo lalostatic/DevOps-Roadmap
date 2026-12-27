@@ -1,0 +1,473 @@
+{
+  "schemaVersion": 1,
+  "id": "13",
+  "slug": "devsecops",
+  "labId": "devsecops",
+  "num": 13,
+  "title": "Bonus: DevSecOps",
+  "shortTitle": "DevSecOps",
+  "hours": "6–10 h",
+  "skills": [
+    "SAST/DAST",
+    "Secretos",
+    "Políticas",
+    "Supply chain"
+  ],
+  "goal": "Meter la seguridad en el tubo, no al final como un veto sorpresa.",
+  "why": "El bonus del roadmap original: integrar seguridad en DevOps. Automatizar análisis de código y de apps en ejecución, cuidar secretos y fijar políticas.",
+  "rubric": {
+    "correctness": "El pipeline detecta al menos una clase de problema de seguridad.",
+    "design": "Hay política escrita y un lugar donde se aplica.",
+    "style": "Los secretos de lab no son reales; los reales no están en el repo."
+  },
+  "glossary": {
+    "Secretos": "Vault, SOPS, secrets del CI, managers de la nube. Nunca el chat.",
+    "SBOM": "Lista de ingredientes del artefacto. Útil cuando sale el próximo CVE.",
+    "Imagen": "Escanea (Trivy, Grype). No corras latest ciego.",
+    "Política": "Como código. El clúster rechaza pods privilegiados.",
+    "Qué es DevSecOps": "Integrar la seguridad en el ciclo DevOps, no dejarla para un veto el último martes del año.",
+    "En qué se diferencia SAST de DAST": "SAST analiza el código en reposo. DAST ataca la aplicación mientras corre.",
+    "Qué es SCA": "Software Composition Analysis: el riesgo que entra por las dependencias.",
+    "Qué es un SBOM": "La lista de ingredientes del artefacto: qué librerías, qué versiones, qué licencias.",
+    "Cuál es la regla de los secretos": "Nunca en Git. Siempre rotables. Si se filtró, se revoca; borrar el commit no basta."
+  },
+  "liveProject": {
+    "systemName": "status-board-devops",
+    "chapterTitle": "Hito 13 · DevSecOps",
+    "summary": "Evolución del sistema `status-board-devops` en el capítulo 13: Cerrar auditoría DevSecOps con 0 secretos, SAST/DAST limpio y Policy Gate.",
+    "defaultRepoName": "status-board-devops",
+    "chapterId": "13-devsecops",
+    "labId": "devsecops",
+    "milestones": [
+      {
+        "id": "m-13-main",
+        "label": "Cerrar auditoría DevSecOps con 0 secretos, SAST/DAST limpio y Policy Gate",
+        "source": "lab:13-devsecops",
+        "artifact": "Sistema blindado 100%"
+      }
+    ],
+    "roadmapEvolution": [
+      {
+        "chapter": "01–03",
+        "title": "Git, Código, Linux",
+        "state": "done",
+        "output": "Repo + Scripts + SO"
+      },
+      {
+        "chapter": "04–06",
+        "title": "Red, Proxy, Docker",
+        "state": "done",
+        "output": "TLS + Nginx + Contenedor"
+      },
+      {
+        "chapter": "07–09",
+        "title": "K8s, IaC, CI/CD",
+        "state": "done",
+        "output": "Clúster + Terraform + Pipeline"
+      },
+      {
+        "chapter": "10–13",
+        "title": "Obs, Cloud, Sec",
+        "state": "active",
+        "output": "Telemetría + VPC + DevSecOps"
+      }
+    ]
+  },
+  "lessons": [
+    {
+      "id": "13-modelo-mental",
+      "title": "Modelo mental y analogía 3D",
+      "duration": "3 min",
+      "summary": "Meter la seguridad en el tubo, no al final como un veto sorpresa.",
+      "stage": {
+        "kind": "visual-analogy",
+        "title": "Analogía 3D: La Aduana de Seguridad Continua",
+        "subtitle": "Integra controles tempranos (Shift-Left) sin paralizar al equipo.",
+        "steps": [
+          {
+            "id": "secrets",
+            "label": "1. Detector de llaves (Secret Scan)",
+            "actionLabel": "Escanear y revocar secretos",
+            "zone": "mesa",
+            "analogyText": "Detectas una llave olvidada antes de enviarla al repositorio público y la rotas de raíz.",
+            "gitTerm": "`secret scan` & `remove`"
+          },
+          {
+            "id": "sast",
+            "label": "2. Rayos X al código (SAST)",
+            "actionLabel": "Corregir código en reposo",
+            "zone": "bandeja",
+            "analogyText": "Revisas los planos buscando fallas estructurales antes de abrir el edificio.",
+            "gitTerm": "SAST (`sast scan` / `fix`)"
+          },
+          {
+            "id": "dast",
+            "label": "3. Prueba en vivo (DAST)",
+            "actionLabel": "Probar app en ejecución",
+            "zone": "boveda",
+            "analogyText": "Pruebas cerraduras y alarmas con el sistema encendido en staging.",
+            "gitTerm": "DAST (`dast scan` / `fix`)"
+          },
+          {
+            "id": "policy",
+            "label": "4. Sello y Política (Policy as Code)",
+            "actionLabel": "Exigir firma y mínimo privilegio",
+            "zone": "rama",
+            "analogyText": "Ningún paquete sin firma verificada ni permiso excesivo entra al clúster.",
+            "gitTerm": "`policy set` + `policy check`"
+          }
+        ]
+      },
+      "standard": {
+        "blocks": [
+          {
+            "type": "p",
+            "text": "El bonus del roadmap original: integrar seguridad en DevOps. Automatizar análisis de código y de apps en ejecución, cuidar secretos y fijar políticas."
+          },
+          {
+            "type": "callout",
+            "title": "Antes de memorizar comandos",
+            "text": "Interactúa con los 4 pasos de la analogía a la derecha para construir el mapa mental sin jerga innecesaria."
+          },
+          {
+            "type": "ul",
+            "items": [
+              "**Secretos**: Vault, SOPS, secrets del CI, managers de la nube. Nunca el chat.",
+              "**SBOM**: Lista de ingredientes del artefacto. Útil cuando sale el próximo CVE.",
+              "**Imagen**: Escanea (Trivy, Grype). No corras latest ciego.",
+              "**Política**: Como código. El clúster rechaza pods privilegiados."
+            ]
+          }
+        ]
+      },
+      "hacker": {
+        "blocks": [
+          {
+            "type": "p",
+            "text": "El bonus del roadmap original: integrar seguridad en DevOps. Automatizar análisis de código y de apps en ejecución, cuidar secretos y fijar políticas."
+          },
+          {
+            "type": "callout",
+            "title": "Criterios de ingeniería (Rúbrica)",
+            "text": "Correctitud: El pipeline detecta al menos una clase de problema de seguridad. · Diseño: Hay política escrita y un lugar donde se aplica. · Estilo: Los secretos de lab no son reales; los reales no están en el repo."
+          }
+        ]
+      },
+      "checkpoint": {
+        "kind": "single-choice",
+        "prompt": "DevSecOps busca:",
+        "options": [
+          "Dejar la seguridad para el último martes del año",
+          "Integrar seguridad en el flujo DevOps",
+          "Eliminar firewalls",
+          "Prohibir la nube"
+        ],
+        "answer": 1,
+        "explain": "Seguridad continua."
+      }
+    },
+    {
+      "id": "13-arquitectura",
+      "title": "Arquitectura interactiva y fallos en cadena",
+      "duration": "4 min",
+      "summary": "Explora cada componente del sistema y simula qué pasa cuando un nodo falla.",
+      "stage": {
+        "kind": "arch-diagram",
+        "title": "Aduana DevSecOps: Secretos → SAST → DAST → Policy",
+        "subtitle": "Simula saltar la auditoría de secretos o permitir contenedores privilegiados.",
+        "nodes": [
+          {
+            "id": "secrets",
+            "label": "Secret Scan",
+            "sublabel": "Cero llaves en Git",
+            "x": 85,
+            "y": 95,
+            "command": "secret scan / remove",
+            "normal": "Bloquea credenciales antes del merge y exige rotación inmediata.",
+            "failureTitle": "Llave AWS activa en commit",
+            "failure": "Bots escanean repositorios en segundos y secuestran cuentas cloud.",
+            "cascade": [
+              "sast",
+              "policy"
+            ]
+          },
+          {
+            "id": "sast",
+            "label": "SAST & SCA",
+            "sublabel": "Código + Deps",
+            "x": 255,
+            "y": 95,
+            "command": "sast scan / fix",
+            "normal": "Analiza código estático y dependencias (SBOM) en cada PR.",
+            "failureTitle": "SQL Injection o CVE crítico",
+            "failure": "Vulnerabilidades conocidas llegan directo a producción.",
+            "cascade": [
+              "dast",
+              "policy"
+            ]
+          },
+          {
+            "id": "dast",
+            "label": "DAST",
+            "sublabel": "App corriendo",
+            "x": 425,
+            "y": 95,
+            "command": "dast scan / fix",
+            "normal": "Valida cabeceras, autenticación y rutas en un entorno en ejecución.",
+            "failureTitle": "XSS o fallo de auth en runtime",
+            "failure": "Bug invisible en análisis estático explotable en navegador.",
+            "cascade": [
+              "policy"
+            ]
+          },
+          {
+            "id": "policy",
+            "label": "Policy Gate",
+            "sublabel": "Firma + No-Root",
+            "x": 585,
+            "y": 95,
+            "command": "policy set / check",
+            "normal": "Verifica artefacto firmado, licencias aprobadas y mínimo privilegio.",
+            "failureTitle": "Contenedor privileged: true",
+            "failure": "Compromiso del contenedor escala a control total del nodo.",
+            "cascade": []
+          }
+        ],
+        "edges": [
+          [
+            "secrets",
+            "sast"
+          ],
+          [
+            "sast",
+            "dast"
+          ],
+          [
+            "dast",
+            "policy"
+          ]
+        ]
+      },
+      "standard": {
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Haz clic sobre cada nodo del diagrama para entender su función normal y activa «Simular fallo aquí» para observar el impacto en cascada."
+          },
+          {
+            "type": "ul",
+            "items": [
+              "Añade un scan de secretos (gitleaks o similar) al pipeline.",
+              "Escanea tu imagen Docker.",
+              "Mueve un secreto de un archivo a una variable de entorno.",
+              "Lee un informe SAST aunque sea de un linter de seguridad básico."
+            ]
+          }
+        ]
+      },
+      "hacker": {
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Analiza los puntos únicos de fallo y la propagación entre capas antes de entrar al simulador 3D."
+          },
+          {
+            "type": "ul",
+            "items": [
+              "**Firma**: Firma una imagen (cosign) y verifica antes de desplegar.",
+              "**Policy as code**: Una regla de Kyverno/OPA que rechace privileged: true."
+            ]
+          }
+        ]
+      },
+      "checkpoint": {
+        "kind": "block-builder",
+        "prompt": "Ordena la auditoría DevSecOps antes de liberar una versión a producción:",
+        "blocks": [
+          {
+            "id": "b1",
+            "code": "secret scan & remove (cero credenciales en repo)"
+          },
+          {
+            "id": "b2",
+            "code": "sast fix & sast scan (limpiar código en reposo)"
+          },
+          {
+            "id": "b3",
+            "code": "dast fix & dast scan (validar app en staging)"
+          },
+          {
+            "id": "b4",
+            "code": "policy set artifact signed && policy check"
+          }
+        ],
+        "distractors": [
+          {
+            "id": "d1",
+            "code": "Desactivar escáneres para acelerar el viernes"
+          }
+        ],
+        "expectedOrder": [
+          "b1",
+          "b2",
+          "b3",
+          "b4"
+        ],
+        "explain": "Secretos → análisis estático (SAST) → análisis dinámico (DAST) → compuerta de políticas."
+      }
+    },
+    {
+      "id": "13-mision-3d",
+      "title": "Misión 3D en vivo: DevSecOps",
+      "duration": "5 min",
+      "summary": "Opera la consola real conectada a la escena 3D WebGL del capítulo y supera las 3 misiones.",
+      "stage": {
+        "kind": "mission-3d",
+        "labId": "devsecops",
+        "sceneKind": "devsecops",
+        "title": "Escenario 3D · DevSecOps",
+        "subtitle": "Ejecuta comandos reales en el simulador; la escena 3D reacciona en vivo a cada cambio de estado.",
+        "quickCommands": [
+          "secret scan",
+          "secret remove API_KEY",
+          "sast scan",
+          "dast scan",
+          "policy check"
+        ]
+      },
+      "standard": {
+        "blocks": [
+          {
+            "type": "p",
+            "text": "La escena 3D de la derecha refleja en tiempo real el estado del sistema. Usa la terminal con autocompletado (`Tab`) o los chips de comando rápido para completar las 3 misiones."
+          },
+          {
+            "type": "callout",
+            "title": "Problem set recomendado",
+            "text": "Secretos · CVE · Amenaza corta · Política"
+          }
+        ]
+      },
+      "hacker": {
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Modo Hacker activo: las pistas y los atajos de comando están ocultos. Resuelve las 3 misiones dentro del **SLA simulado de 5:00**."
+          },
+          {
+            "type": "callout",
+            "title": "Exigencia de calidad",
+            "text": "El pipeline detecta al menos una clase de problema de seguridad. Hay política escrita y un lugar donde se aplica."
+          }
+        ]
+      },
+      "checkpoint": {
+        "kind": "single-choice",
+        "prompt": "SAST es:",
+        "options": [
+          "Atacar la app en ejecución",
+          "Analizar código en reposo",
+          "Un load balancer",
+          "Un ritual Scrum"
+        ],
+        "answer": 1,
+        "explain": "Static Application Security Testing."
+      }
+    },
+    {
+      "id": "13-proyecto-vivo",
+      "title": "Proyecto Integrador Vivo + Consolidación",
+      "duration": "4 min",
+      "summary": "Conecta este capítulo con la evolución del sistema vivo `status-board-devops`.",
+      "stage": {
+        "kind": "live-project",
+        "title": "Proyecto Integrador Vivo · Hito 13",
+        "subtitle": "Tu sistema continúa creciendo capítulo a capítulo sobre la base construida anteriormente."
+      },
+      "standard": {
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Al completar las misiones de **DevSecOps**, tu sistema `status-board-devops` suma el artefacto: `Sistema blindado 100%`."
+          },
+          {
+            "type": "ul",
+            "items": [
+              "**Secretos**: Demuestra un repo limpio: pre-commit o pipeline que falle si hay AWS keys de ejemplo.",
+              "**CVE**: Escanea la imagen y documenta un hallazgo: ¿lo aceptas, lo parchas o lo mitigas?",
+              "**Amenaza corta**: Tres amenazas de tu app de lab y un control para cada una.",
+              "**Política**: Escribe en prosa la política: no root, no :latest, no puertos abiertos de más."
+            ]
+          }
+        ]
+      },
+      "hacker": {
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Verifica que tu hito `Sistema blindado 100%` cumple los criterios de producción sin deuda técnica."
+          },
+          {
+            "type": "ul",
+            "items": [
+              "**Firma**: Firma una imagen (cosign) y verifica antes de desplegar.",
+              "**Policy as code**: Una regla de Kyverno/OPA que rechace privileged: true."
+            ]
+          }
+        ]
+      },
+      "checkpoint": {
+        "kind": "single-choice",
+        "prompt": "Un secreto en Git es:",
+        "options": [
+          "Buena documentación",
+          "Un incidente en potencia, aunque lo borres después",
+          "Un tipo de pod",
+          "Un SLO"
+        ],
+        "answer": 1,
+        "explain": "El historial lo conserva."
+      }
+    }
+  ],
+  "feynman": "Explícale a un product manager por qué un scanner en el PR es más barato que un titular de filtración.",
+  "flash": [
+    [
+      "¿Qué es DevSecOps?",
+      "Integrar la seguridad en el ciclo DevOps, no dejarla para un veto el último martes del año."
+    ],
+    [
+      "¿En qué se diferencia SAST de DAST?",
+      "SAST analiza el código en reposo. DAST ataca la aplicación mientras corre."
+    ],
+    [
+      "¿Qué es SCA?",
+      "Software Composition Analysis: el riesgo que entra por las dependencias."
+    ],
+    [
+      "¿Qué es un SBOM?",
+      "La lista de ingredientes del artefacto: qué librerías, qué versiones, qué licencias."
+    ],
+    [
+      "¿Cuál es la regla de los secretos?",
+      "Nunca en Git. Siempre rotables. Si se filtró, se revoca; borrar el commit no basta."
+    ]
+  ],
+  "resources": [
+    [
+      "Repo original del roadmap",
+      "https://github.com/milanm/DevOps-Roadmap",
+      "Fuente"
+    ],
+    [
+      "OWASP Top 10",
+      "https://owasp.org/www-project-top-ten/",
+      "Gratis"
+    ],
+    [
+      "How HTTPS works",
+      "https://howhttps.works/",
+      "Gratis"
+    ]
+  ]
+}

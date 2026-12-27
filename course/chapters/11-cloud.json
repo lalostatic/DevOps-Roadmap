@@ -1,0 +1,470 @@
+{
+  "schemaVersion": 1,
+  "id": "11",
+  "slug": "cloud",
+  "labId": "cloud",
+  "num": 11,
+  "title": "Un proveedor cloud",
+  "shortTitle": "Cloud",
+  "hours": "12–20 h",
+  "skills": [
+    "IaaS, PaaS, SaaS",
+    "Disponibilidad",
+    "Administración",
+    "Diseño e implementación"
+  ],
+  "goal": "Pensar en APIs de infraestructura, no en un único servidor bajo el escritorio.",
+  "why": "Los proveedores exponen APIs para crear recursos con fronteras de seguridad y de cobro. La nube corre en centros de datos, pero se siente como una plataforma. Saber provisionar, configurar y asegurar es el corazón del DevOps moderno — y de su complejidad.",
+  "rubric": {
+    "correctness": "El lab se puede crear y destruir con instrucciones claras.",
+    "design": "IAM mínimo, red justificada, sin 0.0.0.0/0 en SSH si puedes evitarlo.",
+    "style": "Etiquetas y alerta de costo."
+  },
+  "glossary": {
+    "IAM": "Quién puede qué sobre cuál recurso. El error más caro es una llave de admin en un repo.",
+    "Región y zona": "La región es un geografía; la zona es un edificio (casi). Multi-AZ no es multi-región.",
+    "Security group": "Firewall de instancias. Egress también importa.",
+    "Cuenta y organización": "Separa prod de sandbox. El blast radius es un diseño, no un accidente.",
+    "Cuáles son las nubes más comunes": "AWS, Azure y Google Cloud. Aprende una de verdad; las demás se parecen.",
+    "Qué significan IaaS, PaaS y SaaS": "Infraestructura, plataforma y software como servicio. Tú operas menos a medida que subes.",
+    "Qué es una región cloud": "Un conjunto de zonas en una geografía. Multi-zona aguanta un fallo de edificio; multi-región, un fallo de país."
+  },
+  "liveProject": {
+    "systemName": "status-board-devops",
+    "chapterTitle": "Hito 11 · Cloud",
+    "summary": "Evolución del sistema `status-board-devops` en el capítulo 11: Diseñar topología Cloud segura, multi-AZ y optimizada en costo.",
+    "defaultRepoName": "status-board-devops",
+    "chapterId": "11-cloud",
+    "labId": "cloud",
+    "milestones": [
+      {
+        "id": "m-11-main",
+        "label": "Diseñar topología Cloud segura, multi-AZ y optimizada en costo",
+        "source": "lab:11-cloud",
+        "artifact": "Arquitectura VPC + IAM"
+      }
+    ],
+    "roadmapEvolution": [
+      {
+        "chapter": "01–03",
+        "title": "Git, Código, Linux",
+        "state": "done",
+        "output": "Repo + Scripts + SO"
+      },
+      {
+        "chapter": "04–06",
+        "title": "Red, Proxy, Docker",
+        "state": "done",
+        "output": "TLS + Nginx + Contenedor"
+      },
+      {
+        "chapter": "07–09",
+        "title": "K8s, IaC, CI/CD",
+        "state": "done",
+        "output": "Clúster + Terraform + Pipeline"
+      },
+      {
+        "chapter": "10–13",
+        "title": "Obs, Cloud, Sec",
+        "state": "active",
+        "output": "Telemetría + VPC + DevSecOps"
+      }
+    ]
+  },
+  "lessons": [
+    {
+      "id": "11-modelo-mental",
+      "title": "Modelo mental y analogía 3D",
+      "duration": "3 min",
+      "summary": "Pensar en APIs de infraestructura, no en un único servidor bajo el escritorio.",
+      "stage": {
+        "kind": "visual-analogy",
+        "title": "Analogía 3D: El Campus Nube Multi-Zona",
+        "subtitle": "Separa red pública de privada, otorga mínimo privilegio IAM y cuida el presupuesto.",
+        "steps": [
+          {
+            "id": "net",
+            "label": "1. Zona Privada vs Pública",
+            "actionLabel": "Conectar subnets por gateway",
+            "zone": "mesa",
+            "analogyText": "Solo la recepción da a la calle (subnet pública); las bases de datos duermen atrás (privada).",
+            "gitTerm": "VPC (`topology connect`)"
+          },
+          {
+            "id": "iam",
+            "label": "2. Credencial mínima (IAM)",
+            "actionLabel": "Revocar permisos excesivos",
+            "zone": "bandeja",
+            "analogyText": "El jardinero no recibe llaves de la bóveda del banco; cada rol solo tiene lo indispensable.",
+            "gitTerm": "IAM (`iam revoke` / `grant`)"
+          },
+          {
+            "id": "sla",
+            "label": "3. Redundancia multi-zona",
+            "actionLabel": "Asegurar SLA con 2 zonas",
+            "zone": "boveda",
+            "analogyText": "Si falla la luz en un edificio, el edificio vecino asume el tráfico sin caer el servicio.",
+            "gitTerm": "Multi-AZ (`sla set`)"
+          },
+          {
+            "id": "cost",
+            "label": "4. Apagar luces ociosas",
+            "actionLabel": "Optimizar costo sin romper SLA",
+            "zone": "rama",
+            "analogyText": "Redimensionas máquinas sobredimensionadas y destruyes labs olvidados.",
+            "gitTerm": "FinOps (`cost optimize`)"
+          }
+        ]
+      },
+      "standard": {
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Los proveedores exponen APIs para crear recursos con fronteras de seguridad y de cobro. La nube corre en centros de datos, pero se siente como una plataforma. Saber provisionar, configurar y asegurar es el corazón del DevOps moderno — y de su complejidad."
+          },
+          {
+            "type": "callout",
+            "title": "Antes de memorizar comandos",
+            "text": "Interactúa con los 4 pasos de la analogía a la derecha para construir el mapa mental sin jerga innecesaria."
+          },
+          {
+            "type": "ul",
+            "items": [
+              "**IAM**: Quién puede qué sobre cuál recurso. El error más caro es una llave de admin en un repo.",
+              "**Región y zona**: La región es un geografía; la zona es un edificio (casi). Multi-AZ no es multi-región.",
+              "**Security group**: Firewall de instancias. Egress también importa.",
+              "**Cuenta y organización**: Separa prod de sandbox. El blast radius es un diseño, no un accidente."
+            ]
+          }
+        ]
+      },
+      "hacker": {
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Los proveedores exponen APIs para crear recursos con fronteras de seguridad y de cobro. La nube corre en centros de datos, pero se siente como una plataforma. Saber provisionar, configurar y asegurar es el corazón del DevOps moderno — y de su complejidad."
+          },
+          {
+            "type": "callout",
+            "title": "Criterios de ingeniería (Rúbrica)",
+            "text": "Correctitud: El lab se puede crear y destruir con instrucciones claras. · Diseño: IAM mínimo, red justificada, sin 0.0.0.0/0 en SSH si puedes evitarlo. · Estilo: Etiquetas y alerta de costo."
+          }
+        ]
+      },
+      "checkpoint": {
+        "kind": "single-choice",
+        "prompt": "Un cloud provider ofrece:",
+        "options": [
+          "Solo laptops",
+          "APIs que abstraen infraestructura con límites de seguridad y facturación",
+          "Únicamente DNS doméstico",
+          "Compiladores de C"
+        ],
+        "answer": 1,
+        "explain": "Plataforma con cobro y frontera."
+      }
+    },
+    {
+      "id": "11-arquitectura",
+      "title": "Arquitectura interactiva y fallos en cadena",
+      "duration": "4 min",
+      "summary": "Explora cada componente del sistema y simula qué pasa cuando un nodo falla.",
+      "stage": {
+        "kind": "arch-diagram",
+        "title": "Arquitectura Cloud Segura: Red + IAM + SLA + Costo",
+        "subtitle": "Haz clic en cada pilar cloud y simula qué ocurre al usar cuenta root o exponer subnets.",
+        "nodes": [
+          {
+            "id": "iam",
+            "label": "Identidad IAM",
+            "sublabel": "Least privilege",
+            "x": 85,
+            "y": 95,
+            "command": "iam grant / revoke",
+            "normal": "Controla quién hace qué sobre cada recurso con MFA y roles acotados.",
+            "failureTitle": "Política `*:*` en producción",
+            "failure": "Una sola llave filtrada permite borrar toda la cuenta y datos.",
+            "cascade": [
+              "vpc",
+              "compute"
+            ]
+          },
+          {
+            "id": "vpc",
+            "label": "Red VPC",
+            "sublabel": "Public / Private",
+            "x": 255,
+            "y": 95,
+            "command": "topology connect ...",
+            "normal": "Aísla cargas internas en subnets privadas detrás de balanceadores.",
+            "failureTitle": "Base de datos en subnet pública",
+            "failure": "Exposición directa a internet y escaneos automáticos.",
+            "cascade": [
+              "compute"
+            ]
+          },
+          {
+            "id": "compute",
+            "label": "Multi-AZ",
+            "sublabel": "IaaS / PaaS SLA",
+            "x": 425,
+            "y": 95,
+            "command": "sla set 99.9 2",
+            "normal": "Distribuye instancias en al menos 2 zonas de disponibilidad.",
+            "failureTitle": "Zona única (Single Point of Failure)",
+            "failure": "Cualquier fallo de centro de datos tumba toda la plataforma.",
+            "cascade": [
+              "finops"
+            ]
+          },
+          {
+            "id": "finops",
+            "label": "Costo / FinOps",
+            "sublabel": "Presupuesto + Tags",
+            "x": 585,
+            "y": 95,
+            "command": "cost optimize ...",
+            "normal": "Ajusta capacidad al uso real y activa alertas de gasto.",
+            "failureTitle": "Labs encendidos sin destroy",
+            "failure": "Facturas sorpresa a fin de mes por recursos huérfanos.",
+            "cascade": []
+          }
+        ],
+        "edges": [
+          [
+            "iam",
+            "vpc"
+          ],
+          [
+            "vpc",
+            "compute"
+          ],
+          [
+            "compute",
+            "finops"
+          ]
+        ]
+      },
+      "standard": {
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Haz clic sobre cada nodo del diagrama para entender su función normal y activa «Simular fallo aquí» para observar el impacto en cascada."
+          },
+          {
+            "type": "ul",
+            "items": [
+              "Crea una cuenta de laboratorio (free tier) y activa MFA.",
+              "Crea un usuario/rol de trabajo, no uses root.",
+              "Levanta una VM mínima, entra por SSH, apágala.",
+              "Mira la factura. Configura una alerta de costo."
+            ]
+          }
+        ]
+      },
+      "hacker": {
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Analiza los puntos únicos de fallo y la propagación entre capas antes de entrar al simulador 3D."
+          },
+          {
+            "type": "ul",
+            "items": [
+              "**IaC en la nube**: El laboratorio de la semana 8 ahora crea la VM/red en el proveedor real.",
+              "**Alta disponibilidad**: Dos zonas, un balanceador. Mata una instancia y observa."
+            ]
+          }
+        ]
+      },
+      "checkpoint": {
+        "kind": "block-builder",
+        "prompt": "Ordena los pasos para desplegar una carga cloud con seguridad y disponibilidad:",
+        "blocks": [
+          {
+            "id": "b1",
+            "code": "Revocar permisos excesivos y aplicar IAM mínimo"
+          },
+          {
+            "id": "b2",
+            "code": "Conectar subnet privada con gateway controlado"
+          },
+          {
+            "id": "b3",
+            "code": "Configurar redundancia multi-zona (2+ AZs)"
+          },
+          {
+            "id": "b4",
+            "code": "Optimizar tamaño de instancias y alertas de costo"
+          }
+        ],
+        "distractors": [
+          {
+            "id": "d1",
+            "code": "Operar a diario con cuenta root sin MFA"
+          }
+        ],
+        "expectedOrder": [
+          "b1",
+          "b2",
+          "b3",
+          "b4"
+        ],
+        "explain": "Identidad segura → segmentación de red → alta disponibilidad → control de costos."
+      }
+    },
+    {
+      "id": "11-mision-3d",
+      "title": "Misión 3D en vivo: Cloud",
+      "duration": "5 min",
+      "summary": "Opera la consola real conectada a la escena 3D WebGL del capítulo y supera las 3 misiones.",
+      "stage": {
+        "kind": "mission-3d",
+        "labId": "cloud",
+        "sceneKind": "cloud",
+        "title": "Escenario 3D · Cloud",
+        "subtitle": "Ejecuta comandos reales en el simulador; la escena 3D reacciona en vivo a cada cambio de estado.",
+        "quickCommands": [
+          "topology connect public-subnet private-subnet",
+          "iam revoke dev admin",
+          "iam grant deploy read-only",
+          "sla set 99.9 2",
+          "cost optimize web-tier"
+        ]
+      },
+      "standard": {
+        "blocks": [
+          {
+            "type": "p",
+            "text": "La escena 3D de la derecha refleja en tiempo real el estado del sistema. Usa la terminal con autocompletado (`Tab`) o los chips de comando rápido para completar las 3 misiones."
+          },
+          {
+            "type": "callout",
+            "title": "Problem set recomendado",
+            "text": "Identidad · Red · Cómputo · Costo"
+          }
+        ]
+      },
+      "hacker": {
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Modo Hacker activo: las pistas y los atajos de comando están ocultos. Resuelve las 3 misiones dentro del **SLA simulado de 5:00**."
+          },
+          {
+            "type": "callout",
+            "title": "Exigencia de calidad",
+            "text": "El lab se puede crear y destruir con instrucciones claras. IAM mínimo, red justificada, sin 0.0.0.0/0 en SSH si puedes evitarlo."
+          }
+        ]
+      },
+      "checkpoint": {
+        "kind": "single-choice",
+        "prompt": "Los más citados en el temario:",
+        "options": [
+          "AWS, Azure y Google Cloud",
+          "Solo Heroku",
+          "Solo Raspberry Pi",
+          "Solo Dropbox"
+        ],
+        "answer": 0,
+        "explain": "Los tres grandes."
+      }
+    },
+    {
+      "id": "11-proyecto-vivo",
+      "title": "Proyecto Integrador Vivo + Consolidación",
+      "duration": "4 min",
+      "summary": "Conecta este capítulo con la evolución del sistema vivo `status-board-devops`.",
+      "stage": {
+        "kind": "live-project",
+        "title": "Proyecto Integrador Vivo · Hito 11",
+        "subtitle": "Tu sistema continúa creciendo capítulo a capítulo sobre la base construida anteriormente."
+      },
+      "standard": {
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Al completar las misiones de **Cloud**, tu sistema `status-board-devops` suma el artefacto: `Arquitectura VPC + IAM`."
+          },
+          {
+            "type": "ul",
+            "items": [
+              "**Identidad**: Diagrama de cuentas/roles de tu lab. Root con MFA. Usuario de diario sin admin global.",
+              "**Red**: Una VPC con subnet pública y otra privada. Explica el flujo.",
+              "**Cómputo**: Una VM o un servicio PaaS sirviendo 'hola'. Se puede destruir con una guía de 5 pasos.",
+              "**Costo**: Lista lo que dejaste encendido y cuánto estima el proveedor."
+            ]
+          }
+        ]
+      },
+      "hacker": {
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Verifica que tu hito `Arquitectura VPC + IAM` cumple los criterios de producción sin deuda técnica."
+          },
+          {
+            "type": "ul",
+            "items": [
+              "**IaC en la nube**: El laboratorio de la semana 8 ahora crea la VM/red en el proveedor real.",
+              "**Alta disponibilidad**: Dos zonas, un balanceador. Mata una instancia y observa."
+            ]
+          }
+        ]
+      },
+      "checkpoint": {
+        "kind": "single-choice",
+        "prompt": "Debes saber gestionar:",
+        "options": [
+          "Solo CSS",
+          "Usuarios, redes, servidores virtuales",
+          "Solo Jira",
+          "Solo Figma"
+        ],
+        "answer": 1,
+        "explain": "IAM, red, cómputo."
+      }
+    }
+  ],
+  "feynman": "Explica la nube como un hotel: IaaS es alquilar la cocina, PaaS es pedir el menú, SaaS es sentarte a comer.",
+  "flash": [
+    [
+      "¿Cuáles son las nubes más comunes?",
+      "AWS, Azure y Google Cloud. Aprende una de verdad; las demás se parecen."
+    ],
+    [
+      "¿Qué significan IaaS, PaaS y SaaS?",
+      "Infraestructura, plataforma y software como servicio. Tú operas menos a medida que subes."
+    ],
+    [
+      "¿Qué debes practicar en un proveedor cloud?",
+      "IAM, redes, máquinas virtuales y disponibilidad. Luego apaga el laboratorio."
+    ],
+    [
+      "¿Qué es una región cloud?",
+      "Un conjunto de zonas en una geografía. Multi-zona aguanta un fallo de edificio; multi-región, un fallo de país."
+    ],
+    [
+      "¿Cuál es la regla de oro del laboratorio cloud?",
+      "MFA, no uses la cuenta raíz a diario, y apaga lo que no estés usando."
+    ]
+  ],
+  "resources": [
+    [
+      "AZ-900 (Microsoft)",
+      "https://learn.microsoft.com/en-us/certifications/exams/az-900",
+      "Certificación intro"
+    ],
+    [
+      "AWS Cloud Practitioner (Udemy)",
+      "https://www.udemy.com/course/aws-certified-cloud-practitioner-new",
+      "Curso"
+    ],
+    [
+      "A Cloud Guru AWS path",
+      "https://acloudguru.com/learning-paths/aws-developer",
+      "Path"
+    ]
+  ]
+}

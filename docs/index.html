@@ -32,9 +32,9 @@
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500&family=IBM+Plex+Mono:wght@400&family=Source+Sans+3:wght@400;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'"/>
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500&family=IBM+Plex+Mono:wght@400&family=Source+Sans+3:wght@400;600;700&display=swap"/></noscript>
   <link rel="stylesheet" href="assets/app.css?v=8"/>
-  
+  <link rel="stylesheet" href="assets/styles/workspace.css"/><link rel="stylesheet" href="assets/styles/game3d.css"/>
 </head>
-<body class="is-cover">
+<body class="is-cover is-campus">
   <a class="skip" href="#contenido">Saltar al contenido</a>
   <header class="site-header">
     <div class="wrap">
@@ -776,38 +776,29 @@
 </div>
 
   <main id="contenido">
-<section class="cover">
-  <div class="wrap cover-wrap">
-    <article class="cover-book">
-      <span class="cover-spine" aria-hidden="true"></span>
-      <p class="kicker">Vol. I · 2026</p>
-      <p class="cover-vol">Doce capítulos y un bonus</p>
-      <h1>Esto es DevOps.</h1>
-      <p class="lede">Un curso para aprender a construir, publicar y operar software con criterio. Piso bajo, techo alto: se puede empezar sin experiencia y terminar pensando como ingeniera o ingeniero de plataformas.</p>
-      <div class="actions">
-        <a class="btn" href="semana-01.html">Abrir el capítulo 1</a>
-        <a class="btn btn-ghost" href="temario.html">Leer el índice</a>
-      </div>
-      <p class="cover-meta">Basado en el DevOps Roadmap 2026 de Dr. Milan Milanović y Romano Roth (TechWorld With Milan).</p>
-    </article>
-    <div class="cover-side">
-      <div class="stats">
-        <div class="stat"><b>12+1</b><span>capítulos</span></div>
-        <div class="stat"><b>Estándar / Hacker</b><span>dos vías, un temario</span></div>
-        <div class="stat"><b data-total-progress>0%</b><span>tu progreso en este navegador</span></div>
-      </div>
-      <p class="muted" style="margin:22px 0 10px">Antes de entrar, como en CS50: elige comodidad. Ajusta pistas, telemetría y criterios de optimización en los laboratorios.</p>
-      <div class="comfort">
-        <button type="button" data-comfort="standard"><strong>Menos cómodo</strong><br/><span class="tiny">Vía estándar. Pasos guiados, un concepto a la vez.</span></button>
-        <button type="button" data-comfort="hacker"><strong>Más cómodo</strong><br/><span class="tiny">Vía hacker. Más filo, menos andamio.</span></button>
-      </div>
+<section class="campus-section">
+  <div class="campus-intro-bar">
+    <div>
+      <p class="kicker">Vol. I · 2026 · Videojuego Interactivo 3D</p>
+      <h1>Esto es DevOps. · Campus 3D</h1>
+      <p class="campus-intro-lede">Explora el centro de datos 3D con el dron Bit, resuelve incidentes reales en las 13 estaciones y haz crecer tu sistema vivo.</p>
+    </div>
+    <div class="actions">
+      <a class="btn" href="semana-01.html">Entrar a Misión 01</a>
+      <a class="btn btn-ghost" href="temario.html">Índice completo</a>
     </div>
   </div>
+  <div id="campus-3d-root"></div>
 </section>
 <section class="section">
   <div class="wrap">
-    <h2>El mapa del oficio</h2>
-    <p class="muted">El mismo orden del roadmap original. Cada placa abre la semana completa. Pulsa <strong>Buscar temario</strong> o <kbd>/</kbd> para el índice.</p>
+    <div class="stats" style="margin-top:0; margin-bottom:28px;">
+      <div class="stat"><b>12+1</b><span>estaciones 3D jugables</span></div>
+      <div class="stat"><b>Estándar / Hacker</b><span>dos vías en vivo</span></div>
+      <div class="stat"><b data-total-progress>0%</b><span>progreso global guardado</span></div>
+    </div>
+    <h2>Mapa rápido de estaciones</h2>
+    <p class="muted">Haz clic en una estación del mundo 3D o entra directo desde cualquier placa. Pulsa <kbd>/</kbd> para buscar en el temario.</p>
     <div class="week-grid"><a class="week-card" href="semana-01.html">
   <span class="week-num">01</span>
   <span class="n">Semana 1 · 6–10 h</span>
@@ -928,6 +919,33 @@
 </a></div>
   </div>
 </section>
+<script type="module">
+  import { mountCampus3D } from "./assets/game/campus-3d.mjs";
+  const STORE_KEY = "devops-roadmap-2026";
+  const readStore = () => {
+    try {
+      return JSON.parse(localStorage.getItem(STORE_KEY) || "{}");
+    } catch {
+      return {};
+    }
+  };
+  const root = document.getElementById("campus-3d-root");
+  if (root) {
+    const campus = mountCampus3D(root, {
+      getStore: readStore,
+      onToggleMode(nextMode) {
+        const data = readStore();
+        data.comfort = nextMode;
+        data.version = 3;
+        localStorage.setItem(STORE_KEY, JSON.stringify(data));
+        window.dispatchEvent(new Event("progress-change"));
+        campus.refresh();
+      },
+    });
+    window.addEventListener("progress-change", () => campus.refresh());
+    window.addEventListener("storage", () => campus.refresh());
+  }
+</script>
 </main>
   
   <footer class="site-footer">

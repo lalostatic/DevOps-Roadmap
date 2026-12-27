@@ -1,0 +1,472 @@
+{
+  "schemaVersion": 1,
+  "id": "12",
+  "slug": "ingenieria",
+  "labId": "workflow",
+  "num": 12,
+  "title": "Prácticas de ingeniería de software",
+  "shortTitle": "Ingeniería de Software",
+  "hours": "6–10 h",
+  "skills": [
+    "Scrum",
+    "Backlog",
+    "Calidad integrada",
+    "Comunicación",
+    "Troubleshooting"
+  ],
+  "goal": "Trabajar en un equipo ágil sin ser el cuello de botella ni el héroe solitario.",
+  "why": "Vas a convivir con desarrollo en un mundo Scrum (o similar). Necesitas el ciclo de vida del software, las herramientas de ese ciclo, y cómo se prueba en automático para poder meterlo al pipeline.",
+  "rubric": {
+    "correctness": "Las historias se pueden probar.",
+    "design": "El postmortem tiene timeline y acciones.",
+    "style": "El lenguaje es preciso, sin jerga de adorno."
+  },
+  "glossary": {
+    "Backlog": "Lista ordenada de valor. Si todo es P0, nada es P0.",
+    "Definición de Terminado": "En producción, observable, con rollback. No 'en mi rama'.",
+    "Pirámide de tests": "Muchos unitarios, menos de integración, pocos E2E caros.",
+    "Postmortem": "Timeline, causa contribuyente, acciones. Sin villanos.",
+    "Qué es Scrum": "Un marco ágil: backlog, sprints cortos, inspección y adaptación. No es un ritual vacío de reuniones.",
+    "Qué es el SDLC": "Las fases del ciclo de vida del software: idea, diseño, construcción, prueba, operación y retiro.",
+    "Qué significa built-in quality": "La calidad no se inspecciona al final: se construye en cada paso, con pruebas y revisión.",
+    "Para qué sirve un postmortem": "Para aprender de un incidente con línea de tiempo y acciones, sin cazar brujas."
+  },
+  "liveProject": {
+    "systemName": "status-board-devops",
+    "chapterTitle": "Hito 12 · Ingeniería de Software",
+    "summary": "Evolución del sistema `status-board-devops` en el capítulo 12: Operar flujo PR, límite WIP y postmortem blameless.",
+    "defaultRepoName": "status-board-devops",
+    "chapterId": "12-ingenieria",
+    "labId": "workflow",
+    "milestones": [
+      {
+        "id": "m-12-main",
+        "label": "Operar flujo PR, límite WIP y postmortem blameless",
+        "source": "lab:12-ingenieria",
+        "artifact": "Tablero Kanban + Postmortem"
+      }
+    ],
+    "roadmapEvolution": [
+      {
+        "chapter": "01–03",
+        "title": "Git, Código, Linux",
+        "state": "done",
+        "output": "Repo + Scripts + SO"
+      },
+      {
+        "chapter": "04–06",
+        "title": "Red, Proxy, Docker",
+        "state": "done",
+        "output": "TLS + Nginx + Contenedor"
+      },
+      {
+        "chapter": "07–09",
+        "title": "K8s, IaC, CI/CD",
+        "state": "done",
+        "output": "Clúster + Terraform + Pipeline"
+      },
+      {
+        "chapter": "10–13",
+        "title": "Obs, Cloud, Sec",
+        "state": "active",
+        "output": "Telemetría + VPC + DevSecOps"
+      }
+    ]
+  },
+  "lessons": [
+    {
+      "id": "12-modelo-mental",
+      "title": "Modelo mental y analogía 3D",
+      "duration": "3 min",
+      "summary": "Trabajar en un equipo ágil sin ser el cuello de botella ni el héroe solitario.",
+      "stage": {
+        "kind": "visual-analogy",
+        "title": "Analogía 3D: El Taller con Flujo Kanban",
+        "subtitle": "Limitar trabajo en curso (WIP), revisar PRs y hacer postmortems sin culpas.",
+        "steps": [
+          {
+            "id": "wip",
+            "label": "1. Límite de mesas (WIP)",
+            "actionLabel": "Priorizar y destrabar tablero",
+            "zone": "mesa",
+            "analogyText": "Empezar 10 tareas a la vez no termina ninguna; limitar WIP acelera las entregas reales.",
+            "gitTerm": "Kanban WIP (`kanban move`)"
+          },
+          {
+            "id": "dod",
+            "label": "2. Sello de calidad (DoD)",
+            "actionLabel": "Aprobar checks y revisión",
+            "zone": "bandeja",
+            "analogyText": "Una pieza no está terminada cuando sale de tu escritorio, sino al pasar pruebas y revisión.",
+            "gitTerm": "Definition of Done (`pr checks`)"
+          },
+          {
+            "id": "post",
+            "label": "3. Autopsia sin culpas",
+            "actionLabel": "Documentar timeline y acciones",
+            "zone": "boveda",
+            "analogyText": "Si falla un vuelo, investigas qué falló en el sistema para arreglarlo, no buscas un chivo expiatorio.",
+            "gitTerm": "Postmortem blameless"
+          },
+          {
+            "id": "dora",
+            "label": "4. Pulso del equipo (DORA)",
+            "actionLabel": "Medir frecuencia y recuperación",
+            "zone": "rama",
+            "analogyText": "Mides qué tan rápido entregas valor y qué tan rápido te recuperas si algo se rompe.",
+            "gitTerm": "Métricas DORA (`dora set`)"
+          }
+        ]
+      },
+      "standard": {
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Vas a convivir con desarrollo en un mundo Scrum (o similar). Necesitas el ciclo de vida del software, las herramientas de ese ciclo, y cómo se prueba en automático para poder meterlo al pipeline."
+          },
+          {
+            "type": "callout",
+            "title": "Antes de memorizar comandos",
+            "text": "Interactúa con los 4 pasos de la analogía a la derecha para construir el mapa mental sin jerga innecesaria."
+          },
+          {
+            "type": "ul",
+            "items": [
+              "**Backlog**: Lista ordenada de valor. Si todo es P0, nada es P0.",
+              "**Definición de Terminado**: En producción, observable, con rollback. No 'en mi rama'.",
+              "**Pirámide de tests**: Muchos unitarios, menos de integración, pocos E2E caros.",
+              "**Postmortem**: Timeline, causa contribuyente, acciones. Sin villanos."
+            ]
+          }
+        ]
+      },
+      "hacker": {
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Vas a convivir con desarrollo en un mundo Scrum (o similar). Necesitas el ciclo de vida del software, las herramientas de ese ciclo, y cómo se prueba en automático para poder meterlo al pipeline."
+          },
+          {
+            "type": "callout",
+            "title": "Criterios de ingeniería (Rúbrica)",
+            "text": "Correctitud: Las historias se pueden probar. · Diseño: El postmortem tiene timeline y acciones. · Estilo: El lenguaje es preciso, sin jerga de adorno."
+          }
+        ]
+      },
+      "checkpoint": {
+        "kind": "single-choice",
+        "prompt": "En este temario, Scrum es:",
+        "options": [
+          "Un servidor web",
+          "Un marco ágil de trabajo en equipo",
+          "Un proveedor cloud",
+          "Un tipo de pod"
+        ],
+        "answer": 1,
+        "explain": "Rituales para entregar en ciclos cortos."
+      }
+    },
+    {
+      "id": "12-arquitectura",
+      "title": "Arquitectura interactiva y fallos en cadena",
+      "duration": "4 min",
+      "summary": "Explora cada componente del sistema y simula qué pasa cuando un nodo falla.",
+      "stage": {
+        "kind": "arch-diagram",
+        "title": "Flujo de entrega ágil y mejora continua",
+        "subtitle": "Explora cómo Backlog, Kanban WIP, PR Gate y Postmortem sostienen métricas DORA sanas.",
+        "nodes": [
+          {
+            "id": "backlog",
+            "label": "Backlog",
+            "sublabel": "Prioridad clara",
+            "x": 85,
+            "y": 95,
+            "command": "backlog prioritize",
+            "normal": "Ordena historias con criterios de aceptación comprobables.",
+            "failureTitle": "Todo marcado como P0",
+            "failure": "El equipo cambia de contexto cada hora y nada llega a producción.",
+            "cascade": [
+              "kanban",
+              "pr"
+            ]
+          },
+          {
+            "id": "kanban",
+            "label": "Tablero WIP",
+            "sublabel": "Límite en progreso",
+            "x": 255,
+            "y": 95,
+            "command": "kanban move ...",
+            "normal": "Mantiene el trabajo en curso acotado para reducir tiempos de espera.",
+            "failureTitle": "Cuello de botella invisible",
+            "failure": "20 tickets atrapados en revisión mientras se siguen abriendo nuevos.",
+            "cascade": [
+              "pr"
+            ]
+          },
+          {
+            "id": "pr",
+            "label": "PR + DoD",
+            "sublabel": "Checks + Review",
+            "x": 425,
+            "y": 95,
+            "command": "pr checks / approve",
+            "normal": "Combina pruebas automáticas en CI con revisión humana constructiva.",
+            "failureTitle": "Merge sin checks ni review",
+            "failure": "La calidad deja de estar integrada y las regresiones suben.",
+            "cascade": [
+              "dora"
+            ]
+          },
+          {
+            "id": "dora",
+            "label": "Postmortem & DORA",
+            "sublabel": "MTTR · Lead time",
+            "x": 585,
+            "y": 95,
+            "command": "postmortem / dora",
+            "normal": "Aprende de incidentes con acciones concretas y mide desempeño real.",
+            "failureTitle": "Cultura de culpa",
+            "failure": "La gente oculta errores por miedo y el sistema nunca mejora.",
+            "cascade": []
+          }
+        ],
+        "edges": [
+          [
+            "backlog",
+            "kanban"
+          ],
+          [
+            "kanban",
+            "pr"
+          ],
+          [
+            "pr",
+            "dora"
+          ]
+        ]
+      },
+      "standard": {
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Haz clic sobre cada nodo del diagrama para entender su función normal y activa «Simular fallo aquí» para observar el impacto en cascada."
+          },
+          {
+            "type": "ul",
+            "items": [
+              "Lee una guía corta de Scrum y anota rituales vs principios.",
+              "Toma un bug ficticio y escribe un reporte reproducible.",
+              "Diseña una pirámide de tests para la app de la semana 6.",
+              "Escribe un postmortem de un incidente inventado pero realista (certificado vencido)."
+            ]
+          }
+        ]
+      },
+      "hacker": {
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Analiza los puntos únicos de fallo y la propagación entre capas antes de entrar al simulador 3D."
+          },
+          {
+            "type": "ul",
+            "items": [
+              "**Value stream**: Dibuja el camino de un ticket hasta prod y marca esperas. Propón recortar una.",
+              "**Chaos narrado**: Diseña un game day de una hora para tu equipo imaginario."
+            ]
+          }
+        ]
+      },
+      "checkpoint": {
+        "kind": "block-builder",
+        "prompt": "Ordena el ciclo correcto para llevar una historia hasta producción con calidad integrada:",
+        "blocks": [
+          {
+            "id": "b1",
+            "code": "backlog prioritize + mover tarjeta respetando WIP"
+          },
+          {
+            "id": "b2",
+            "code": "pr checks (ejecutar pruebas automáticas de CI)"
+          },
+          {
+            "id": "b3",
+            "code": "review approve (validación de par)"
+          },
+          {
+            "id": "b4",
+            "code": "pr merge (cerrar con Definition of Done)"
+          }
+        ],
+        "distractors": [
+          {
+            "id": "d1",
+            "code": "pr merge ignorando checks fallidos"
+          }
+        ],
+        "expectedOrder": [
+          "b1",
+          "b2",
+          "b3",
+          "b4"
+        ],
+        "explain": "Prioridad y flujo controlado → pruebas verdes → revisión → integración."
+      }
+    },
+    {
+      "id": "12-mision-3d",
+      "title": "Misión 3D en vivo: Ingeniería de Software",
+      "duration": "5 min",
+      "summary": "Opera la consola real conectada a la escena 3D WebGL del capítulo y supera las 3 misiones.",
+      "stage": {
+        "kind": "mission-3d",
+        "labId": "workflow",
+        "sceneKind": "workflow",
+        "title": "Escenario 3D · Ingeniería de Software",
+        "subtitle": "Ejecuta comandos reales en el simulador; la escena 3D reacciona en vivo a cada cambio de estado.",
+        "quickCommands": [
+          "backlog prioritize API-42 1",
+          "kanban move API-42 in-progress",
+          "pr checks PR-12 pass",
+          "review approve PR-12",
+          "pr merge PR-12"
+        ]
+      },
+      "standard": {
+        "blocks": [
+          {
+            "type": "p",
+            "text": "La escena 3D de la derecha refleja en tiempo real el estado del sistema. Usa la terminal con autocompletado (`Tab`) o los chips de comando rápido para completar las 3 misiones."
+          },
+          {
+            "type": "callout",
+            "title": "Problem set recomendado",
+            "text": "Mapa SDLC · Historia de usuario · Calidad en el tubo · Incidente"
+          }
+        ]
+      },
+      "hacker": {
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Modo Hacker activo: las pistas y los atajos de comando están ocultos. Resuelve las 3 misiones dentro del **SLA simulado de 5:00**."
+          },
+          {
+            "type": "callout",
+            "title": "Exigencia de calidad",
+            "text": "Las historias se pueden probar. El postmortem tiene timeline y acciones."
+          }
+        ]
+      },
+      "checkpoint": {
+        "kind": "single-choice",
+        "prompt": "SDLC es:",
+        "options": [
+          "Un firewall",
+          "El ciclo de vida del desarrollo de software",
+          "Un registry de Docker",
+          "Un record DNS"
+        ],
+        "answer": 1,
+        "explain": "De la idea a la operación."
+      }
+    },
+    {
+      "id": "12-proyecto-vivo",
+      "title": "Proyecto Integrador Vivo + Consolidación",
+      "duration": "4 min",
+      "summary": "Conecta este capítulo con la evolución del sistema vivo `status-board-devops`.",
+      "stage": {
+        "kind": "live-project",
+        "title": "Proyecto Integrador Vivo · Hito 12",
+        "subtitle": "Tu sistema continúa creciendo capítulo a capítulo sobre la base construida anteriormente."
+      },
+      "standard": {
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Al completar las misiones de **Ingeniería de Software**, tu sistema `status-board-devops` suma el artefacto: `Tablero Kanban + Postmortem`."
+          },
+          {
+            "type": "ul",
+            "items": [
+              "**Mapa SDLC**: Una página: dónde entra DevOps en cada fase.",
+              "**Historia de usuario**: Escribe 3 historias con criterio de aceptación comprobable.",
+              "**Calidad en el tubo**: Nombra qué test automático meterías en CI y por qué.",
+              "**Incidente**: Postmortem de una caída de 20 minutos. Sin culpas, con acciones."
+            ]
+          }
+        ]
+      },
+      "hacker": {
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Verifica que tu hito `Tablero Kanban + Postmortem` cumple los criterios de producción sin deuda técnica."
+          },
+          {
+            "type": "ul",
+            "items": [
+              "**Value stream**: Dibuja el camino de un ticket hasta prod y marca esperas. Propón recortar una.",
+              "**Chaos narrado**: Diseña un game day de una hora para tu equipo imaginario."
+            ]
+          }
+        ]
+      },
+      "checkpoint": {
+        "kind": "single-choice",
+        "prompt": "La calidad integrada implica:",
+        "options": [
+          "Probar solo al final, a mano",
+          "Meter pruebas y revisión en el flujo diario y en CI/CD",
+          "Eliminar QA",
+          "No documentar"
+        ],
+        "answer": 1,
+        "explain": "Built-in quality."
+      }
+    }
+  ],
+  "feynman": "Explica Scrum a alguien de finanzas: qué es un sprint, qué es un incremento, y por qué 'terminado' debe incluir 'en producción observable'.",
+  "flash": [
+    [
+      "¿Qué es Scrum?",
+      "Un marco ágil: backlog, sprints cortos, inspección y adaptación. No es un ritual vacío de reuniones."
+    ],
+    [
+      "¿Qué es el SDLC?",
+      "Las fases del ciclo de vida del software: idea, diseño, construcción, prueba, operación y retiro."
+    ],
+    [
+      "¿Qué significa built-in quality?",
+      "La calidad no se inspecciona al final: se construye en cada paso, con pruebas y revisión."
+    ],
+    [
+      "¿Dónde viven las pruebas automáticas en DevOps?",
+      "En el pipeline de CI. Si no corren solas, no existen el sábado a las once."
+    ],
+    [
+      "¿Para qué sirve un postmortem?",
+      "Para aprender de un incidente con línea de tiempo y acciones, sin cazar brujas."
+    ]
+  ],
+  "resources": [
+    [
+      "Ways to learn Scrum",
+      "https://www.scrum.org/resources/ways-learn-about-scrum",
+      "Gratis"
+    ],
+    [
+      "SDLC tutorial",
+      "https://www.guru99.com/software-development-life-cycle-tutorial.html",
+      "Gratis"
+    ],
+    [
+      "Automation testing for beginners",
+      "https://blog.testproject.io/2020/03/26/automation-testing-for-beginners-ultimate-guide/",
+      "Guía"
+    ]
+  ]
+}

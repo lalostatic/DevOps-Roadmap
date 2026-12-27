@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
-  <title>Semana 12: Prácticas de ingeniería de software · DevOps Roadmap</title>
+  <title>Capítulo 12: Ingeniería de Software · DevOps Roadmap</title>
   <meta name="description" content="Un curso para aprender a construir, publicar y operar software con criterio. Piso bajo, techo alto: se puede empezar sin experiencia y terminar pensando como ingeniera o ingeniero de plataformas."/>
   <meta name="theme-color" content="#f6f7f9"/>
   <script>
@@ -20,7 +20,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes"/>
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
   <meta name="apple-mobile-web-app-title" content="DevOps Roadmap"/>
-  <meta property="og:title" content="Semana 12: Prácticas de ingeniería de software · DevOps Roadmap"/>
+  <meta property="og:title" content="Capítulo 12: Ingeniería de Software · DevOps Roadmap"/>
   <meta property="og:description" content="Un curso para aprender a construir, publicar y operar software con criterio. Piso bajo, techo alto: se puede empezar sin experiencia y terminar pensando como ingeniera o ingeniero de plataformas."/>
   <meta property="og:type" content="website"/>
   <meta property="og:image" content="assets/og.jpg"/>
@@ -32,9 +32,9 @@
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500&family=IBM+Plex+Mono:wght@400&family=Source+Sans+3:wght@400;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'"/>
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500&family=IBM+Plex+Mono:wght@400&family=Source+Sans+3:wght@400;600;700&display=swap"/></noscript>
   <link rel="stylesheet" href="assets/app.css?v=8"/>
-  
+  <link rel="stylesheet" href="assets/styles/workspace.css"/><link rel="stylesheet" href="assets/styles/game3d.css"/>
 </head>
-<body class="is-read">
+<body class="is-read is-workspace">
   <a class="skip" href="#contenido">Saltar al contenido</a>
   <header class="site-header">
     <div class="wrap">
@@ -776,181 +776,70 @@
 </div>
 
   <main id="contenido">
-<div class="read-progress" aria-hidden="true"><i data-read-bar></i></div>
-<div class="wrap week-layout" data-week="12" data-tasks="6">
-  <aside class="toc">
-    <p class="n">En esta semana</p>
-    <a href="#resumen">Resumen</a>
-    <a href="#conferencia">Conferencia</a>
-    <a class="toc-sub" href="#el-ciclo-y-el-ritual">El ciclo y el ritual</a><a class="toc-sub" href="#comunicacion-y-troubleshooting">Comunicación y troubleshooting</a>
-    <a href="#cortos">Cortos</a>
-    <a href="#recorrido">Recorrido</a>
-    <a href="#pset">Problem set</a>
-    <a href="#laboratorio">Laboratorio</a>
-    <a href="#refuerzo">Refuerzo</a>
-    <a href="#quiz">Recuerdo</a>
-    <a href="#feynman">Feynman</a>
-    <a href="#tarjetas">Tarjetas</a>
-    <a href="#recursos">Recursos</a>
-    <p class="n toc-k">Curso</p>
-    <a href="semana-01.html">01 Git</a><a href="semana-02.html">02 Un lenguaje de programación</a><a href="semana-03.html">03 Linux y scripting</a><a href="semana-04.html">04 Redes y seguridad</a><a href="semana-05.html">05 Administración de servidores</a><a href="semana-06.html">06 Contenedores</a><a href="semana-07.html">07 Orquestación de contenedores</a><a href="semana-08.html">08 Infraestructura como código</a><a href="semana-09.html">09 CI/CD</a><a href="semana-10.html">10 Monitoreo y observabilidad</a><a href="semana-11.html">11 Un proveedor cloud</a><a href="semana-12.html" class="is-active">12 Prácticas de ingeniería de software</a><a href="semana-13.html">B Bonus: DevSecOps</a>
-  </aside>
-  <article class="sheet">
-    <section class="page-head" id="resumen">
-      <p class="kicker">Semana 12 · 6–10 h</p>
-      <h1>Prácticas de ingeniería de software</h1>
-      <p class="lede">Trabajar en un equipo ágil sin ser el cuello de botella ni el héroe solitario.</p>
-      <div class="chip-row"><span class="chip">Scrum</span><span class="chip">Backlog</span><span class="chip">Calidad integrada</span><span class="chip">Comunicación</span><span class="chip">Troubleshooting</span></div>
-      <div class="progress-box">
-        <span class="tiny" data-week-pct>0% completado</span>
+<div class="workspace-wrap" data-chapter-workspace data-week="12">
+  <section class="ws-hero">
+    <div class="ws-hero-top">
+      <div>
+        <p class="kicker">Capítulo 12 · 6–10 h · Aprender haciendo</p>
+        <h1>Prácticas de ingeniería de software</h1>
+        <p class="ws-hero-lede">Trabajar en un equipo ágil sin ser el cuello de botella ni el héroe solitario.</p>
       </div>
-      <div class="bar"><i data-week-bar></i></div>
-      <p class="why">Vas a convivir con desarrollo en un mundo Scrum (o similar). Necesitas el ciclo de vida del software, las herramientas de ese ciclo, y cómo se prueba en automático para poder meterlo al pipeline.</p>
-      <p class="session-note">Leer, practicar, volver a leer. Tu progreso se guarda localmente en este navegador; no hay cuentas ni servidor.</p>
-    </section>
-
-    <section id="conferencia">
-      <h2>Conferencia</h2>
-      <label class="tiny"><input type="checkbox" data-mark="lecture"/> Marcar conferencia como leída</label>
-      <div class="lecture"><h2 id="el-ciclo-y-el-ritual">El ciclo y el ritual</h2><p>SDLC: idea, análisis, diseño, implementación, prueba, despliegue, operación, mejora. Ágil no elimina el ciclo: lo hace corto y visible. Scrum propone backlog, sprint, daily, review, retro. Kanban visualiza el flujo. Elige el que el equipo ya usa y mejóralo con datos, no con dogmas.</p><p>Calidad integrada (built-in quality): tests automáticos, revisiones, contratos de API, feature flags. El QA no es una casta al final; es una propiedad del tubo.</p><aside class="drill" data-drill="el-ciclo-y-el-ritual">
-      <p class="n">Practica ahora</p>
-      <h3>El ciclo y el ritual</h3>
-      <p>¿Dónde entra DevOps en tu SDLC, no como slogan, sino en una fase concreta?</p>
-      <textarea data-drill-note rows="4" placeholder="Escribe aquí. Se guarda en este navegador."></textarea>
-      <p class="drill-actions"><button type="button" class="btn btn-ghost" data-hint-open aria-expanded="false">Me atoré</button></p>
-      <div class="hint-body" hidden>
-        <p class="n">Pista</p>
-        <p>En construcción: CI. En operación: monitoreo y postmortem. En diseño: historias que se pueden probar. No «en todas partes» sin ejemplo.</p>
-      </div>
-    </aside><h2 id="comunicacion-y-troubleshooting">Comunicación y troubleshooting</h2><p>Incidentes se narran: qué vimos, cuándo, qué hipótesis, qué se hizo, qué se aprendió. Blameless no es &#x27;nadie es responsable&#x27;: es &#x27;el sistema permitió el error y el sistema se repara&#x27;.</p><div class="callout"><strong>Eres parte del producto</strong><span>Un pipeline inestable, un entorno que nadie puede recrear o un canal de Slack sin runbooks son deuda de ingeniería, no &#x27;cosas de ops&#x27;.</span></div><aside class="drill" data-drill="comunicacion-y-troubleshooting">
-      <p class="n">Practica ahora</p>
-      <h3>Comunicación y troubleshooting</h3>
-      <p>Escribe el título de un postmortem sin culpas.</p>
-      <textarea data-drill-note rows="4" placeholder="Escribe aquí. Se guarda en este navegador."></textarea>
-      <p class="drill-actions"><button type="button" class="btn btn-ghost" data-hint-open aria-expanded="false">Me atoré</button></p>
-      <div class="hint-body" hidden>
-        <p class="n">Pista</p>
-        <p>«Caída de 20 min en checkout por timeout a pagos, 17 sep». Nombres de sistemas, no de personas.</p>
-      </div>
-    </aside></div>
-    </section>
-
-    <section id="cortos">
-      <h2>Cortos</h2>
-      <p class="muted">Un concepto por tarjeta. Léelos en voz alta si puedes.</p>
-      <label class="tiny"><input type="checkbox" data-mark="shorts"/> Ya repasé los cortos</label>
-      <div class="shorts"><article class="short"><h3>Backlog</h3><p>Lista ordenada de valor. Si todo es P0, nada es P0.</p></article><article class="short"><h3>Definición de Terminado</h3><p>En producción, observable, con rollback. No &#x27;en mi rama&#x27;.</p></article><article class="short"><h3>Pirámide de tests</h3><p>Muchos unitarios, menos de integración, pocos E2E caros.</p></article><article class="short"><h3>Postmortem</h3><p>Timeline, causa contribuyente, acciones. Sin villanos.</p></article></div>
-      <aside class="drill" data-drill="shorts">
-      <p class="n">Practica ahora</p>
-      <h3>Después de los cortos</h3>
-      <p>Built-in quality: un ejemplo que no sea «hay que testear más».</p>
-      <textarea data-drill-note rows="4" placeholder="Escribe aquí. Se guarda en este navegador."></textarea>
-      <p class="drill-actions"><button type="button" class="btn btn-ghost" data-hint-open aria-expanded="false">Me atoré</button></p>
-      <div class="hint-body" hidden>
-        <p class="n">Pista</p>
-        <p>El test corre en el PR. El linter bloquea el merge. La calidad no es una fase del viernes.</p>
-      </div>
-    </aside>
-    </section>
-
-    <section id="recorrido">
-      <h2>Recorrido</h2>
-      <p class="muted">Como el walkthrough de CS50: solo para arrancar, no para sustituir el problem set.</p>
-      <ol><li>Lee una guía corta de Scrum y anota rituales vs principios.</li><li>Toma un bug ficticio y escribe un reporte reproducible.</li><li>Diseña una pirámide de tests para la app de la semana 6.</li><li>Escribe un postmortem de un incidente inventado pero realista (certificado vencido).</li></ol>
-      <aside class="drill" data-drill="walk">
-      <p class="n">Practica ahora</p>
-      <h3>Después del recorrido</h3>
-      <p>Convierte una tarea vaga («mejorar el login») en una historia con criterio de aceptación.</p>
-      <textarea data-drill-note rows="4" placeholder="Escribe aquí. Se guarda en este navegador."></textarea>
-      <p class="drill-actions"><button type="button" class="btn btn-ghost" data-hint-open aria-expanded="false">Me atoré</button></p>
-      <div class="hint-body" hidden>
-        <p class="n">Pista</p>
-        <p>Como usuario, quiero X para Y. Aceptación: dado/cuando/entonces comprobable. Si no se puede probar, no es historia: es un deseo.</p>
-      </div>
-    </aside>
-    </section>
-
-    <section id="pset">
-      <h2>Problem set</h2>
-      <p class="muted">Rúbrica: <strong>correctitud</strong> — Las historias se pueden probar. · <strong>diseño</strong> — El postmortem tiene timeline y acciones. · <strong>estilo</strong> — El lenguaje es preciso, sin jerga de adorno.</p>
-      <div class="tabs">
-        <button class="tab is-on" type="button" data-tab="std">Estándar</button>
-        <button class="tab" type="button" data-tab="hacker">Hacker</button>
-      </div>
-      <div data-pane="std"><div class="task">
-      <input type="checkbox" data-task="0"/>
-      <div class="task-body"><strong>Mapa SDLC</strong><p>Una página: dónde entra DevOps en cada fase.</p><p class="drill-actions"><button type="button" class="btn btn-ghost" data-hint-open aria-expanded="false">Me atoré</button></p>
-        <div class="hint-body" hidden><p class="n">Pista</p><p>Una tabla: fase | práctica DevOps. Cinco filas bastan.</p></div></div>
-    </div><div class="task">
-      <input type="checkbox" data-task="1"/>
-      <div class="task-body"><strong>Historia de usuario</strong><p>Escribe 3 historias con criterio de aceptación comprobable.</p><p class="drill-actions"><button type="button" class="btn btn-ghost" data-hint-open aria-expanded="false">Me atoré</button></p>
-        <div class="hint-body" hidden><p class="n">Pista</p><p>Tres historias. Cada una con un entonces medible (código 200, mail enviado, etc.).</p></div></div>
-    </div><div class="task">
-      <input type="checkbox" data-task="2"/>
-      <div class="task-body"><strong>Calidad en el tubo</strong><p>Nombra qué test automático meterías en CI y por qué.</p><p class="drill-actions"><button type="button" class="btn btn-ghost" data-hint-open aria-expanded="false">Me atoré</button></p>
-        <div class="hint-body" hidden><p class="n">Pista</p><p>Un test de CI y por qué ahí y no en la laptop del martes.</p></div></div>
-    </div><div class="task">
-      <input type="checkbox" data-task="3"/>
-      <div class="task-body"><strong>Incidente</strong><p>Postmortem de una caída de 20 minutos. Sin culpas, con acciones.</p><p class="drill-actions"><button type="button" class="btn btn-ghost" data-hint-open aria-expanded="false">Me atoré</button></p>
-        <div class="hint-body" hidden><p class="n">Pista</p><p>Timeline, impacto, qué salió bien, acciones con dueño. Cero «fulano se equivocó».</p></div></div>
-    </div></div>
-      <div data-pane="hacker" hidden><div class="task">
-      <input type="checkbox" data-task="4"/>
-      <div class="task-body"><strong>Value stream</strong><p>Dibuja el camino de un ticket hasta prod y marca esperas. Propón recortar una.</p><p class="drill-actions"><button type="button" class="btn btn-ghost" data-hint-open aria-expanded="false">Me atoré</button></p>
-        <div class="hint-body" hidden><p class="n">Pista</p><p>Cajas: idea → prod. Marca esperas. Una espera recortable con un número.</p></div></div>
-    </div><div class="task">
-      <input type="checkbox" data-task="5"/>
-      <div class="task-body"><strong>Chaos narrado</strong><p>Diseña un game day de una hora para tu equipo imaginario.</p><p class="drill-actions"><button type="button" class="btn btn-ghost" data-hint-open aria-expanded="false">Me atoré</button></p>
-        <div class="hint-body" hidden><p class="n">Pista</p><p>Objetivo, hipótesis, inyección de fallo, quién observa, cómo se para. 1 hora, no un simulacro de guerra.</p></div></div>
-    </div></div>
-    </section>
-
-
-    <section id="laboratorio" class="lab-section">
-      <h2>Laboratorio interactivo</h2>
-      <p class="muted">Simulación local en el navegador; no ejecuta comandos en tu sistema ni se conecta a servicios externos.</p>
-      <div class="interactive-lab" data-lab="workflow">
-        <div class="lab-launch">
-          <div><p class="n">Reto práctico</p><h3>Flujo de PR y WIP</h3><p>Desbloquea el tablero cumpliendo WIP y Definition of Done.</p></div>
-          <button type="button" class="btn" data-lab-open>Abrir laboratorio</button>
+      <div class="ws-hero-top-actions">
+        <div class="ws-xp-row">
+          <span class="ws-xp-badge" data-ws-xp>Nv.1 · 0 XP</span>
+          <a class="btn btn-ghost ws-campus-link" href="index.html">← Campus 3D</a>
         </div>
-        <p class="lab-load-status tiny" data-lab-load-status role="status" aria-live="polite"></p>
+        <div class="ws-route-switch-box">
+          <div class="ws-route-switch" role="group" aria-label="Selector de ruta de aprendizaje">
+            <button type="button" class="ws-route-btn is-on" data-route-opt="standard" aria-pressed="true">Estándar</button>
+            <button type="button" class="ws-route-btn" data-route-opt="hacker" aria-pressed="false">Hacker</button>
+          </div>
+          <span class="ws-route-badge" data-ws-route-badge>Ruta Estándar · guías y glosario</span>
+        </div>
       </div>
-    </section>
-
-
-    <section id="refuerzo">
-      <h2>Refuerzo</h2>
-      <p class="muted">Un ejercicio extra, después de haber leído y practicado. Si te atas, abre la pista. No es un examen.</p>
-      <aside class="drill" data-drill="encore">
-      <p class="n">Ejercicio extra</p>
-      <h3>Historia de verdad</h3>
-      <p>Escribe UNA historia de usuario de tu lab con criterio de aceptación que un test podría fallar.</p>
-      <textarea data-drill-note rows="4" placeholder="Escribe aquí. Se guarda en este navegador."></textarea>
-      <p class="drill-actions"><button type="button" class="btn btn-ghost" data-hint-open aria-expanded="false">Me atoré</button></p>
-      <div class="hint-body" hidden>
-        <p class="n">Pista</p>
-        <p>«Dado un README vacío, cuando corro el script, entonces sale uso y código 1». Eso se puede automatizar.</p>
+    </div>
+    <div class="ws-hero-meta">
+      <div class="ws-hero-chips"><span class="chip">Scrum</span><span class="chip">Backlog</span><span class="chip">Calidad integrada</span><span class="chip">Comunicación</span><span class="chip">Troubleshooting</span></div>
+      <div class="ws-progress-meta">
+        <div class="bar"><i data-ws-bar></i></div>
+        <span class="tiny" data-ws-pct>0% completado</span>
       </div>
+    </div>
+  </section>
+
+  <nav class="ws-stepper" data-ws-stepper aria-label="Micro-lecciones del capítulo"></nav>
+
+  <div class="ws-mobile-tabs" role="tablist" aria-label="Vista móvil">
+    <button type="button" role="tab" class="ws-mobile-tab is-on" data-ws-mobile-tab="guide" aria-selected="true">Guía</button>
+    <button type="button" role="tab" class="ws-mobile-tab" data-ws-mobile-tab="lab" aria-selected="false">Laboratorio</button>
+    <button type="button" role="tab" class="ws-mobile-tab" data-ws-mobile-tab="project" aria-selected="false">Proyecto Vivo</button>
+  </div>
+
+  <div class="ws-split">
+    <div class="ws-guide-col" data-ws-col="guide" data-mobile-active="true">
+      <article class="ws-guide-card" data-ws-lesson-pane aria-live="polite"></article>
+    </div>
+    <aside class="ws-stage-col" data-ws-col="stage" data-mobile-active="false" aria-label="Espacio de práctica interactiva">
+      <div class="ws-stage-switcher" role="tablist" aria-label="Panel derecho">
+        <button type="button" role="tab" class="tab is-on" data-ws-right-tab="stage" aria-selected="true">Laboratorio del paso</button>
+        <button type="button" role="tab" class="tab" data-ws-right-tab="project" aria-selected="false">Proyecto Vivo</button>
+      </div>
+      <div data-ws-stage-host></div>
     </aside>
-    </section>
+  </div>
 
-    <section id="quiz">
-      <h2>Recuerdo activo</h2>
-      <p class="muted">Cierra las notas. Elige. El error también enseña.</p>
-      <div class="quiz"><article class="q-card" data-answer="1"><h3>En este temario, Scrum es:</h3><div class="choices"><button class="choice" type="button">Un servidor web</button><button class="choice" type="button">Un marco ágil de trabajo en equipo</button><button class="choice" type="button">Un proveedor cloud</button><button class="choice" type="button">Un tipo de pod</button></div><p class="explain" hidden>Rituales para entregar en ciclos cortos.</p></article><article class="q-card" data-answer="1"><h3>SDLC es:</h3><div class="choices"><button class="choice" type="button">Un firewall</button><button class="choice" type="button">El ciclo de vida del desarrollo de software</button><button class="choice" type="button">Un registry de Docker</button><button class="choice" type="button">Un record DNS</button></div><p class="explain" hidden>De la idea a la operación.</p></article><article class="q-card" data-answer="1"><h3>La calidad integrada implica:</h3><div class="choices"><button class="choice" type="button">Probar solo al final, a mano</button><button class="choice" type="button">Meter pruebas y revisión en el flujo diario y en CI/CD</button><button class="choice" type="button">Eliminar QA</button><button class="choice" type="button">No documentar</button></div><p class="explain" hidden>Built-in quality.</p></article><article class="q-card" data-answer="1"><h3>Un buen troubleshooting empieza por:</h3><div class="choices"><button class="choice" type="button">Reiniciar todo sin datos</button><button class="choice" type="button">Reproducir, acotar, hipótesis, evidencia</button><button class="choice" type="button">Culpar al último commit a ciegas</button><button class="choice" type="button">Silenciar alertas</button></div><p class="explain" hidden>Método, no teatro.</p></article></div>
-    </section>
-
-    <section id="feynman">
+  <section class="ws-consolidation" aria-label="Consolidación y repaso">
+    <article class="ws-consolidation-card" id="feynman">
+      <p class="n">Rúbrica · El postmortem tiene timeline y acciones.</p>
       <h2>Cerrar y enseñar</h2>
       <p class="muted">Explica Scrum a alguien de finanzas: qué es un sprint, qué es un incremento, y por qué &#x27;terminado&#x27; debe incluir &#x27;en producción observable&#x27;.</p>
-      <p><button class="btn btn-ghost" type="button" data-hide-lecture>Cerrar y enseñar</button></p>
-      <div class="feynman"><textarea data-feynman placeholder="Escribe la explicación como si el otro no hubiera visto jamás un servidor."></textarea></div>
-    </section>
+      <div class="feynman"><textarea data-feynman placeholder="Explícalo con tus palabras sin mirar arriba."></textarea></div>
+    </article>
 
-    <section id="tarjetas">
+    <article class="ws-consolidation-card" id="tarjetas">
+      <p class="n">Leitner</p>
       <h2>Tarjetas espaciadas</h2>
-      <p class="muted">Toca la carta para voltearla. «Otra vez» la devuelve a la caja 1. «La sé» la aleja 1, 3, 7, 14 o 30 días.</p>
+      <p class="muted">Toca la carta para voltearla y reforzar memoria activa.</p>
       <div class="flash" data-flash data-cards="[{&quot;q&quot;: &quot;¿Qué es Scrum?&quot;, &quot;a&quot;: &quot;Un marco ágil: backlog, sprints cortos, inspección y adaptación. No es un ritual vacío de reuniones.&quot;}, {&quot;q&quot;: &quot;¿Qué es el SDLC?&quot;, &quot;a&quot;: &quot;Las fases del ciclo de vida del software: idea, diseño, construcción, prueba, operación y retiro.&quot;}, {&quot;q&quot;: &quot;¿Qué significa built-in quality?&quot;, &quot;a&quot;: &quot;La calidad no se inspecciona al final: se construye en cada paso, con pruebas y revisión.&quot;}, {&quot;q&quot;: &quot;¿Dónde viven las pruebas automáticas en DevOps?&quot;, &quot;a&quot;: &quot;En el pipeline de CI. Si no corren solas, no existen el sábado a las once.&quot;}, {&quot;q&quot;: &quot;¿Para qué sirve un postmortem?&quot;, &quot;a&quot;: &quot;Para aprender de un incidente con línea de tiempo y acciones, sin cazar brujas.&quot;}]">
         <div class="flash-inner">
           <div class="flash-face flash-front">
@@ -966,16 +855,23 @@
         <button class="btn btn-ghost" type="button" data-rate="again">Otra vez</button>
         <button class="btn" type="button" data-rate="ok">La sé</button>
       </div>
-    </section>
+    </article>
 
-    <section id="recursos">
-      <h2>Recursos del roadmap</h2>
+    <article class="ws-consolidation-card" id="recursos">
+      <p class="n">Profundizar</p>
+      <h2>Recursos del capítulo</h2>
       <div class="resources"><a href="https://www.scrum.org/resources/ways-learn-about-scrum" rel="noopener" target="_blank">Ways to learn Scrum<small>Gratis</small></a><a href="https://www.guru99.com/software-development-life-cycle-tutorial.html" rel="noopener" target="_blank">SDLC tutorial<small>Gratis</small></a><a href="https://blog.testproject.io/2020/03/26/automation-testing-for-beginners-ultimate-guide/" rel="noopener" target="_blank">Automation testing for beginners<small>Guía</small></a></div>
-    </section>
+    </article>
+  </section>
 
-    <div class="week-nav"><a class="btn btn-ghost" href="semana-11.html">Semana anterior</a><a class="btn" href="semana-13.html">Siguiente semana</a></div>
-  </article>
+  <div class="week-nav"><a class="btn btn-ghost" href="semana-11.html">Capítulo anterior</a><a class="btn" href="semana-13.html">Capítulo 13 →</a></div>
 </div>
+<script type="application/json" id="chapter-data">{"schemaVersion": 1, "id": "12", "slug": "ingenieria", "labId": "workflow", "num": 12, "title": "Prácticas de ingeniería de software", "shortTitle": "Ingeniería de Software", "hours": "6–10 h", "skills": ["Scrum", "Backlog", "Calidad integrada", "Comunicación", "Troubleshooting"], "goal": "Trabajar en un equipo ágil sin ser el cuello de botella ni el héroe solitario.", "why": "Vas a convivir con desarrollo en un mundo Scrum (o similar). Necesitas el ciclo de vida del software, las herramientas de ese ciclo, y cómo se prueba en automático para poder meterlo al pipeline.", "rubric": {"correctness": "Las historias se pueden probar.", "design": "El postmortem tiene timeline y acciones.", "style": "El lenguaje es preciso, sin jerga de adorno."}, "glossary": {"Backlog": "Lista ordenada de valor. Si todo es P0, nada es P0.", "Definición de Terminado": "En producción, observable, con rollback. No 'en mi rama'.", "Pirámide de tests": "Muchos unitarios, menos de integración, pocos E2E caros.", "Postmortem": "Timeline, causa contribuyente, acciones. Sin villanos.", "Qué es Scrum": "Un marco ágil: backlog, sprints cortos, inspección y adaptación. No es un ritual vacío de reuniones.", "Qué es el SDLC": "Las fases del ciclo de vida del software: idea, diseño, construcción, prueba, operación y retiro.", "Qué significa built-in quality": "La calidad no se inspecciona al final: se construye en cada paso, con pruebas y revisión.", "Para qué sirve un postmortem": "Para aprender de un incidente con línea de tiempo y acciones, sin cazar brujas."}, "liveProject": {"systemName": "status-board-devops", "chapterTitle": "Hito 12 · Ingeniería de Software", "summary": "Evolución del sistema `status-board-devops` en el capítulo 12: Operar flujo PR, límite WIP y postmortem blameless.", "defaultRepoName": "status-board-devops", "chapterId": "12-ingenieria", "labId": "workflow", "milestones": [{"id": "m-12-main", "label": "Operar flujo PR, límite WIP y postmortem blameless", "source": "lab:12-ingenieria", "artifact": "Tablero Kanban + Postmortem"}], "roadmapEvolution": [{"chapter": "01–03", "title": "Git, Código, Linux", "state": "done", "output": "Repo + Scripts + SO"}, {"chapter": "04–06", "title": "Red, Proxy, Docker", "state": "done", "output": "TLS + Nginx + Contenedor"}, {"chapter": "07–09", "title": "K8s, IaC, CI/CD", "state": "done", "output": "Clúster + Terraform + Pipeline"}, {"chapter": "10–13", "title": "Obs, Cloud, Sec", "state": "active", "output": "Telemetría + VPC + DevSecOps"}]}, "lessons": [{"id": "12-modelo-mental", "title": "Modelo mental y analogía 3D", "duration": "3 min", "summary": "Trabajar en un equipo ágil sin ser el cuello de botella ni el héroe solitario.", "stage": {"kind": "visual-analogy", "title": "Analogía 3D: El Taller con Flujo Kanban", "subtitle": "Limitar trabajo en curso (WIP), revisar PRs y hacer postmortems sin culpas.", "steps": [{"id": "wip", "label": "1. Límite de mesas (WIP)", "actionLabel": "Priorizar y destrabar tablero", "zone": "mesa", "analogyText": "Empezar 10 tareas a la vez no termina ninguna; limitar WIP acelera las entregas reales.", "gitTerm": "Kanban WIP (`kanban move`)"}, {"id": "dod", "label": "2. Sello de calidad (DoD)", "actionLabel": "Aprobar checks y revisión", "zone": "bandeja", "analogyText": "Una pieza no está terminada cuando sale de tu escritorio, sino al pasar pruebas y revisión.", "gitTerm": "Definition of Done (`pr checks`)"}, {"id": "post", "label": "3. Autopsia sin culpas", "actionLabel": "Documentar timeline y acciones", "zone": "boveda", "analogyText": "Si falla un vuelo, investigas qué falló en el sistema para arreglarlo, no buscas un chivo expiatorio.", "gitTerm": "Postmortem blameless"}, {"id": "dora", "label": "4. Pulso del equipo (DORA)", "actionLabel": "Medir frecuencia y recuperación", "zone": "rama", "analogyText": "Mides qué tan rápido entregas valor y qué tan rápido te recuperas si algo se rompe.", "gitTerm": "Métricas DORA (`dora set`)"}]}, "standard": {"blocks": [{"type": "p", "text": "Vas a convivir con desarrollo en un mundo Scrum (o similar). Necesitas el ciclo de vida del software, las herramientas de ese ciclo, y cómo se prueba en automático para poder meterlo al pipeline."}, {"type": "callout", "title": "Antes de memorizar comandos", "text": "Interactúa con los 4 pasos de la analogía a la derecha para construir el mapa mental sin jerga innecesaria."}, {"type": "ul", "items": ["**Backlog**: Lista ordenada de valor. Si todo es P0, nada es P0.", "**Definición de Terminado**: En producción, observable, con rollback. No 'en mi rama'.", "**Pirámide de tests**: Muchos unitarios, menos de integración, pocos E2E caros.", "**Postmortem**: Timeline, causa contribuyente, acciones. Sin villanos."]}]}, "hacker": {"blocks": [{"type": "p", "text": "Vas a convivir con desarrollo en un mundo Scrum (o similar). Necesitas el ciclo de vida del software, las herramientas de ese ciclo, y cómo se prueba en automático para poder meterlo al pipeline."}, {"type": "callout", "title": "Criterios de ingeniería (Rúbrica)", "text": "Correctitud: Las historias se pueden probar. · Diseño: El postmortem tiene timeline y acciones. · Estilo: El lenguaje es preciso, sin jerga de adorno."}]}, "checkpoint": {"kind": "single-choice", "prompt": "En este temario, Scrum es:", "options": ["Un servidor web", "Un marco ágil de trabajo en equipo", "Un proveedor cloud", "Un tipo de pod"], "answer": 1, "explain": "Rituales para entregar en ciclos cortos."}}, {"id": "12-arquitectura", "title": "Arquitectura interactiva y fallos en cadena", "duration": "4 min", "summary": "Explora cada componente del sistema y simula qué pasa cuando un nodo falla.", "stage": {"kind": "arch-diagram", "title": "Flujo de entrega ágil y mejora continua", "subtitle": "Explora cómo Backlog, Kanban WIP, PR Gate y Postmortem sostienen métricas DORA sanas.", "nodes": [{"id": "backlog", "label": "Backlog", "sublabel": "Prioridad clara", "x": 85, "y": 95, "command": "backlog prioritize", "normal": "Ordena historias con criterios de aceptación comprobables.", "failureTitle": "Todo marcado como P0", "failure": "El equipo cambia de contexto cada hora y nada llega a producción.", "cascade": ["kanban", "pr"]}, {"id": "kanban", "label": "Tablero WIP", "sublabel": "Límite en progreso", "x": 255, "y": 95, "command": "kanban move ...", "normal": "Mantiene el trabajo en curso acotado para reducir tiempos de espera.", "failureTitle": "Cuello de botella invisible", "failure": "20 tickets atrapados en revisión mientras se siguen abriendo nuevos.", "cascade": ["pr"]}, {"id": "pr", "label": "PR + DoD", "sublabel": "Checks + Review", "x": 425, "y": 95, "command": "pr checks / approve", "normal": "Combina pruebas automáticas en CI con revisión humana constructiva.", "failureTitle": "Merge sin checks ni review", "failure": "La calidad deja de estar integrada y las regresiones suben.", "cascade": ["dora"]}, {"id": "dora", "label": "Postmortem & DORA", "sublabel": "MTTR · Lead time", "x": 585, "y": 95, "command": "postmortem / dora", "normal": "Aprende de incidentes con acciones concretas y mide desempeño real.", "failureTitle": "Cultura de culpa", "failure": "La gente oculta errores por miedo y el sistema nunca mejora.", "cascade": []}], "edges": [["backlog", "kanban"], ["kanban", "pr"], ["pr", "dora"]]}, "standard": {"blocks": [{"type": "p", "text": "Haz clic sobre cada nodo del diagrama para entender su función normal y activa «Simular fallo aquí» para observar el impacto en cascada."}, {"type": "ul", "items": ["Lee una guía corta de Scrum y anota rituales vs principios.", "Toma un bug ficticio y escribe un reporte reproducible.", "Diseña una pirámide de tests para la app de la semana 6.", "Escribe un postmortem de un incidente inventado pero realista (certificado vencido)."]}]}, "hacker": {"blocks": [{"type": "p", "text": "Analiza los puntos únicos de fallo y la propagación entre capas antes de entrar al simulador 3D."}, {"type": "ul", "items": ["**Value stream**: Dibuja el camino de un ticket hasta prod y marca esperas. Propón recortar una.", "**Chaos narrado**: Diseña un game day de una hora para tu equipo imaginario."]}]}, "checkpoint": {"kind": "block-builder", "prompt": "Ordena el ciclo correcto para llevar una historia hasta producción con calidad integrada:", "blocks": [{"id": "b1", "code": "backlog prioritize + mover tarjeta respetando WIP"}, {"id": "b2", "code": "pr checks (ejecutar pruebas automáticas de CI)"}, {"id": "b3", "code": "review approve (validación de par)"}, {"id": "b4", "code": "pr merge (cerrar con Definition of Done)"}], "distractors": [{"id": "d1", "code": "pr merge ignorando checks fallidos"}], "expectedOrder": ["b1", "b2", "b3", "b4"], "explain": "Prioridad y flujo controlado → pruebas verdes → revisión → integración."}}, {"id": "12-mision-3d", "title": "Misión 3D en vivo: Ingeniería de Software", "duration": "5 min", "summary": "Opera la consola real conectada a la escena 3D WebGL del capítulo y supera las 3 misiones.", "stage": {"kind": "mission-3d", "labId": "workflow", "sceneKind": "workflow", "title": "Escenario 3D · Ingeniería de Software", "subtitle": "Ejecuta comandos reales en el simulador; la escena 3D reacciona en vivo a cada cambio de estado.", "quickCommands": ["backlog prioritize API-42 1", "kanban move API-42 in-progress", "pr checks PR-12 pass", "review approve PR-12", "pr merge PR-12"]}, "standard": {"blocks": [{"type": "p", "text": "La escena 3D de la derecha refleja en tiempo real el estado del sistema. Usa la terminal con autocompletado (`Tab`) o los chips de comando rápido para completar las 3 misiones."}, {"type": "callout", "title": "Problem set recomendado", "text": "Mapa SDLC · Historia de usuario · Calidad en el tubo · Incidente"}]}, "hacker": {"blocks": [{"type": "p", "text": "Modo Hacker activo: las pistas y los atajos de comando están ocultos. Resuelve las 3 misiones dentro del **SLA simulado de 5:00**."}, {"type": "callout", "title": "Exigencia de calidad", "text": "Las historias se pueden probar. El postmortem tiene timeline y acciones."}]}, "checkpoint": {"kind": "single-choice", "prompt": "SDLC es:", "options": ["Un firewall", "El ciclo de vida del desarrollo de software", "Un registry de Docker", "Un record DNS"], "answer": 1, "explain": "De la idea a la operación."}}, {"id": "12-proyecto-vivo", "title": "Proyecto Integrador Vivo + Consolidación", "duration": "4 min", "summary": "Conecta este capítulo con la evolución del sistema vivo `status-board-devops`.", "stage": {"kind": "live-project", "title": "Proyecto Integrador Vivo · Hito 12", "subtitle": "Tu sistema continúa creciendo capítulo a capítulo sobre la base construida anteriormente."}, "standard": {"blocks": [{"type": "p", "text": "Al completar las misiones de **Ingeniería de Software**, tu sistema `status-board-devops` suma el artefacto: `Tablero Kanban + Postmortem`."}, {"type": "ul", "items": ["**Mapa SDLC**: Una página: dónde entra DevOps en cada fase.", "**Historia de usuario**: Escribe 3 historias con criterio de aceptación comprobable.", "**Calidad en el tubo**: Nombra qué test automático meterías en CI y por qué.", "**Incidente**: Postmortem de una caída de 20 minutos. Sin culpas, con acciones."]}]}, "hacker": {"blocks": [{"type": "p", "text": "Verifica que tu hito `Tablero Kanban + Postmortem` cumple los criterios de producción sin deuda técnica."}, {"type": "ul", "items": ["**Value stream**: Dibuja el camino de un ticket hasta prod y marca esperas. Propón recortar una.", "**Chaos narrado**: Diseña un game day de una hora para tu equipo imaginario."]}]}, "checkpoint": {"kind": "single-choice", "prompt": "La calidad integrada implica:", "options": ["Probar solo al final, a mano", "Meter pruebas y revisión en el flujo diario y en CI/CD", "Eliminar QA", "No documentar"], "answer": 1, "explain": "Built-in quality."}}], "feynman": "Explica Scrum a alguien de finanzas: qué es un sprint, qué es un incremento, y por qué 'terminado' debe incluir 'en producción observable'.", "flash": [["¿Qué es Scrum?", "Un marco ágil: backlog, sprints cortos, inspección y adaptación. No es un ritual vacío de reuniones."], ["¿Qué es el SDLC?", "Las fases del ciclo de vida del software: idea, diseño, construcción, prueba, operación y retiro."], ["¿Qué significa built-in quality?", "La calidad no se inspecciona al final: se construye en cada paso, con pruebas y revisión."], ["¿Dónde viven las pruebas automáticas en DevOps?", "En el pipeline de CI. Si no corren solas, no existen el sábado a las once."], ["¿Para qué sirve un postmortem?", "Para aprender de un incidente con línea de tiempo y acciones, sin cazar brujas."]], "resources": [["Ways to learn Scrum", "https://www.scrum.org/resources/ways-learn-about-scrum", "Gratis"], ["SDLC tutorial", "https://www.guru99.com/software-development-life-cycle-tutorial.html", "Gratis"], ["Automation testing for beginners", "https://blog.testproject.io/2020/03/26/automation-testing-for-beginners-ultimate-guide/", "Guía"]]}</script>
+<script type="module">
+  import { initChapterWorkspace } from "./assets/components/chapter-workspace.mjs";
+  const root = document.querySelector("[data-chapter-workspace]");
+  if (root) initChapterWorkspace(root);
+</script>
 </main>
   
   <footer class="site-footer">

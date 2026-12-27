@@ -1,0 +1,480 @@
+{
+  "schemaVersion": 1,
+  "id": "02",
+  "slug": "lenguaje",
+  "labId": "code",
+  "num": 2,
+  "title": "Un lenguaje de programación",
+  "shortTitle": "Código y Automatización",
+  "hours": "10–16 h",
+  "skills": [
+    "Python",
+    "Go",
+    "JavaScript"
+  ],
+  "goal": "Escribir automatización, no solo pulsar botones. Elige un lenguaje y llévalo a la fluidez básica.",
+  "why": "DevOps sin código es un operador eterno. Con un lenguaje puedes convertir un ritual de 40 clics en un script revisable, testeable y versionado.",
+  "rubric": {
+    "correctness": "El script hace lo que promete el README.",
+    "design": "Funciones cortas, una responsabilidad, errores manejados.",
+    "style": "Nombres honestos, sin secretos, formato consistente."
+  },
+  "glossary": {
+    "Python": "Legible, enorme ecosistema, ideal para pegar APIs y archivos. Empieza aquí si no tienes preferencia.",
+    "Go": "Binario único, excelente concurrencia, muy usado en Kubernetes y CLIs. Curva más estricta, pago después.",
+    "JavaScript": "El lenguaje del navegador y de Node. Útil si ya vives en el ecosistema web o en GitHub Actions.",
+    "Prueba pequeña": "Si no puedes explicar un if, un for y una función, aún no automatices producción.",
+    "Qué lenguajes se usan más en DevOps": "Python, Go y JavaScript. Elige uno y llévalo a fluidez básica.",
+    "Qué es la idempotencia": "Ejecutar de nuevo no rompe ni duplica el estado deseado. Un script seguro se puede repetir.",
+    "Dónde deben vivir los secretos": "En un gestor de secretos o en variables de entorno. Nunca en el repositorio."
+  },
+  "liveProject": {
+    "systemName": "status-board-devops",
+    "chapterTitle": "Hito 02 · Código y Automatización",
+    "summary": "Evolución del sistema `status-board-devops` en el capítulo 02: Validar configuración, logs y reintentos idempotentes.",
+    "defaultRepoName": "status-board-devops",
+    "chapterId": "02-lenguaje",
+    "labId": "code",
+    "milestones": [
+      {
+        "id": "m-02-main",
+        "label": "Validar configuración, logs y reintentos idempotentes",
+        "source": "lab:02-lenguaje",
+        "artifact": "healthcheck.py / app.log"
+      }
+    ],
+    "roadmapEvolution": [
+      {
+        "chapter": "01–03",
+        "title": "Git, Código, Linux",
+        "state": "active",
+        "output": "Repo + Scripts + SO"
+      },
+      {
+        "chapter": "04–06",
+        "title": "Red, Proxy, Docker",
+        "state": "upcoming",
+        "output": "TLS + Nginx + Contenedor"
+      },
+      {
+        "chapter": "07–09",
+        "title": "K8s, IaC, CI/CD",
+        "state": "upcoming",
+        "output": "Clúster + Terraform + Pipeline"
+      },
+      {
+        "chapter": "10–13",
+        "title": "Obs, Cloud, Sec",
+        "state": "upcoming",
+        "output": "Telemetría + VPC + DevSecOps"
+      }
+    ]
+  },
+  "lessons": [
+    {
+      "id": "02-modelo-mental",
+      "title": "Modelo mental y analogía 3D",
+      "duration": "3 min",
+      "summary": "Escribir automatización, no solo pulsar botones. Elige un lenguaje y llévalo a la fluidez básica.",
+      "stage": {
+        "kind": "visual-analogy",
+        "title": "Analogía 3D: La Cocina Automatizada",
+        "subtitle": "Entiende entrada, proceso idempotente, reintento y secretos fuera de la receta.",
+        "steps": [
+          {
+            "id": "input",
+            "label": "1. Ingredientes (Entrada)",
+            "actionLabel": "Leer inventario JSON",
+            "zone": "mesa",
+            "analogyText": "Un script no adivina: lee datos estructurados (`servidores.json`) para decidir qué procesar.",
+            "gitTerm": "Entrada JSON / Variables de entorno"
+          },
+          {
+            "id": "retry",
+            "label": "2. Reintento seguro",
+            "actionLabel": "Reintentar sin duplicar",
+            "zone": "bandeja",
+            "analogyText": "Si el proveedor tarda, reintentas con espera progresiva (`backoff`) sin cobrar dos veces.",
+            "gitTerm": "Idempotencia y backoff exponencial"
+          },
+          {
+            "id": "vault",
+            "label": "3. Caja fuerte",
+            "actionLabel": "Separar llaves de la receta",
+            "zone": "boveda",
+            "analogyText": "Nunca escribes la llave del local en el menú impreso; la lees de una caja fuerte al arrancar.",
+            "gitTerm": "Variables de entorno (`env validate`)"
+          },
+          {
+            "id": "logs",
+            "label": "4. Bitácora",
+            "actionLabel": "Registrar eventos estructurados",
+            "zone": "rama",
+            "analogyText": "Cada paso deja registro claro (`INFO`, `WARN`, `ERROR`) para depurar sin adivinar.",
+            "gitTerm": "Logging estructurado (`log INFO ...`)"
+          }
+        ]
+      },
+      "standard": {
+        "blocks": [
+          {
+            "type": "p",
+            "text": "DevOps sin código es un operador eterno. Con un lenguaje puedes convertir un ritual de 40 clics en un script revisable, testeable y versionado."
+          },
+          {
+            "type": "callout",
+            "title": "Antes de memorizar comandos",
+            "text": "Interactúa con los 4 pasos de la analogía a la derecha para construir el mapa mental sin jerga innecesaria."
+          },
+          {
+            "type": "ul",
+            "items": [
+              "**Python**: Legible, enorme ecosistema, ideal para pegar APIs y archivos. Empieza aquí si no tienes preferencia.",
+              "**Go**: Binario único, excelente concurrencia, muy usado en Kubernetes y CLIs. Curva más estricta, pago después.",
+              "**JavaScript**: El lenguaje del navegador y de Node. Útil si ya vives en el ecosistema web o en GitHub Actions.",
+              "**Prueba pequeña**: Si no puedes explicar un if, un for y una función, aún no automatices producción."
+            ]
+          }
+        ]
+      },
+      "hacker": {
+        "blocks": [
+          {
+            "type": "p",
+            "text": "DevOps sin código es un operador eterno. Con un lenguaje puedes convertir un ritual de 40 clics en un script revisable, testeable y versionado."
+          },
+          {
+            "type": "callout",
+            "title": "Criterios de ingeniería (Rúbrica)",
+            "text": "Correctitud: El script hace lo que promete el README. · Diseño: Funciones cortas, una responsabilidad, errores manejados. · Estilo: Nombres honestos, sin secretos, formato consistente."
+          }
+        ]
+      },
+      "checkpoint": {
+        "kind": "single-choice",
+        "prompt": "¿Por qué un lenguaje en DevOps?",
+        "options": [
+          "Para diseñar logos",
+          "Para automatizar y versionar operaciones",
+          "Para reemplazar Linux",
+          "Para evitar Git"
+        ],
+        "answer": 1,
+        "explain": "El código convierte ritos en sistemas."
+      }
+    },
+    {
+      "id": "02-arquitectura",
+      "title": "Arquitectura interactiva y fallos en cadena",
+      "duration": "4 min",
+      "summary": "Explora cada componente del sistema y simula qué pasa cuando un nodo falla.",
+      "stage": {
+        "kind": "arch-diagram",
+        "title": "Flujo de un script de automatización seguro",
+        "subtitle": "Inspecciona cada nodo y simula qué falla cuando se hardcodean secretos o faltan reintentos.",
+        "nodes": [
+          {
+            "id": "env-vars",
+            "label": "Env & Config",
+            "sublabel": "PORT / API_URL",
+            "x": 85,
+            "y": 95,
+            "command": "env set / validate",
+            "normal": "Inyecta configuración y credenciales en tiempo de ejecución fuera del código fuente.",
+            "failureTitle": "Secretos en el repositorio",
+            "failure": "Un token hardcodeado termina clonado y expuesto en el historial Git.",
+            "cascade": [
+              "script-core",
+              "http-retry"
+            ]
+          },
+          {
+            "id": "script-core",
+            "label": "Lógica Pura",
+            "sublabel": "Python / Go / JS",
+            "x": 255,
+            "y": 95,
+            "command": "findDown(servers)",
+            "normal": "Procesa entradas deterministas en funciones pequeñas, fáciles de probar automáticamente.",
+            "failureTitle": "Script frágil sin validación",
+            "failure": "Entradas nulas o vacías tumban el proceso con tracebacks crípticos.",
+            "cascade": [
+              "http-retry",
+              "log-sink"
+            ]
+          },
+          {
+            "id": "http-retry",
+            "label": "Reintentos",
+            "sublabel": "Backoff 1s·2s·4s",
+            "x": 425,
+            "y": 95,
+            "command": "retry <job>",
+            "normal": "Absorbe fallos transitorios de red sin duplicar efectos gracias a la idempotencia.",
+            "failureTitle": "Efectos duplicados en reintento",
+            "failure": "Ejecutar dos veces crea registros duplicados o satura el servidor destino.",
+            "cascade": [
+              "log-sink"
+            ]
+          },
+          {
+            "id": "log-sink",
+            "label": "Bitácora",
+            "sublabel": "INFO / ERROR",
+            "x": 585,
+            "y": 95,
+            "command": "log ERROR msg",
+            "normal": "Emite eventos trazables con severidad y contexto para diagnóstico rápido.",
+            "failureTitle": "Silencio o logs con secretos",
+            "failure": "Sin logs no sabes qué falló; con contraseñas en logs creas una fuga secundaria.",
+            "cascade": []
+          }
+        ],
+        "edges": [
+          [
+            "env-vars",
+            "script-core"
+          ],
+          [
+            "script-core",
+            "http-retry"
+          ],
+          [
+            "http-retry",
+            "log-sink"
+          ]
+        ]
+      },
+      "standard": {
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Haz clic sobre cada nodo del diagrama para entender su función normal y activa «Simular fallo aquí» para observar el impacto en cascada."
+          },
+          {
+            "type": "ul",
+            "items": [
+              "Instala el runtime (Python 3 recomendado).",
+              "Escribe un script que imprima el día y liste archivos de un directorio.",
+              "Añade un argumento de línea de comandos.",
+              "Maneja un error (archivo que no existe) sin trazar un pánico ilegible."
+            ]
+          }
+        ]
+      },
+      "hacker": {
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Analiza los puntos únicos de fallo y la propagación entre capas antes de entrar al simulador 3D."
+          },
+          {
+            "type": "ul",
+            "items": [
+              "**Idempotencia**: Haz que correr el script dos veces no duplique efectos. Eso es DevOps de verdad.",
+              "**Tests**: Si elegiste Go, sigue 'Learn Go with Tests'. Si Python, añade pytest a una función pura."
+            ]
+          }
+        ]
+      },
+      "checkpoint": {
+        "kind": "block-builder",
+        "prompt": "Ordena los pasos para construir un script de automatización seguro y reproducible:",
+        "blocks": [
+          {
+            "id": "b1",
+            "code": "Leer configuración desde variables de entorno"
+          },
+          {
+            "id": "b2",
+            "code": "Validar entradas y esquema antes de ejecutar"
+          },
+          {
+            "id": "b3",
+            "code": "Ejecutar función idempotente con reintentos"
+          },
+          {
+            "id": "b4",
+            "code": "Emitir log estructurado sin secretos"
+          }
+        ],
+        "distractors": [
+          {
+            "id": "d1",
+            "code": "Guardar API_KEY dentro del archivo .py"
+          }
+        ],
+        "expectedOrder": [
+          "b1",
+          "b2",
+          "b3",
+          "b4"
+        ],
+        "explain": "Configuración externa, validación temprana, ejecución idempotente y bitácora limpia."
+      }
+    },
+    {
+      "id": "02-mision-3d",
+      "title": "Misión 3D en vivo: Código y Automatización",
+      "duration": "5 min",
+      "summary": "Opera la consola real conectada a la escena 3D WebGL del capítulo y supera las 3 misiones.",
+      "stage": {
+        "kind": "mission-3d",
+        "labId": "code",
+        "sceneKind": "code",
+        "title": "Escenario 3D · Código y Automatización",
+        "subtitle": "Ejecuta comandos reales en el simulador; la escena 3D reacciona en vivo a cada cambio de estado.",
+        "quickCommands": [
+          "log INFO inicio",
+          "retry sync-inventory",
+          "env set PORT=8080",
+          "env set API_URL=https://api.example.test",
+          "env validate"
+        ]
+      },
+      "standard": {
+        "blocks": [
+          {
+            "type": "p",
+            "text": "La escena 3D de la derecha refleja en tiempo real el estado del sistema. Usa la terminal con autocompletado (`Tab`) o los chips de comando rápido para completar las 3 misiones."
+          },
+          {
+            "type": "callout",
+            "title": "Problem set recomendado",
+            "text": "Inventario · Repetición · Contrato · Bitácora"
+          }
+        ]
+      },
+      "hacker": {
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Modo Hacker activo: las pistas y los atajos de comando están ocultos. Resuelve las 3 misiones dentro del **SLA simulado de 5:00**."
+          },
+          {
+            "type": "callout",
+            "title": "Exigencia de calidad",
+            "text": "El script hace lo que promete el README. Funciones cortas, una responsabilidad, errores manejados."
+          }
+        ]
+      },
+      "checkpoint": {
+        "kind": "single-choice",
+        "prompt": "¿Cuál es una buena primera lengua según este temario?",
+        "options": [
+          "COBOL",
+          "Python",
+          "Malbolge",
+          "Ensamblador del 6502"
+        ],
+        "answer": 1,
+        "explain": "Python prioriza lectura y velocidad de llegada."
+      }
+    },
+    {
+      "id": "02-proyecto-vivo",
+      "title": "Proyecto Integrador Vivo + Consolidación",
+      "duration": "4 min",
+      "summary": "Conecta este capítulo con la evolución del sistema vivo `status-board-devops`.",
+      "stage": {
+        "kind": "live-project",
+        "title": "Proyecto Integrador Vivo · Hito 02",
+        "subtitle": "Tu sistema continúa creciendo capítulo a capítulo sobre la base construida anteriormente."
+      },
+      "standard": {
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Al completar las misiones de **Código y Automatización**, tu sistema `status-board-devops` suma el artefacto: `healthcheck.py / app.log`."
+          },
+          {
+            "type": "ul",
+            "items": [
+              "**Inventario**: Escribe un script que lea un JSON de servidores ficticios y imprima cuáles están 'down'.",
+              "**Repetición**: Convierte un proceso manual de 5 pasos (renombrar archivos, por ejemplo) en un script.",
+              "**Contrato**: Tu script debe aceptar --help y no crashear con entrada vacía.",
+              "**Bitácora**: Registra lo que hace el script en un archivo app.log."
+            ]
+          }
+        ]
+      },
+      "hacker": {
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Verifica que tu hito `healthcheck.py / app.log` cumple los criterios de producción sin deuda técnica."
+          },
+          {
+            "type": "ul",
+            "items": [
+              "**Idempotencia**: Haz que correr el script dos veces no duplique efectos. Eso es DevOps de verdad.",
+              "**Tests**: Si elegiste Go, sigue 'Learn Go with Tests'. Si Python, añade pytest a una función pura."
+            ]
+          }
+        ]
+      },
+      "checkpoint": {
+        "kind": "single-choice",
+        "prompt": "¿Qué debe vivir fuera del código?",
+        "options": [
+          "Los nombres de funciones",
+          "Los secretos y contraseñas",
+          "Los bucles",
+          "Los comentarios"
+        ],
+        "answer": 1,
+        "explain": "Secretos en Git son incidentes esperando fecha."
+      }
+    }
+  ],
+  "feynman": "Enseña qué es un script de automatización a una persona de negocio: entrada, proceso, salida, y por qué es mejor que un documento de 20 pasos.",
+  "flash": [
+    [
+      "¿Qué lenguajes se usan más en DevOps?",
+      "Python, Go y JavaScript. Elige uno y llévalo a fluidez básica."
+    ],
+    [
+      "¿Qué hay que aprender primero de un lenguaje?",
+      "Sintaxis, if/else, bucles, estructuras de datos y funciones. Luego archivos, errores y pruebas."
+    ],
+    [
+      "¿Para qué se usa un lenguaje en DevOps?",
+      "Para automatizar tareas de desarrollo y operaciones, no para pulsar botones a mano."
+    ],
+    [
+      "¿Qué es la idempotencia?",
+      "Ejecutar de nuevo no rompe ni duplica el estado deseado. Un script seguro se puede repetir."
+    ],
+    [
+      "¿Dónde deben vivir los secretos?",
+      "En un gestor de secretos o en variables de entorno. Nunca en el repositorio."
+    ]
+  ],
+  "resources": [
+    [
+      "Automate the Boring Stuff",
+      "https://automatetheboringstuff.com/",
+      "Python, gratis"
+    ],
+    [
+      "Python Crash Course extras",
+      "https://ehmatthes.github.io/pcc/",
+      "Gratis"
+    ],
+    [
+      "Eloquent JavaScript",
+      "https://eloquentjavascript.net/",
+      "Libro"
+    ],
+    [
+      "Go by Example",
+      "https://gobyexample.com/",
+      "Gratis"
+    ],
+    [
+      "Learn Go with Tests",
+      "https://quii.gitbook.io/learn-go-with-tests",
+      "Gratis"
+    ]
+  ]
+}

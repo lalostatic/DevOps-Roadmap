@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
-  <title>Semana 3: Linux y scripting · DevOps Roadmap</title>
+  <title>Capítulo 3: Linux y Procesos · DevOps Roadmap</title>
   <meta name="description" content="Un curso para aprender a construir, publicar y operar software con criterio. Piso bajo, techo alto: se puede empezar sin experiencia y terminar pensando como ingeniera o ingeniero de plataformas."/>
   <meta name="theme-color" content="#f6f7f9"/>
   <script>
@@ -20,7 +20,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes"/>
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
   <meta name="apple-mobile-web-app-title" content="DevOps Roadmap"/>
-  <meta property="og:title" content="Semana 3: Linux y scripting · DevOps Roadmap"/>
+  <meta property="og:title" content="Capítulo 3: Linux y Procesos · DevOps Roadmap"/>
   <meta property="og:description" content="Un curso para aprender a construir, publicar y operar software con criterio. Piso bajo, techo alto: se puede empezar sin experiencia y terminar pensando como ingeniera o ingeniero de plataformas."/>
   <meta property="og:type" content="website"/>
   <meta property="og:image" content="assets/og.jpg"/>
@@ -32,9 +32,9 @@
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500&family=IBM+Plex+Mono:wght@400&family=Source+Sans+3:wght@400;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'"/>
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500&family=IBM+Plex+Mono:wght@400&family=Source+Sans+3:wght@400;600;700&display=swap"/></noscript>
   <link rel="stylesheet" href="assets/app.css?v=8"/>
-  
+  <link rel="stylesheet" href="assets/styles/workspace.css"/><link rel="stylesheet" href="assets/styles/game3d.css"/>
 </head>
-<body class="is-read">
+<body class="is-read is-workspace">
   <a class="skip" href="#contenido">Saltar al contenido</a>
   <header class="site-header">
     <div class="wrap">
@@ -776,196 +776,70 @@
 </div>
 
   <main id="contenido">
-<div class="read-progress" aria-hidden="true"><i data-read-bar></i></div>
-<div class="wrap week-layout" data-week="03" data-tasks="6">
-  <aside class="toc">
-    <p class="n">En esta semana</p>
-    <a href="#resumen">Resumen</a>
-    <a href="#conferencia">Conferencia</a>
-    <a class="toc-sub" href="#el-sistema-operativo-como-puente">El sistema operativo como puente</a><a class="toc-sub" href="#el-sistema-de-archivos-no-es-una-carpeta-bonita">El sistema de archivos no es una carpeta bonita</a><a class="toc-sub" href="#scripting">Scripting</a>
-    <a href="#cortos">Cortos</a>
-    <a href="#recorrido">Recorrido</a>
-    <a href="#pset">Problem set</a>
-    <a href="#laboratorio">Laboratorio</a>
-    <a href="#refuerzo">Refuerzo</a>
-    <a href="#quiz">Recuerdo</a>
-    <a href="#feynman">Feynman</a>
-    <a href="#tarjetas">Tarjetas</a>
-    <a href="#recursos">Recursos</a>
-    <p class="n toc-k">Curso</p>
-    <a href="semana-01.html">01 Git</a><a href="semana-02.html">02 Un lenguaje de programación</a><a href="semana-03.html" class="is-active">03 Linux y scripting</a><a href="semana-04.html">04 Redes y seguridad</a><a href="semana-05.html">05 Administración de servidores</a><a href="semana-06.html">06 Contenedores</a><a href="semana-07.html">07 Orquestación de contenedores</a><a href="semana-08.html">08 Infraestructura como código</a><a href="semana-09.html">09 CI/CD</a><a href="semana-10.html">10 Monitoreo y observabilidad</a><a href="semana-11.html">11 Un proveedor cloud</a><a href="semana-12.html">12 Prácticas de ingeniería de software</a><a href="semana-13.html">B Bonus: DevSecOps</a>
-  </aside>
-  <article class="sheet">
-    <section class="page-head" id="resumen">
-      <p class="kicker">Semana 3 · 10–14 h</p>
-      <h1>Linux y scripting</h1>
-      <p class="lede">Sentirte en casa en un servidor Ubuntu. La terminal deja de ser un lugar hostil.</p>
-      <div class="chip-row"><span class="chip">Comandos de shell</span><span class="chip">Sistema de archivos</span><span class="chip">Red</span><span class="chip">Virtualización</span><span class="chip">POSIX</span></div>
-      <div class="progress-box">
-        <span class="tiny" data-week-pct>0% completado</span>
+<div class="workspace-wrap" data-chapter-workspace data-week="03">
+  <section class="ws-hero">
+    <div class="ws-hero-top">
+      <div>
+        <p class="kicker">Capítulo 03 · 10–14 h · Aprender haciendo</p>
+        <h1>Linux y scripting</h1>
+        <p class="ws-hero-lede">Sentirte en casa en un servidor Ubuntu. La terminal deja de ser un lugar hostil.</p>
       </div>
-      <div class="bar"><i data-week-bar></i></div>
-      <p class="why">La mayoría de los servidores del mundo no tienen escritorio. Si no puedes moverte en Linux, DevOps se convierte en apuntar y rezar en una consola web.</p>
-      <p class="session-note">Leer, practicar, volver a leer. Tu progreso se guarda localmente en este navegador; no hay cuentas ni servidor.</p>
-    </section>
-
-    <section id="conferencia">
-      <h2>Conferencia</h2>
-      <label class="tiny"><input type="checkbox" data-mark="lecture"/> Marcar conferencia como leída</label>
-      <div class="lecture"><h2 id="el-sistema-operativo-como-puente">El sistema operativo como puente</h2><p>Un sistema operativo media entre tú y el hardware: procesos, memoria, disco, red. En este oficio ese puente casi siempre se llama Linux. Ubuntu es un buen primer destino porque documenta mucho y perdona más.</p><p>POSIX es el contrato de cómo se comportan shells, archivos y procesos en sistemas tipo Unix. Por eso un script bien escrito corre en Ubuntu, Debian y, con matices, en macOS.</p><aside class="drill" data-drill="el-sistema-operativo-como-puente">
-      <p class="n">Practica ahora</p>
-      <h3>El sistema operativo como puente</h3>
-      <p>¿Qué es un proceso, en una frase, y cómo lo listas?</p>
-      <textarea data-drill-note rows="4" placeholder="Escribe aquí. Se guarda en este navegador."></textarea>
-      <p class="drill-actions"><button type="button" class="btn btn-ghost" data-hint-open aria-expanded="false">Me atoré</button></p>
-      <div class="hint-body" hidden>
-        <p class="n">Pista</p>
-        <p>Un programa en ejecución. ps aux o ps -ef. systemctl para servicios, no para un script suelto.</p>
-      </div>
-    </aside><h2 id="el-sistema-de-archivos-no-es-una-carpeta-bonita">El sistema de archivos no es una carpeta bonita</h2><p>En Linux todo es un archivo: discos, sockets, pipes. /etc guarda configuración. /var logs y estado. /home a las personas. /proc y /sys son ventanas al kernel. Aprende a leer rutas antes de instalar el siguiente panel.</p><pre class="codeblock"><span class="code-lang">bash</span><code>pwd; ls -la
-cd /var/log &amp;&amp; less syslog
-ps aux | head
-ss -tulpn
-chmod 640 secret.env
-sudo systemctl status ssh</code></pre><aside class="drill" data-drill="el-sistema-de-archivos-no-es-una-carpeta-bonita">
-      <p class="n">Practica ahora</p>
-      <h3>El sistema de archivos no es una carpeta bonita</h3>
-      <p>¿Qué pondrías en /etc, /var y /home? Una línea cada uno.</p>
-      <textarea data-drill-note rows="4" placeholder="Escribe aquí. Se guarda en este navegador."></textarea>
-      <p class="drill-actions"><button type="button" class="btn btn-ghost" data-hint-open aria-expanded="false">Me atoré</button></p>
-      <div class="hint-body" hidden>
-        <p class="n">Pista</p>
-        <p>/etc configuración. /var datos que cambian (logs). /home personas. No mezcles binarios de sistema en /home.</p>
-      </div>
-    </aside><h2 id="scripting">Scripting</h2><p>Bash (o PowerShell en Windows) convierte una receta en un programa. Python y Go también sirven y a menudo escalan mejor. Empieza por Bash para la gramática del sistema; pasa a Python cuando el script crezca.</p><div class="callout"><strong>Práctica</strong><span>No memorices 200 comandos. Memoriza navegación, permisos, procesos, red básica, y cómo pedir ayuda: man, --help, tldr.</span></div><aside class="drill" data-drill="scripting">
-      <p class="n">Practica ahora</p>
-      <h3>Scripting</h3>
-      <p>Escribe un one-liner mental: «si el disco pasa del 80%, avísame».</p>
-      <textarea data-drill-note rows="4" placeholder="Escribe aquí. Se guarda en este navegador."></textarea>
-      <p class="drill-actions"><button type="button" class="btn btn-ghost" data-hint-open aria-expanded="false">Me atoré</button></p>
-      <div class="hint-body" hidden>
-        <p class="n">Pista</p>
-        <p>df -h, awk o un if en bash. Empieza por df y un umbral; el correo o el echo pueden esperar.</p>
-      </div>
-    </aside></div>
-    </section>
-
-    <section id="cortos">
-      <h2>Cortos</h2>
-      <p class="muted">Un concepto por tarjeta. Léelos en voz alta si puedes.</p>
-      <label class="tiny"><input type="checkbox" data-mark="shorts"/> Ya repasé los cortos</label>
-      <div class="shorts"><article class="short"><h3>Shell</h3><p>Un intérprete que lee tu texto y habla con el kernel. Bash es el más común en servidores.</p></article><article class="short"><h3>Permisos</h3><p>rwx para usuario, grupo y otros. 644 y 755 no son magia: son bits.</p></article><article class="short"><h3>Procesos</h3><p>PID, señales, systemd. Si no sabes matar un proceso, no sabes operar.</p></article><article class="short"><h3>Virtualización</h3><p>Una máquina virtual simula hardware. Un contenedor comparte el kernel. No son lo mismo.</p></article></div>
-      <aside class="drill" data-drill="shorts">
-      <p class="n">Practica ahora</p>
-      <h3>Después de los cortos</h3>
-      <p>Di en voz alta qué es POSIX y por qué te importa en un script.</p>
-      <textarea data-drill-note rows="4" placeholder="Escribe aquí. Se guarda en este navegador."></textarea>
-      <p class="drill-actions"><button type="button" class="btn btn-ghost" data-hint-open aria-expanded="false">Me atoré</button></p>
-      <div class="hint-body" hidden>
-        <p class="n">Pista</p>
-        <p>Si escribes para bash «puro» con [[ ]] y arrays, en dash se rompe. POSIX es el subconjunto portable.</p>
-      </div>
-    </aside>
-    </section>
-
-    <section id="recorrido">
-      <h2>Recorrido</h2>
-      <p class="muted">Como el walkthrough de CS50: solo para arrancar, no para sustituir el problem set.</p>
-      <ol><li>Instala Ubuntu en una VM (VirtualBox, UTM o cloud gratuito) o usa WSL2.</li><li>Crea un usuario, una carpeta en /opt y un script que haga backup de un directorio.</li><li>Usa chmod, ps, grep y journalctl una vez cada uno, con propósito.</li><li>Escribe un Bash de 20 líneas con set -euo pipefail.</li></ol>
-      <aside class="drill" data-drill="walk">
-      <p class="n">Practica ahora</p>
-      <h3>Después del recorrido</h3>
-      <p>Anota un comando de hoy (ls, chmod, journalctl…) y qué aprendiste del man.</p>
-      <textarea data-drill-note rows="4" placeholder="Escribe aquí. Se guarda en este navegador."></textarea>
-      <p class="drill-actions"><button type="button" class="btn btn-ghost" data-hint-open aria-expanded="false">Me atoré</button></p>
-      <div class="hint-body" hidden>
-        <p class="n">Pista</p>
-        <p>man &lt;comando&gt;. La sección EXAMPLES al final suele ser oro. Si no hay man, tldr o --help.</p>
-      </div>
-    </aside>
-    </section>
-
-    <section id="pset">
-      <h2>Problem set</h2>
-      <p class="muted">Rúbrica: <strong>correctitud</strong> — El script corre en una VM limpia sin pasos secretos. · <strong>diseño</strong> — Permisos mínimos; no todo es 777. · <strong>estilo</strong> — El Bash tiene set -euo pipefail y nombres claros.</p>
-      <div class="tabs">
-        <button class="tab is-on" type="button" data-tab="std">Estándar</button>
-        <button class="tab" type="button" data-tab="hacker">Hacker</button>
-      </div>
-      <div data-pane="std"><div class="task">
-      <input type="checkbox" data-task="0"/>
-      <div class="task-body"><strong>Casa nueva</strong><p>En una VM Ubuntu, crea usuarios, grupos y un directorio compartido con permisos correctos.</p><p class="drill-actions"><button type="button" class="btn btn-ghost" data-hint-open aria-expanded="false">Me atoré</button></p>
-        <div class="hint-body" hidden><p class="n">Pista</p><p>adduser/usermod y chmod 2775 o similar en el directorio compartido. Documenta ls -ld.</p></div></div>
-    </div><div class="task">
-      <input type="checkbox" data-task="1"/>
-      <div class="task-body"><strong>Mapa</strong><p>Dibuja (en texto) qué hay en /, /etc, /var, /home y /tmp y para qué sirve cada uno.</p><p class="drill-actions"><button type="button" class="btn btn-ghost" data-hint-open aria-expanded="false">Me atoré</button></p>
-        <div class="hint-body" hidden><p class="n">Pista</p><p>Un bloque de texto: ruta, para qué, quién escribe. No hace falta un diagrama bonito.</p></div></div>
-    </div><div class="task">
-      <input type="checkbox" data-task="2"/>
-      <div class="task-body"><strong>Salud</strong><p>Script que reporte disco, memoria y carga. Salida legible para humanos.</p><p class="drill-actions"><button type="button" class="btn btn-ghost" data-hint-open aria-expanded="false">Me atoré</button></p>
-        <div class="hint-body" hidden><p class="n">Pista</p><p>free -h, df -h, uptime. Un script que los imprime con etiquetas ya cuenta.</p></div></div>
-    </div><div class="task">
-      <input type="checkbox" data-task="3"/>
-      <div class="task-body"><strong>Cron</strong><p>Programa una tarea cada hora que rote o copie un log de ejemplo.</p><p class="drill-actions"><button type="button" class="btn btn-ghost" data-hint-open aria-expanded="false">Me atoré</button></p>
-        <div class="hint-body" hidden><p class="n">Pista</p><p>crontab -e: 0 * * * * y un script que copia un archivo. crontab -l como evidencia.</p></div></div>
-    </div></div>
-      <div data-pane="hacker" hidden><div class="task">
-      <input type="checkbox" data-task="4"/>
-      <div class="task-body"><strong>POSIX estricto</strong><p>Escribe el script para que pase shellcheck y funcione en dash, no solo en bash.</p><p class="drill-actions"><button type="button" class="btn btn-ghost" data-hint-open aria-expanded="false">Me atoré</button></p>
-        <div class="hint-body" hidden><p class="n">Pista</p><p>apt install shellcheck; shellcheck script.sh. Evita bashismos si pides dash.</p></div></div>
-    </div><div class="task">
-      <input type="checkbox" data-task="5"/>
-      <div class="task-body"><strong>Caja</strong><p>Levanta dos VMs y conéctalas por SSH con llaves, sin contraseña, con usuario no root.</p><p class="drill-actions"><button type="button" class="btn btn-ghost" data-hint-open aria-expanded="false">Me atoré</button></p>
-        <div class="hint-body" hidden><p class="n">Pista</p><p>ssh-keygen, copiar .pub a authorized_keys, PermitRootLogin no. Prueba ssh user@host.</p></div></div>
-    </div></div>
-    </section>
-
-
-    <section id="laboratorio" class="lab-section">
-      <h2>Laboratorio interactivo</h2>
-      <p class="muted">Simulación local en el navegador; no ejecuta comandos en tu sistema ni se conecta a servicios externos.</p>
-      <div class="interactive-lab" data-lab="linux">
-        <div class="lab-launch">
-          <div><p class="n">Reto práctico</p><h3>Terminal Linux</h3><p>Investiga los logs, guarda un resumen del incidente y corrige los permisos del archivo.</p></div>
-          <button type="button" class="btn" data-lab-open>Abrir laboratorio</button>
+      <div class="ws-hero-top-actions">
+        <div class="ws-xp-row">
+          <span class="ws-xp-badge" data-ws-xp>Nv.1 · 0 XP</span>
+          <a class="btn btn-ghost ws-campus-link" href="index.html">← Campus 3D</a>
         </div>
-        <p class="lab-load-status tiny" data-lab-load-status role="status" aria-live="polite"></p>
+        <div class="ws-route-switch-box">
+          <div class="ws-route-switch" role="group" aria-label="Selector de ruta de aprendizaje">
+            <button type="button" class="ws-route-btn is-on" data-route-opt="standard" aria-pressed="true">Estándar</button>
+            <button type="button" class="ws-route-btn" data-route-opt="hacker" aria-pressed="false">Hacker</button>
+          </div>
+          <span class="ws-route-badge" data-ws-route-badge>Ruta Estándar · guías y glosario</span>
+        </div>
       </div>
-    </section>
-
-
-    <section id="refuerzo">
-      <h2>Refuerzo</h2>
-      <p class="muted">Un ejercicio extra, después de haber leído y practicado. Si te atas, abre la pista. No es un examen.</p>
-      <aside class="drill" data-drill="encore">
-      <p class="n">Ejercicio extra</p>
-      <h3>Primera casa</h3>
-      <p>En tu máquina o una VM: crea `~/lab`, un script `salud.sh` ejecutable que imprima fecha y df -h.</p>
-      <textarea data-drill-note rows="4" placeholder="Escribe aquí. Se guarda en este navegador."></textarea>
-      <p class="drill-actions"><button type="button" class="btn btn-ghost" data-hint-open aria-expanded="false">Me atoré</button></p>
-      <div class="hint-body" hidden>
-        <p class="n">Pista</p>
-        <p>chmod +x salud.sh. La primera línea: #!/bin/sh. Ejecuta ./salud.sh, no sh si ya es ejecutable.</p>
+    </div>
+    <div class="ws-hero-meta">
+      <div class="ws-hero-chips"><span class="chip">Comandos de shell</span><span class="chip">Sistema de archivos</span><span class="chip">Red</span><span class="chip">Virtualización</span><span class="chip">POSIX</span></div>
+      <div class="ws-progress-meta">
+        <div class="bar"><i data-ws-bar></i></div>
+        <span class="tiny" data-ws-pct>0% completado</span>
       </div>
+    </div>
+  </section>
+
+  <nav class="ws-stepper" data-ws-stepper aria-label="Micro-lecciones del capítulo"></nav>
+
+  <div class="ws-mobile-tabs" role="tablist" aria-label="Vista móvil">
+    <button type="button" role="tab" class="ws-mobile-tab is-on" data-ws-mobile-tab="guide" aria-selected="true">Guía</button>
+    <button type="button" role="tab" class="ws-mobile-tab" data-ws-mobile-tab="lab" aria-selected="false">Laboratorio</button>
+    <button type="button" role="tab" class="ws-mobile-tab" data-ws-mobile-tab="project" aria-selected="false">Proyecto Vivo</button>
+  </div>
+
+  <div class="ws-split">
+    <div class="ws-guide-col" data-ws-col="guide" data-mobile-active="true">
+      <article class="ws-guide-card" data-ws-lesson-pane aria-live="polite"></article>
+    </div>
+    <aside class="ws-stage-col" data-ws-col="stage" data-mobile-active="false" aria-label="Espacio de práctica interactiva">
+      <div class="ws-stage-switcher" role="tablist" aria-label="Panel derecho">
+        <button type="button" role="tab" class="tab is-on" data-ws-right-tab="stage" aria-selected="true">Laboratorio del paso</button>
+        <button type="button" role="tab" class="tab" data-ws-right-tab="project" aria-selected="false">Proyecto Vivo</button>
+      </div>
+      <div data-ws-stage-host></div>
     </aside>
-    </section>
+  </div>
 
-    <section id="quiz">
-      <h2>Recuerdo activo</h2>
-      <p class="muted">Cierra las notas. Elige. El error también enseña.</p>
-      <div class="quiz"><article class="q-card" data-answer="1"><h3>¿Por qué Linux en DevOps?</h3><div class="choices"><button class="choice" type="button">Porque es el único SO</button><button class="choice" type="button">Porque la mayoría de servidores lo usan y se operan por CLI</button><button class="choice" type="button">Porque no tiene red</button><button class="choice" type="button">Porque reemplaza Git</button></div><p class="explain" hidden>La CLI es el idioma de los servidores.</p></article><article class="q-card" data-answer="1"><h3>POSIX es:</h3><div class="choices"><button class="choice" type="button">Un proveedor cloud</button><button class="choice" type="button">Una familia de estándares Unix para APIs y shells</button><button class="choice" type="button">Un firewall</button><button class="choice" type="button">Un tipo de contenedor</button></div><p class="explain" hidden>El contrato que hace portables muchos scripts.</p></article><article class="q-card" data-answer="1"><h3>¿Qué hace chmod?</h3><div class="choices"><button class="choice" type="button">Cambia el dueño de la red</button><button class="choice" type="button">Cambia permisos de un archivo</button><button class="choice" type="button">Compila el kernel</button><button class="choice" type="button">Crea un pod</button></div><p class="explain" hidden>Permisos: leer, escribir, ejecutar.</p></article><article class="q-card" data-answer="1"><h3>Una VM y un contenedor se diferencian porque:</h3><div class="choices"><button class="choice" type="button">La VM comparte el kernel del anfitrión</button><button class="choice" type="button">El contenedor comparte el kernel; la VM emula o virtualiza hardware</button><button class="choice" type="button">No hay diferencia</button><button class="choice" type="button">El contenedor siempre es Windows</button></div><p class="explain" hidden>Esa diferencia explica aislamiento y arranque.</p></article></div>
-    </section>
-
-    <section id="feynman">
+  <section class="ws-consolidation" aria-label="Consolidación y repaso">
+    <article class="ws-consolidation-card" id="feynman">
+      <p class="n">Rúbrica · Permisos mínimos; no todo es 777.</p>
       <h2>Cerrar y enseñar</h2>
       <p class="muted">Describe un sistema operativo como si fuera el gerente de un edificio: quién entra, quién usa el elevador, quién escribe en la pizarra.</p>
-      <p><button class="btn btn-ghost" type="button" data-hide-lecture>Cerrar y enseñar</button></p>
-      <div class="feynman"><textarea data-feynman placeholder="Escribe la explicación como si el otro no hubiera visto jamás un servidor."></textarea></div>
-    </section>
+      <div class="feynman"><textarea data-feynman placeholder="Explícalo con tus palabras sin mirar arriba."></textarea></div>
+    </article>
 
-    <section id="tarjetas">
+    <article class="ws-consolidation-card" id="tarjetas">
+      <p class="n">Leitner</p>
       <h2>Tarjetas espaciadas</h2>
-      <p class="muted">Toca la carta para voltearla. «Otra vez» la devuelve a la caja 1. «La sé» la aleja 1, 3, 7, 14 o 30 días.</p>
+      <p class="muted">Toca la carta para voltearla y reforzar memoria activa.</p>
       <div class="flash" data-flash data-cards="[{&quot;q&quot;: &quot;¿Qué distro Linux es amigable para empezar?&quot;, &quot;a&quot;: &quot;Ubuntu. Luego da igual: la idea es POSIX, no la marca del escritorio.&quot;}, {&quot;q&quot;: &quot;¿Qué lenguajes de scripting son típicos en operaciones?&quot;, &quot;a&quot;: &quot;Bash, PowerShell, Python y Go.&quot;}, {&quot;q&quot;: &quot;¿Qué es POSIX?&quot;, &quot;a&quot;: &quot;Un estándar de interfaces Unix portables: comandos, archivos y procesos que se parecen entre sistemas.&quot;}, {&quot;q&quot;: &quot;¿Con qué comando listas procesos en Linux?&quot;, &quot;a&quot;: &quot;ps. Para servicios del sistema, systemctl.&quot;}, {&quot;q&quot;: &quot;¿Dónde suele vivir la configuración del sistema?&quot;, &quot;a&quot;: &quot;En /etc. Los logs, en /var/log.&quot;}]">
         <div class="flash-inner">
           <div class="flash-face flash-front">
@@ -981,16 +855,23 @@ sudo systemctl status ssh</code></pre><aside class="drill" data-drill="el-sistem
         <button class="btn btn-ghost" type="button" data-rate="again">Otra vez</button>
         <button class="btn" type="button" data-rate="ok">La sé</button>
       </div>
-    </section>
+    </article>
 
-    <section id="recursos">
-      <h2>Recursos del roadmap</h2>
+    <article class="ws-consolidation-card" id="recursos">
+      <p class="n">Profundizar</p>
+      <h2>Recursos del capítulo</h2>
       <div class="resources"><a href="https://www.tutorialspoint.com/operating_system/os_overview.htm" rel="noopener" target="_blank">Operating System Overview<small>Gratis</small></a><a href="https://www.shellscript.sh/" rel="noopener" target="_blank">Shell Scripting Tutorial<small>Gratis</small></a><a href="https://www.guru99.com/powershell-tutorial.html" rel="noopener" target="_blank">PowerShell tutorial<small>Gratis</small></a><a href="https://www.freecodecamp.org/news/the-linux-commands-handbook/" rel="noopener" target="_blank">Linux Commands Handbook<small>Gratis</small></a><a href="https://itsfoss.com/getting-started-with-ubuntu/" rel="noopener" target="_blank">Getting started with Ubuntu<small>Gratis</small></a></div>
-    </section>
+    </article>
+  </section>
 
-    <div class="week-nav"><a class="btn btn-ghost" href="semana-02.html">Semana anterior</a><a class="btn" href="semana-04.html">Siguiente semana</a></div>
-  </article>
+  <div class="week-nav"><a class="btn btn-ghost" href="semana-02.html">Capítulo anterior</a><a class="btn" href="semana-04.html">Capítulo 4 →</a></div>
 </div>
+<script type="application/json" id="chapter-data">{"schemaVersion": 1, "id": "03", "slug": "linux", "labId": "linux", "num": 3, "title": "Linux y scripting", "shortTitle": "Linux y Procesos", "hours": "10–14 h", "skills": ["Comandos de shell", "Sistema de archivos", "Red", "Virtualización", "POSIX"], "goal": "Sentirte en casa en un servidor Ubuntu. La terminal deja de ser un lugar hostil.", "why": "La mayoría de los servidores del mundo no tienen escritorio. Si no puedes moverte en Linux, DevOps se convierte en apuntar y rezar en una consola web.", "rubric": {"correctness": "El script corre en una VM limpia sin pasos secretos.", "design": "Permisos mínimos; no todo es 777.", "style": "El Bash tiene set -euo pipefail y nombres claros."}, "glossary": {"Shell": "Un intérprete que lee tu texto y habla con el kernel. Bash es el más común en servidores.", "Permisos": "rwx para usuario, grupo y otros. 644 y 755 no son magia: son bits.", "Procesos": "PID, señales, systemd. Si no sabes matar un proceso, no sabes operar.", "Virtualización": "Una máquina virtual simula hardware. Un contenedor comparte el kernel. No son lo mismo.", "Qué es POSIX": "Un estándar de interfaces Unix portables: comandos, archivos y procesos que se parecen entre sistemas."}, "liveProject": {"systemName": "status-board-devops", "chapterTitle": "Hito 03 · Linux y Procesos", "summary": "Evolución del sistema `status-board-devops` en el capítulo 03: Diagnosticar logs, carpetas y procesos en Linux.", "defaultRepoName": "status-board-devops", "chapterId": "03-linux", "labId": "linux", "milestones": [{"id": "m-03-main", "label": "Diagnosticar logs, carpetas y procesos en Linux", "source": "lab:03-linux", "artifact": "/var/log/summary.txt"}], "roadmapEvolution": [{"chapter": "01–03", "title": "Git, Código, Linux", "state": "active", "output": "Repo + Scripts + SO"}, {"chapter": "04–06", "title": "Red, Proxy, Docker", "state": "upcoming", "output": "TLS + Nginx + Contenedor"}, {"chapter": "07–09", "title": "K8s, IaC, CI/CD", "state": "upcoming", "output": "Clúster + Terraform + Pipeline"}, {"chapter": "10–13", "title": "Obs, Cloud, Sec", "state": "upcoming", "output": "Telemetría + VPC + DevSecOps"}]}, "lessons": [{"id": "03-modelo-mental", "title": "Modelo mental y analogía 3D", "duration": "3 min", "summary": "Sentirte en casa en un servidor Ubuntu. La terminal deja de ser un lugar hostil.", "stage": {"kind": "visual-analogy", "title": "Analogía 3D: El Edificio Linux", "subtitle": "Comprende carpetas del sistema, permisos rwx y procesos antes de operar servidores.", "steps": [{"id": "etc", "label": "1. Archivo de planos (/etc)", "actionLabel": "Revisar configuración en /etc", "zone": "mesa", "analogyText": "`/etc` guarda las reglas del edificio (SSH, Nginx, red). No guardas documentos personales aquí.", "gitTerm": "`/etc` · Configuración del sistema"}, {"id": "var", "label": "2. Libro de novedades (/var/log)", "actionLabel": "Inspeccionar incidentes en /var/log", "zone": "bandeja", "analogyText": "Cada incidente del edificio queda escrito en `/var/log`. Es tu primera parada al depurar.", "gitTerm": "`/var/log` · Logs y estado"}, {"id": "perm", "label": "3. Llaves por rol (chmod)", "actionLabel": "Cerrar permisos de secretos", "zone": "boveda", "analogyText": "No le das llave maestra (`777`) a todo el mundo: cada usuario solo abre lo que necesita.", "gitTerm": "Permisos `640` / `755` (`chmod`)"}, {"id": "proc", "label": "4. Procesos (ps / kill)", "actionLabel": "Detener proceso bloqueado", "zone": "rama", "analogyText": "Si una máquina del edificio se traba consumiendo energía, identificas su PID y la detienes.", "gitTerm": "`ps` y `kill <PID>`"}]}, "standard": {"blocks": [{"type": "p", "text": "La mayoría de los servidores del mundo no tienen escritorio. Si no puedes moverte en Linux, DevOps se convierte en apuntar y rezar en una consola web."}, {"type": "callout", "title": "Antes de memorizar comandos", "text": "Interactúa con los 4 pasos de la analogía a la derecha para construir el mapa mental sin jerga innecesaria."}, {"type": "ul", "items": ["**Shell**: Un intérprete que lee tu texto y habla con el kernel. Bash es el más común en servidores.", "**Permisos**: rwx para usuario, grupo y otros. 644 y 755 no son magia: son bits.", "**Procesos**: PID, señales, systemd. Si no sabes matar un proceso, no sabes operar.", "**Virtualización**: Una máquina virtual simula hardware. Un contenedor comparte el kernel. No son lo mismo."]}]}, "hacker": {"blocks": [{"type": "p", "text": "La mayoría de los servidores del mundo no tienen escritorio. Si no puedes moverte en Linux, DevOps se convierte en apuntar y rezar en una consola web."}, {"type": "callout", "title": "Criterios de ingeniería (Rúbrica)", "text": "Correctitud: El script corre en una VM limpia sin pasos secretos. · Diseño: Permisos mínimos; no todo es 777. · Estilo: El Bash tiene set -euo pipefail y nombres claros."}]}, "checkpoint": {"kind": "single-choice", "prompt": "¿Por qué Linux en DevOps?", "options": ["Porque es el único SO", "Porque la mayoría de servidores lo usan y se operan por CLI", "Porque no tiene red", "Porque reemplaza Git"], "answer": 1, "explain": "La CLI es el idioma de los servidores."}}, {"id": "03-arquitectura", "title": "Arquitectura interactiva y fallos en cadena", "duration": "4 min", "summary": "Explora cada componente del sistema y simula qué pasa cuando un nodo falla.", "stage": {"kind": "arch-diagram", "title": "Anatomía viva de un servidor Linux", "subtitle": "Haz clic en cada subsistema para entender cómo interactúan shell, VFS, procesos y permisos.", "nodes": [{"id": "shell", "label": "Shell POSIX", "sublabel": "bash / sh", "x": 85, "y": 95, "command": "pwd / ls / cd", "normal": "Interpreta tus comandos y los traduce en llamadas al kernel Linux.", "failureTitle": "Script con bashismos en dash", "failure": "Un script no-POSIX falla silenciosamente en contenedores Alpine o cron mínimo.", "cascade": ["vfs", "procs"]}, {"id": "vfs", "label": "Árbol VFS", "sublabel": "/etc · /var · /tmp", "x": 255, "y": 95, "command": "cat / touch / write", "normal": "Separa configuración (`/etc`), logs (`/var/log`) y archivos temporales (`/tmp`).", "failureTitle": "Disco lleno en /var/log", "failure": "Sin rotación de logs, el disco llega al 100% y bases de datos dejan de escribir.", "cascade": ["procs"]}, {"id": "perms", "label": "Permisos rwx", "sublabel": "UID / GID", "x": 425, "y": 95, "command": "chmod 640", "normal": "Aísla qué usuarios pueden leer, escribir o ejecutar binarios y secretos.", "failureTitle": "Todo con chmod 777", "failure": "Cualquier proceso comprometido lee llaves privadas y modifica ejecutables.", "cascade": ["procs"]}, {"id": "procs", "label": "Procesos & PID", "sublabel": "Kernel Scheduler", "x": 585, "y": 95, "command": "ps / kill <pid>", "normal": "Administra memoria y CPU de cada servicio vivo bajo control de señales.", "failureTitle": "Proceso zombi o fuga de CPU", "failure": "Un worker desbocado consume el 100% de CPU y congela el servidor SSH.", "cascade": []}], "edges": [["shell", "vfs"], ["vfs", "procs"], ["perms", "procs"]]}, "standard": {"blocks": [{"type": "p", "text": "Haz clic sobre cada nodo del diagrama para entender su función normal y activa «Simular fallo aquí» para observar el impacto en cascada."}, {"type": "ul", "items": ["Instala Ubuntu en una VM (VirtualBox, UTM o cloud gratuito) o usa WSL2.", "Crea un usuario, una carpeta en /opt y un script que haga backup de un directorio.", "Usa chmod, ps, grep y journalctl una vez cada uno, con propósito.", "Escribe un Bash de 20 líneas con set -euo pipefail."]}]}, "hacker": {"blocks": [{"type": "p", "text": "Analiza los puntos únicos de fallo y la propagación entre capas antes de entrar al simulador 3D."}, {"type": "ul", "items": ["**POSIX estricto**: Escribe el script para que pase shellcheck y funcione en dash, no solo en bash.", "**Caja**: Levanta dos VMs y conéctalas por SSH con llaves, sin contraseña, con usuario no root."]}]}, "checkpoint": {"kind": "block-builder", "prompt": "Ordena la secuencia correcta para diagnosticar un incidente en un servidor Linux sin escritorio:", "blocks": [{"id": "b1", "code": "pwd && ls /var/log (ubicar logs del sistema)"}, {"id": "b2", "code": "cat /var/log/app.log (leer el error real)"}, {"id": "b3", "code": "ps (identificar procesos activos y PIDs)"}, {"id": "b4", "code": "kill <PID> (detener solo el proceso anómalo)"}], "distractors": [{"id": "d1", "code": "chmod -R 777 /etc"}], "expectedOrder": ["b1", "b2", "b3", "b4"], "explain": "Primero lees evidencia en logs, luego inspeccionas procesos y actúas de forma quirúrgica."}}, {"id": "03-mision-3d", "title": "Misión 3D en vivo: Linux y Procesos", "duration": "5 min", "summary": "Opera la consola real conectada a la escena 3D WebGL del capítulo y supera las 3 misiones.", "stage": {"kind": "mission-3d", "labId": "linux", "sceneKind": "linux", "title": "Escenario 3D · Linux y Procesos", "subtitle": "Ejecuta comandos reales en el simulador; la escena 3D reacciona en vivo a cada cambio de estado.", "quickCommands": ["pwd", "ls /var/log", "cat /var/log/app.log", "mkdir /tmp/diag", "ps"]}, "standard": {"blocks": [{"type": "p", "text": "La escena 3D de la derecha refleja en tiempo real el estado del sistema. Usa la terminal con autocompletado (`Tab`) o los chips de comando rápido para completar las 3 misiones."}, {"type": "callout", "title": "Problem set recomendado", "text": "Casa nueva · Mapa · Salud · Cron"}]}, "hacker": {"blocks": [{"type": "p", "text": "Modo Hacker activo: las pistas y los atajos de comando están ocultos. Resuelve las 3 misiones dentro del **SLA simulado de 5:00**."}, {"type": "callout", "title": "Exigencia de calidad", "text": "El script corre en una VM limpia sin pasos secretos. Permisos mínimos; no todo es 777."}]}, "checkpoint": {"kind": "single-choice", "prompt": "POSIX es:", "options": ["Un proveedor cloud", "Una familia de estándares Unix para APIs y shells", "Un firewall", "Un tipo de contenedor"], "answer": 1, "explain": "El contrato que hace portables muchos scripts."}}, {"id": "03-proyecto-vivo", "title": "Proyecto Integrador Vivo + Consolidación", "duration": "4 min", "summary": "Conecta este capítulo con la evolución del sistema vivo `status-board-devops`.", "stage": {"kind": "live-project", "title": "Proyecto Integrador Vivo · Hito 03", "subtitle": "Tu sistema continúa creciendo capítulo a capítulo sobre la base construida anteriormente."}, "standard": {"blocks": [{"type": "p", "text": "Al completar las misiones de **Linux y Procesos**, tu sistema `status-board-devops` suma el artefacto: `/var/log/summary.txt`."}, {"type": "ul", "items": ["**Casa nueva**: En una VM Ubuntu, crea usuarios, grupos y un directorio compartido con permisos correctos.", "**Mapa**: Dibuja (en texto) qué hay en /, /etc, /var, /home y /tmp y para qué sirve cada uno.", "**Salud**: Script que reporte disco, memoria y carga. Salida legible para humanos.", "**Cron**: Programa una tarea cada hora que rote o copie un log de ejemplo."]}]}, "hacker": {"blocks": [{"type": "p", "text": "Verifica que tu hito `/var/log/summary.txt` cumple los criterios de producción sin deuda técnica."}, {"type": "ul", "items": ["**POSIX estricto**: Escribe el script para que pase shellcheck y funcione en dash, no solo en bash.", "**Caja**: Levanta dos VMs y conéctalas por SSH con llaves, sin contraseña, con usuario no root."]}]}, "checkpoint": {"kind": "single-choice", "prompt": "¿Qué hace chmod?", "options": ["Cambia el dueño de la red", "Cambia permisos de un archivo", "Compila el kernel", "Crea un pod"], "answer": 1, "explain": "Permisos: leer, escribir, ejecutar."}}], "feynman": "Describe un sistema operativo como si fuera el gerente de un edificio: quién entra, quién usa el elevador, quién escribe en la pizarra.", "flash": [["¿Qué distro Linux es amigable para empezar?", "Ubuntu. Luego da igual: la idea es POSIX, no la marca del escritorio."], ["¿Qué lenguajes de scripting son típicos en operaciones?", "Bash, PowerShell, Python y Go."], ["¿Qué es POSIX?", "Un estándar de interfaces Unix portables: comandos, archivos y procesos que se parecen entre sistemas."], ["¿Con qué comando listas procesos en Linux?", "ps. Para servicios del sistema, systemctl."], ["¿Dónde suele vivir la configuración del sistema?", "En /etc. Los logs, en /var/log."]], "resources": [["Operating System Overview", "https://www.tutorialspoint.com/operating_system/os_overview.htm", "Gratis"], ["Shell Scripting Tutorial", "https://www.shellscript.sh/", "Gratis"], ["PowerShell tutorial", "https://www.guru99.com/powershell-tutorial.html", "Gratis"], ["Linux Commands Handbook", "https://www.freecodecamp.org/news/the-linux-commands-handbook/", "Gratis"], ["Getting started with Ubuntu", "https://itsfoss.com/getting-started-with-ubuntu/", "Gratis"]]}</script>
+<script type="module">
+  import { initChapterWorkspace } from "./assets/components/chapter-workspace.mjs";
+  const root = document.querySelector("[data-chapter-workspace]");
+  if (root) initChapterWorkspace(root);
+</script>
 </main>
   
   <footer class="site-footer">

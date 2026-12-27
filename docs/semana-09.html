@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
-  <title>Semana 9: CI/CD · DevOps Roadmap</title>
+  <title>Capítulo 9: Pipelines CI/CD · DevOps Roadmap</title>
   <meta name="description" content="Un curso para aprender a construir, publicar y operar software con criterio. Piso bajo, techo alto: se puede empezar sin experiencia y terminar pensando como ingeniera o ingeniero de plataformas."/>
   <meta name="theme-color" content="#f6f7f9"/>
   <script>
@@ -20,7 +20,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes"/>
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
   <meta name="apple-mobile-web-app-title" content="DevOps Roadmap"/>
-  <meta property="og:title" content="Semana 9: CI/CD · DevOps Roadmap"/>
+  <meta property="og:title" content="Capítulo 9: Pipelines CI/CD · DevOps Roadmap"/>
   <meta property="og:description" content="Un curso para aprender a construir, publicar y operar software con criterio. Piso bajo, techo alto: se puede empezar sin experiencia y terminar pensando como ingeniera o ingeniero de plataformas."/>
   <meta property="og:type" content="website"/>
   <meta property="og:image" content="assets/og.jpg"/>
@@ -32,9 +32,9 @@
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500&family=IBM+Plex+Mono:wght@400&family=Source+Sans+3:wght@400;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'"/>
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500&family=IBM+Plex+Mono:wght@400&family=Source+Sans+3:wght@400;600;700&display=swap"/></noscript>
   <link rel="stylesheet" href="assets/app.css?v=8"/>
-  
+  <link rel="stylesheet" href="assets/styles/workspace.css"/><link rel="stylesheet" href="assets/styles/game3d.css"/>
 </head>
-<body class="is-read">
+<body class="is-read is-workspace">
   <a class="skip" href="#contenido">Saltar al contenido</a>
   <header class="site-header">
     <div class="wrap">
@@ -776,188 +776,70 @@
 </div>
 
   <main id="contenido">
-<div class="read-progress" aria-hidden="true"><i data-read-bar></i></div>
-<div class="wrap week-layout" data-week="09" data-tasks="6">
-  <aside class="toc">
-    <p class="n">En esta semana</p>
-    <a href="#resumen">Resumen</a>
-    <a href="#conferencia">Conferencia</a>
-    <a class="toc-sub" href="#el-tubo">El tubo</a><a class="toc-sub" href="#lo-que-debes-montar">Lo que debes montar</a>
-    <a href="#cortos">Cortos</a>
-    <a href="#recorrido">Recorrido</a>
-    <a href="#pset">Problem set</a>
-    <a href="#laboratorio">Laboratorio</a>
-    <a href="#refuerzo">Refuerzo</a>
-    <a href="#quiz">Recuerdo</a>
-    <a href="#feynman">Feynman</a>
-    <a href="#tarjetas">Tarjetas</a>
-    <a href="#recursos">Recursos</a>
-    <p class="n toc-k">Curso</p>
-    <a href="semana-01.html">01 Git</a><a href="semana-02.html">02 Un lenguaje de programación</a><a href="semana-03.html">03 Linux y scripting</a><a href="semana-04.html">04 Redes y seguridad</a><a href="semana-05.html">05 Administración de servidores</a><a href="semana-06.html">06 Contenedores</a><a href="semana-07.html">07 Orquestación de contenedores</a><a href="semana-08.html">08 Infraestructura como código</a><a href="semana-09.html" class="is-active">09 CI/CD</a><a href="semana-10.html">10 Monitoreo y observabilidad</a><a href="semana-11.html">11 Un proveedor cloud</a><a href="semana-12.html">12 Prácticas de ingeniería de software</a><a href="semana-13.html">B Bonus: DevSecOps</a>
-  </aside>
-  <article class="sheet">
-    <section class="page-head" id="resumen">
-      <p class="kicker">Semana 9 · 10–14 h</p>
-      <h1>CI/CD</h1>
-      <p class="lede">Cada cambio en main se construye, se prueba y puede llegar a un entorno sin un ritual heroico.</p>
-      <div class="chip-row"><span class="chip">Montar el servidor</span><span class="chip">Integración</span><span class="chip">Herramientas de pipeline</span></div>
-      <div class="progress-box">
-        <span class="tiny" data-week-pct>0% completado</span>
+<div class="workspace-wrap" data-chapter-workspace data-week="09">
+  <section class="ws-hero">
+    <div class="ws-hero-top">
+      <div>
+        <p class="kicker">Capítulo 09 · 10–14 h · Aprender haciendo</p>
+        <h1>CI/CD</h1>
+        <p class="ws-hero-lede">Cada cambio en main se construye, se prueba y puede llegar a un entorno sin un ritual heroico.</p>
       </div>
-      <div class="bar"><i data-week-bar></i></div>
-      <p class="why">CI/CD introduce automatización y monitoreo continuo desde la integración hasta el despliegue. Es la respuesta al miedo de juntar código el viernes.</p>
-      <p class="session-note">Leer, practicar, volver a leer. Tu progreso se guarda localmente en este navegador; no hay cuentas ni servidor.</p>
-    </section>
-
-    <section id="conferencia">
-      <h2>Conferencia</h2>
-      <label class="tiny"><input type="checkbox" data-mark="lecture"/> Marcar conferencia como leída</label>
-      <div class="lecture"><h2 id="el-tubo">El tubo</h2><p>Continuous Integration: cada commit (o PR) dispara una construcción y pruebas. Continuous Delivery: el artefacto queda listo para producción. Continuous Deployment: además, se publica solo si el tubo está verde.</p><p>Un pipeline típico: obtener código → construir → analizar → probar → empaquetar → desplegar → verificar. Jenkins, GitHub Actions, GitLab CI, Circle, Azure DevOps: distinto YAML, misma idea.</p><aside class="drill" data-drill="el-tubo">
-      <p class="n">Practica ahora</p>
-      <h3>El tubo</h3>
-      <p>Dibuja CI y CD en dos cajas. ¿Qué cruza de una a la otra?</p>
-      <textarea data-drill-note rows="4" placeholder="Escribe aquí. Se guarda en este navegador."></textarea>
-      <p class="drill-actions"><button type="button" class="btn btn-ghost" data-hint-open aria-expanded="false">Me atoré</button></p>
-      <div class="hint-body" hidden>
-        <p class="n">Pista</p>
-        <p>CI: test + build. CD: ese mismo artefacto a un entorno. El zip o la imagen es el puente. No se recompila «a mano» en prod.</p>
-      </div>
-    </aside><h2 id="lo-que-debes-montar">Lo que debes montar</h2><ul><li>Un servidor o servicio de CI.</li><li>Integración: el push dispara el tubo.</li><li>Herramientas de build y empaquetado.</li></ul><pre class="codeblock"><span class="code-lang">yaml</span><code>name: ci
-on: [push, pull_request]
-jobs:
-  test:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - run: python -m compileall .</code></pre><div class="callout"><strong>El tubo es producto</strong><span>Si el pipeline es flaky, el equipo deja de creerlo. Un test inestable es un incidente cultural.</span></div><aside class="drill" data-drill="lo-que-debes-montar">
-      <p class="n">Practica ahora</p>
-      <h3>Lo que debes montar</h3>
-      <p>Nombra tres jobs de un pipeline mínimo y qué los pone rojos.</p>
-      <textarea data-drill-note rows="4" placeholder="Escribe aquí. Se guarda en este navegador."></textarea>
-      <p class="drill-actions"><button type="button" class="btn btn-ghost" data-hint-open aria-expanded="false">Me atoré</button></p>
-      <div class="hint-body" hidden>
-        <p class="n">Pista</p>
-        <p>lint/test, build, publicar. Rojo: test fallido, no compila, no hay artefacto. Un job que «siempre verde» no sirve.</p>
-      </div>
-    </aside></div>
-    </section>
-
-    <section id="cortos">
-      <h2>Cortos</h2>
-      <p class="muted">Un concepto por tarjeta. Léelos en voz alta si puedes.</p>
-      <label class="tiny"><input type="checkbox" data-mark="shorts"/> Ya repasé los cortos</label>
-      <div class="shorts"><article class="short"><h3>Artefacto</h3><p>El binario, imagen o paquete que desplegarás. No redespliegues &#x27;lo que había en la laptop&#x27;.</p></article><article class="short"><h3>Gates</h3><p>No despliegues si fallan tests, linters o el escaneo de secretos.</p></article><article class="short"><h3>Ambientes</h3><p>dev → staging → prod. Promueve el mismo artefacto; no reconstruyas en prod.</p></article><article class="short"><h3>Secrets del CI</h3><p>El CI es un tesoro: tiene llaves de nube. Mínimo privilegio, rotación, logs sin secretos.</p></article></div>
-      <aside class="drill" data-drill="shorts">
-      <p class="n">Practica ahora</p>
-      <h3>Después de los cortos</h3>
-      <p>«Construye una vez, despliega muchas»: ¿por qué duele reconstruir en producción?</p>
-      <textarea data-drill-note rows="4" placeholder="Escribe aquí. Se guarda en este navegador."></textarea>
-      <p class="drill-actions"><button type="button" class="btn btn-ghost" data-hint-open aria-expanded="false">Me atoré</button></p>
-      <div class="hint-body" hidden>
-        <p class="n">Pista</p>
-        <p>El binario de staging y el de prod deben ser el mismo. Si recompilas, ya no sabes qué probaste.</p>
-      </div>
-    </aside>
-    </section>
-
-    <section id="recorrido">
-      <h2>Recorrido</h2>
-      <p class="muted">Como el walkthrough de CS50: solo para arrancar, no para sustituir el problem set.</p>
-      <ol><li>Elige GitHub Actions o GitLab CI (gratis y suficiente).</li><li>Pipeline que corre en cada push: lint o tests mínimos.</li><li>Guarda un artefacto (un .tar o una imagen en un registry de laboratorio).</li><li>Añade un job de deploy a un entorno falso (una rama gh-pages o un directorio).</li></ol>
-      <aside class="drill" data-drill="walk">
-      <p class="n">Practica ahora</p>
-      <h3>Después del recorrido</h3>
-      <p>Pega el YAML de un job (aunque sea de ejemplo) y marca con un comentario qué no entiendes.</p>
-      <textarea data-drill-note rows="4" placeholder="Escribe aquí. Se guarda en este navegador."></textarea>
-      <p class="drill-actions"><button type="button" class="btn btn-ghost" data-hint-open aria-expanded="false">Me atoré</button></p>
-      <div class="hint-body" hidden>
-        <p class="n">Pista</p>
-        <p>on: push. jobs: pasos. runs-on. Si falla «permission denied» en GitHub Actions, mira permissions: contents.</p>
-      </div>
-    </aside>
-    </section>
-
-    <section id="pset">
-      <h2>Problem set</h2>
-      <p class="muted">Rúbrica: <strong>correctitud</strong> — El tubo corre en un clone limpio, no en tu laptop. · <strong>diseño</strong> — Jobs cortos, cacheados con sentido, secretos en el almacén del CI. · <strong>estilo</strong> — YAML legible; nombres de jobs que un extraño entiende.</p>
-      <div class="tabs">
-        <button class="tab is-on" type="button" data-tab="std">Estándar</button>
-        <button class="tab" type="button" data-tab="hacker">Hacker</button>
-      </div>
-      <div data-pane="std"><div class="task">
-      <input type="checkbox" data-task="0"/>
-      <div class="task-body"><strong>Verde</strong><p>Pipeline que falla si el código no compila o un test unitario cae.</p><p class="drill-actions"><button type="button" class="btn btn-ghost" data-hint-open aria-expanded="false">Me atoré</button></p>
-        <div class="hint-body" hidden><p class="n">Pista</p><p>Un workflow o .gitlab-ci.yml con un test que puedas romper a propósito. El rojo debe ser visible.</p></div></div>
-    </div><div class="task">
-      <input type="checkbox" data-task="1"/>
-      <div class="task-body"><strong>PR check</strong><p>El merge a main queda bloqueado si el check está rojo (o documenta cómo se haría).</p><p class="drill-actions"><button type="button" class="btn btn-ghost" data-hint-open aria-expanded="false">Me atoré</button></p>
-        <div class="hint-body" hidden><p class="n">Pista</p><p>Branch protection o una nota: «así se bloquearía». Settings → Branches si usas GitHub.</p></div></div>
-    </div><div class="task">
-      <input type="checkbox" data-task="2"/>
-      <div class="task-body"><strong>Artefacto</strong><p>Publica un build (imagen Docker o zip) con un tag del commit.</p><p class="drill-actions"><button type="button" class="btn btn-ghost" data-hint-open aria-expanded="false">Me atoré</button></p>
-        <div class="hint-body" hidden><p class="n">Pista</p><p>docker build -t org/app:$GITHUB_SHA o artefactos. El tag es el commit, no latest.</p></div></div>
-    </div><div class="task">
-      <input type="checkbox" data-task="3"/>
-      <div class="task-body"><strong>README del tubo</strong><p>Explica cada job en lenguaje humano.</p><p class="drill-actions"><button type="button" class="btn btn-ghost" data-hint-open aria-expanded="false">Me atoré</button></p>
-        <div class="hint-body" hidden><p class="n">Pista</p><p>Tres frases: este job hace X porque Y. Sin jerga de adorno.</p></div></div>
-    </div></div>
-      <div data-pane="hacker" hidden><div class="task">
-      <input type="checkbox" data-task="4"/>
-      <div class="task-body"><strong>Matriz</strong><p>Corre tests en dos versiones de runtime.</p><p class="drill-actions"><button type="button" class="btn btn-ghost" data-hint-open aria-expanded="false">Me atoré</button></p>
-        <div class="hint-body" hidden><p class="n">Pista</p><p>matrix: python-version: [3.11, 3.12] o similar.</p></div></div>
-    </div><div class="task">
-      <input type="checkbox" data-task="5"/>
-      <div class="task-body"><strong>Deploy por ambientes</strong><p>manual approval para producción. El mismo artefacto que staging.</p><p class="drill-actions"><button type="button" class="btn btn-ghost" data-hint-open aria-expanded="false">Me atoré</button></p>
-        <div class="hint-body" hidden><p class="n">Pista</p><p>environment: production con required reviewers. El artefacto es el de staging, no un rebuild.</p></div></div>
-    </div></div>
-    </section>
-
-
-    <section id="laboratorio" class="lab-section">
-      <h2>Laboratorio interactivo</h2>
-      <p class="muted">Simulación local en el navegador; no ejecuta comandos en tu sistema ni se conecta a servicios externos.</p>
-      <div class="interactive-lab" data-lab="cicd">
-        <div class="lab-launch">
-          <div><p class="n">Reto práctico</p><h3>Pipeline CI/CD</h3><p>Repara los stages y variables antes de hacer Push to main.</p></div>
-          <button type="button" class="btn" data-lab-open>Abrir laboratorio</button>
+      <div class="ws-hero-top-actions">
+        <div class="ws-xp-row">
+          <span class="ws-xp-badge" data-ws-xp>Nv.1 · 0 XP</span>
+          <a class="btn btn-ghost ws-campus-link" href="index.html">← Campus 3D</a>
         </div>
-        <p class="lab-load-status tiny" data-lab-load-status role="status" aria-live="polite"></p>
+        <div class="ws-route-switch-box">
+          <div class="ws-route-switch" role="group" aria-label="Selector de ruta de aprendizaje">
+            <button type="button" class="ws-route-btn is-on" data-route-opt="standard" aria-pressed="true">Estándar</button>
+            <button type="button" class="ws-route-btn" data-route-opt="hacker" aria-pressed="false">Hacker</button>
+          </div>
+          <span class="ws-route-badge" data-ws-route-badge>Ruta Estándar · guías y glosario</span>
+        </div>
       </div>
-    </section>
-
-
-    <section id="refuerzo">
-      <h2>Refuerzo</h2>
-      <p class="muted">Un ejercicio extra, después de haber leído y practicado. Si te atas, abre la pista. No es un examen.</p>
-      <aside class="drill" data-drill="encore">
-      <p class="n">Ejercicio extra</p>
-      <h3>Un verde que miente menos</h3>
-      <p>Pipeline que corre un test unitario de 5 líneas. Hazlo fallar una vez a propósito y pega la captura roja y la verde.</p>
-      <textarea data-drill-note rows="4" placeholder="Escribe aquí. Se guarda en este navegador."></textarea>
-      <p class="drill-actions"><button type="button" class="btn btn-ghost" data-hint-open aria-expanded="false">Me atoré</button></p>
-      <div class="hint-body" hidden>
-        <p class="n">Pista</p>
-        <p>En Actions: on push, un step que ejecuta pytest o go test. El test puede ser assert 1+1==2 y luego lo rompes.</p>
+    </div>
+    <div class="ws-hero-meta">
+      <div class="ws-hero-chips"><span class="chip">Montar el servidor</span><span class="chip">Integración</span><span class="chip">Herramientas de pipeline</span></div>
+      <div class="ws-progress-meta">
+        <div class="bar"><i data-ws-bar></i></div>
+        <span class="tiny" data-ws-pct>0% completado</span>
       </div>
+    </div>
+  </section>
+
+  <nav class="ws-stepper" data-ws-stepper aria-label="Micro-lecciones del capítulo"></nav>
+
+  <div class="ws-mobile-tabs" role="tablist" aria-label="Vista móvil">
+    <button type="button" role="tab" class="ws-mobile-tab is-on" data-ws-mobile-tab="guide" aria-selected="true">Guía</button>
+    <button type="button" role="tab" class="ws-mobile-tab" data-ws-mobile-tab="lab" aria-selected="false">Laboratorio</button>
+    <button type="button" role="tab" class="ws-mobile-tab" data-ws-mobile-tab="project" aria-selected="false">Proyecto Vivo</button>
+  </div>
+
+  <div class="ws-split">
+    <div class="ws-guide-col" data-ws-col="guide" data-mobile-active="true">
+      <article class="ws-guide-card" data-ws-lesson-pane aria-live="polite"></article>
+    </div>
+    <aside class="ws-stage-col" data-ws-col="stage" data-mobile-active="false" aria-label="Espacio de práctica interactiva">
+      <div class="ws-stage-switcher" role="tablist" aria-label="Panel derecho">
+        <button type="button" role="tab" class="tab is-on" data-ws-right-tab="stage" aria-selected="true">Laboratorio del paso</button>
+        <button type="button" role="tab" class="tab" data-ws-right-tab="project" aria-selected="false">Proyecto Vivo</button>
+      </div>
+      <div data-ws-stage-host></div>
     </aside>
-    </section>
+  </div>
 
-    <section id="quiz">
-      <h2>Recuerdo activo</h2>
-      <p class="muted">Cierra las notas. Elige. El error también enseña.</p>
-      <div class="quiz"><article class="q-card" data-answer="1"><h3>CI/CD introduce, sobre todo:</h3><div class="choices"><button class="choice" type="button">Más reuniones</button><button class="choice" type="button">Automatización en las etapas de desarrollo y entrega</button><button class="choice" type="button">Un nuevo lenguaje</button><button class="choice" type="button">Menos tests</button></div><p class="explain" hidden>Automatizar el camino a producción.</p></article><article class="q-card" data-answer="1"><h3>Un pipeline conecta:</h3><div class="choices"><button class="choice" type="button">Solo el diseño</button><button class="choice" type="button">Integración, pruebas, entrega y despliegue</button><button class="choice" type="button">Únicamente el firewall</button><button class="choice" type="button">Solo el DNS</button></div><p class="explain" hidden>El temario habla de un tubo continuo.</p></article><article class="q-card" data-answer="0"><h3>Debes aprender a:</h3><div class="choices"><button class="choice" type="button">Montar el CI, integrar código y disparar pipelines, más herramientas de build</button><button class="choice" type="button">Solo Jira</button><button class="choice" type="button">Solo Figma</button><button class="choice" type="button">Solo Excel</button></div><p class="explain" hidden>Servidor, integración, tools.</p></article><article class="q-card" data-answer="1"><h3>¿Por qué no reconstruir en producción?</h3><div class="choices"><button class="choice" type="button">Por moda</button><button class="choice" type="button">Para desplegar el mismo artefacto que ya se probó</button><button class="choice" type="button">Porque YAML lo prohíbe</button><button class="choice" type="button">Porque Docker no puede</button></div><p class="explain" hidden>Reproducibilidad.</p></article></div>
-    </section>
-
-    <section id="feynman">
+  <section class="ws-consolidation" aria-label="Consolidación y repaso">
+    <article class="ws-consolidation-card" id="feynman">
+      <p class="n">Rúbrica · Jobs cortos, cacheados con sentido, secretos en el almacén del CI.</p>
       <h2>Cerrar y enseñar</h2>
       <p class="muted">Cuenta la historia de un commit desde el teclado hasta un servidor, como si fuera un paquete en una fábrica con scanners en cada cinta.</p>
-      <p><button class="btn btn-ghost" type="button" data-hide-lecture>Cerrar y enseñar</button></p>
-      <div class="feynman"><textarea data-feynman placeholder="Escribe la explicación como si el otro no hubiera visto jamás un servidor."></textarea></div>
-    </section>
+      <div class="feynman"><textarea data-feynman placeholder="Explícalo con tus palabras sin mirar arriba."></textarea></div>
+    </article>
 
-    <section id="tarjetas">
+    <article class="ws-consolidation-card" id="tarjetas">
+      <p class="n">Leitner</p>
       <h2>Tarjetas espaciadas</h2>
-      <p class="muted">Toca la carta para voltearla. «Otra vez» la devuelve a la caja 1. «La sé» la aleja 1, 3, 7, 14 o 30 días.</p>
+      <p class="muted">Toca la carta para voltearla y reforzar memoria activa.</p>
       <div class="flash" data-flash data-cards="[{&quot;q&quot;: &quot;¿Qué es integración continua (CI)?&quot;, &quot;a&quot;: &quot;Integrar y probar en cada cambio, no al final de la semana.&quot;}, {&quot;q&quot;: &quot;¿Qué es entrega continua (CD)?&quot;, &quot;a&quot;: &quot;Entregar o desplegar de forma continua cuando las pruebas pasan.&quot;}, {&quot;q&quot;: &quot;¿Qué es un pipeline?&quot;, &quot;a&quot;: &quot;La cadena automatizada de esas etapas: clonar, probar, construir, publicar.&quot;}, {&quot;q&quot;: &quot;Nombra herramientas típicas de CI/CD&quot;, &quot;a&quot;: &quot;Jenkins, GitHub Actions y GitLab CI.&quot;}, {&quot;q&quot;: &quot;¿Cuál es la regla de oro del artefacto?&quot;, &quot;a&quot;: &quot;Construye una vez, despliega muchas. El binario de staging y el de producción son el mismo.&quot;}]">
         <div class="flash-inner">
           <div class="flash-face flash-front">
@@ -973,16 +855,23 @@ jobs:
         <button class="btn btn-ghost" type="button" data-rate="again">Otra vez</button>
         <button class="btn" type="button" data-rate="ok">La sé</button>
       </div>
-    </section>
+    </article>
 
-    <section id="recursos">
-      <h2>Recursos del roadmap</h2>
+    <article class="ws-consolidation-card" id="recursos">
+      <p class="n">Profundizar</p>
+      <h2>Recursos del capítulo</h2>
       <div class="resources"><a href="https://semaphoreci.com/blog/cicd-pipeline" rel="noopener" target="_blank">What is a CI/CD pipeline?<small>Artículo</small></a><a href="https://www.udemy.com/course/jenkins-from-zero-to-hero" rel="noopener" target="_blank">Jenkins from zero to hero<small>Curso</small></a><a href="https://docs.gitlab.com/ee/tutorials/" rel="noopener" target="_blank">GitLab CI tutorials<small>Docs</small></a></div>
-    </section>
+    </article>
+  </section>
 
-    <div class="week-nav"><a class="btn btn-ghost" href="semana-08.html">Semana anterior</a><a class="btn" href="semana-10.html">Siguiente semana</a></div>
-  </article>
+  <div class="week-nav"><a class="btn btn-ghost" href="semana-08.html">Capítulo anterior</a><a class="btn" href="semana-10.html">Capítulo 10 →</a></div>
 </div>
+<script type="application/json" id="chapter-data">{"schemaVersion": 1, "id": "09", "slug": "cicd", "labId": "cicd", "num": 9, "title": "CI/CD", "shortTitle": "Pipelines CI/CD", "hours": "10–14 h", "skills": ["Montar el servidor", "Integración", "Herramientas de pipeline"], "goal": "Cada cambio en main se construye, se prueba y puede llegar a un entorno sin un ritual heroico.", "why": "CI/CD introduce automatización y monitoreo continuo desde la integración hasta el despliegue. Es la respuesta al miedo de juntar código el viernes.", "rubric": {"correctness": "El tubo corre en un clone limpio, no en tu laptop.", "design": "Jobs cortos, cacheados con sentido, secretos en el almacén del CI.", "style": "YAML legible; nombres de jobs que un extraño entiende."}, "glossary": {"Artefacto": "El binario, imagen o paquete que desplegarás. No redespliegues 'lo que había en la laptop'.", "Gates": "No despliegues si fallan tests, linters o el escaneo de secretos.", "Ambientes": "dev → staging → prod. Promueve el mismo artefacto; no reconstruyas en prod.", "Secrets del CI": "El CI es un tesoro: tiene llaves de nube. Mínimo privilegio, rotación, logs sin secretos.", "Qué es integración continua (CI)": "Integrar y probar en cada cambio, no al final de la semana.", "Qué es entrega continua (CD)": "Entregar o desplegar de forma continua cuando las pruebas pasan.", "Qué es un pipeline": "La cadena automatizada de esas etapas: clonar, probar, construir, publicar."}, "liveProject": {"systemName": "status-board-devops", "chapterTitle": "Hito 09 · Pipelines CI/CD", "summary": "Evolución del sistema `status-board-devops` en el capítulo 09: Automatizar pipeline lint → build → test → deploy seguro.", "defaultRepoName": "status-board-devops", "chapterId": "09-cicd", "labId": "cicd", "milestones": [{"id": "m-09-main", "label": "Automatizar pipeline lint → build → test → deploy seguro", "source": "lab:09-cicd", "artifact": ".github/workflows/ci.yml"}], "roadmapEvolution": [{"chapter": "01–03", "title": "Git, Código, Linux", "state": "done", "output": "Repo + Scripts + SO"}, {"chapter": "04–06", "title": "Red, Proxy, Docker", "state": "done", "output": "TLS + Nginx + Contenedor"}, {"chapter": "07–09", "title": "K8s, IaC, CI/CD", "state": "active", "output": "Clúster + Terraform + Pipeline"}, {"chapter": "10–13", "title": "Obs, Cloud, Sec", "state": "upcoming", "output": "Telemetría + VPC + DevSecOps"}]}, "lessons": [{"id": "09-modelo-mental", "title": "Modelo mental y analogía 3D", "duration": "3 min", "summary": "Cada cambio en main se construye, se prueba y puede llegar a un entorno sin un ritual heroico.", "stage": {"kind": "visual-analogy", "title": "Analogía 3D: La Línea de Ensamblaje con Escáneres", "subtitle": "Un solo artefacto verificado viaja desde el push hasta producción sin reconstruirse a mano.", "steps": [{"id": "lint", "label": "1. Inspección visual (Lint)", "actionLabel": "Fallar rápido en formato", "zone": "mesa", "analogyText": "Detectas errores de sintaxis en 5 segundos antes de gastar minutos compilando.", "gitTerm": "Stage `lint`"}, {"id": "build", "label": "2. Empaque único (Build)", "actionLabel": "Construir artefacto inmutable", "zone": "bandeja", "analogyText": "Construyes la caja una sola vez; staging y producción recibirán exactamente esa misma caja.", "gitTerm": "Stage `build` + caché"}, {"id": "test", "label": "3. Pruebas de calidad (Test)", "actionLabel": "Bloquear si caen los tests", "zone": "boveda", "analogyText": "Si falla un freno en la prueba automática, la cinta se detiene antes de salir a la calle.", "gitTerm": "Stage `test` (`needs: [build]`)"}, {"id": "deploy", "label": "4. Entrega condicionada (Deploy)", "actionLabel": "Desplegar solo desde main con secretos", "zone": "rama", "analogyText": "Las ramas experimentales nunca tocan producción; solo `main` con token seguro entra al envío.", "gitTerm": "Deploy `if: branch == main`"}]}, "standard": {"blocks": [{"type": "p", "text": "CI/CD introduce automatización y monitoreo continuo desde la integración hasta el despliegue. Es la respuesta al miedo de juntar código el viernes."}, {"type": "callout", "title": "Antes de memorizar comandos", "text": "Interactúa con los 4 pasos de la analogía a la derecha para construir el mapa mental sin jerga innecesaria."}, {"type": "ul", "items": ["**Artefacto**: El binario, imagen o paquete que desplegarás. No redespliegues 'lo que había en la laptop'.", "**Gates**: No despliegues si fallan tests, linters o el escaneo de secretos.", "**Ambientes**: dev → staging → prod. Promueve el mismo artefacto; no reconstruyas en prod.", "**Secrets del CI**: El CI es un tesoro: tiene llaves de nube. Mínimo privilegio, rotación, logs sin secretos."]}]}, "hacker": {"blocks": [{"type": "p", "text": "CI/CD introduce automatización y monitoreo continuo desde la integración hasta el despliegue. Es la respuesta al miedo de juntar código el viernes."}, {"type": "callout", "title": "Criterios de ingeniería (Rúbrica)", "text": "Correctitud: El tubo corre en un clone limpio, no en tu laptop. · Diseño: Jobs cortos, cacheados con sentido, secretos en el almacén del CI. · Estilo: YAML legible; nombres de jobs que un extraño entiende."}]}, "checkpoint": {"kind": "single-choice", "prompt": "CI/CD introduce, sobre todo:", "options": ["Más reuniones", "Automatización en las etapas de desarrollo y entrega", "Un nuevo lenguaje", "Menos tests"], "answer": 1, "explain": "Automatizar el camino a producción."}}, {"id": "09-arquitectura", "title": "Arquitectura interactiva y fallos en cadena", "duration": "4 min", "summary": "Explora cada componente del sistema y simula qué pasa cuando un nodo falla.", "stage": {"kind": "arch-diagram", "title": "Pipeline CI/CD: Lint → Build → Test → Deploy", "subtitle": "Simula un fallo en secretos o condiciones de rama para proteger producción.", "nodes": [{"id": "lint", "label": "Lint", "sublabel": "Feedback rápido", "x": 85, "y": 95, "command": "pipeline validate", "normal": "Valida estilo, YAML y reglas estáticas al instante en cada push o PR.", "failureTitle": "Sin lint ni validación YAML", "failure": "Errores triviales consumen tiempo de build y bloquean la cola de CI.", "cascade": ["build", "test", "deploy"]}, {"id": "build", "label": "Build + Caché", "sublabel": "Artefacto único", "x": 255, "y": 95, "command": "needs: [lint]", "normal": "Compila o empaqueta con caché segura reutilizable entre etapas.", "failureTitle": "Reconstruir distinto en producción", "failure": "Despliegas código diferente al que pasó las pruebas en staging.", "cascade": ["test", "deploy"]}, {"id": "test", "label": "Test Gate", "sublabel": "Pruebas auto", "x": 425, "y": 95, "command": "needs: [build]", "normal": "Ejecuta suite automática y bloquea promoción ante cualquier fallo.", "failureTitle": "Tests ignorados o flaky", "failure": "El equipo ignora alertas rojas y bugs graves llegan a usuarios.", "cascade": ["deploy"]}, {"id": "deploy", "label": "Deploy Seguro", "sublabel": "main + secrets.*", "x": 585, "y": 95, "command": "pipeline run push main", "normal": "Solo corre en `main` inyectando secretos desde el almacén cifrado del CI.", "failureTitle": "Deploy desde rama feature o token literal", "failure": "Código sin revisar pisa producción o filtra llaves en logs.", "cascade": []}], "edges": [["lint", "build"], ["build", "test"], ["test", "deploy"]]}, "standard": {"blocks": [{"type": "p", "text": "Haz clic sobre cada nodo del diagrama para entender su función normal y activa «Simular fallo aquí» para observar el impacto en cascada."}, {"type": "ul", "items": ["Elige GitHub Actions o GitLab CI (gratis y suficiente).", "Pipeline que corre en cada push: lint o tests mínimos.", "Guarda un artefacto (un .tar o una imagen en un registry de laboratorio).", "Añade un job de deploy a un entorno falso (una rama gh-pages o un directorio)."]}]}, "hacker": {"blocks": [{"type": "p", "text": "Analiza los puntos únicos de fallo y la propagación entre capas antes de entrar al simulador 3D."}, {"type": "ul", "items": ["**Matriz**: Corre tests en dos versiones de runtime.", "**Deploy por ambientes**: manual approval para producción. El mismo artefacto que staging."]}]}, "checkpoint": {"kind": "block-builder", "prompt": "Ordena la cadena de entrega continua respetando dependencias y seguridad:", "blocks": [{"id": "b1", "code": "lint (formato y sintaxis rápida)"}, {"id": "b2", "code": "build (generar artefacto único con caché)"}, {"id": "b3", "code": "test (validar artefacto antes de publicar)"}, {"id": "b4", "code": "deploy (solo branch main usando secrets.DEPLOY_TOKEN)"}], "distractors": [{"id": "d1", "code": "deploy antes de test con token hardcodeado"}], "expectedOrder": ["b1", "b2", "b3", "b4"], "explain": "Cada stage depende del anterior y `deploy` exige rama protegida más secretos cifrados."}}, {"id": "09-mision-3d", "title": "Misión 3D en vivo: Pipelines CI/CD", "duration": "5 min", "summary": "Opera la consola real conectada a la escena 3D WebGL del capítulo y supera las 3 misiones.", "stage": {"kind": "mission-3d", "labId": "cicd", "sceneKind": "cicd", "title": "Escenario 3D · Pipelines CI/CD", "subtitle": "Ejecuta comandos reales en el simulador; la escena 3D reacciona en vivo a cada cambio de estado.", "quickCommands": ["pipeline validate", "pipeline run push feature", "pipeline run push main"], "editorPreset": {"type": "workflow", "label": "ci.yml", "template": "name: release\non:\n  push:\n    branches: [main]\nstages: [lint, build, test, deploy]\njobs:\n  lint:\n    steps:\n      - run: npm run lint\n  build:\n    needs: [lint]\n    cache: true\n    steps:\n      - run: npm run build\n  test:\n    needs: [build]\n    steps:\n      - run: npm test\n  deploy:\n    needs: [test]\n    if: branch == main\n    env:\n      TOKEN: ${{ secrets.DEPLOY_TOKEN }}\n    steps:\n      - run: ./deploy.sh\n"}}, "standard": {"blocks": [{"type": "p", "text": "La escena 3D de la derecha refleja en tiempo real el estado del sistema. Usa la terminal con autocompletado (`Tab`) o los chips de comando rápido para completar las 3 misiones."}, {"type": "callout", "title": "Problem set recomendado", "text": "Verde · PR check · Artefacto · README del tubo"}]}, "hacker": {"blocks": [{"type": "p", "text": "Modo Hacker activo: las pistas y los atajos de comando están ocultos. Resuelve las 3 misiones dentro del **SLA simulado de 5:00**."}, {"type": "callout", "title": "Exigencia de calidad", "text": "El tubo corre en un clone limpio, no en tu laptop. Jobs cortos, cacheados con sentido, secretos en el almacén del CI."}]}, "checkpoint": {"kind": "single-choice", "prompt": "Un pipeline conecta:", "options": ["Solo el diseño", "Integración, pruebas, entrega y despliegue", "Únicamente el firewall", "Solo el DNS"], "answer": 1, "explain": "El temario habla de un tubo continuo."}}, {"id": "09-proyecto-vivo", "title": "Proyecto Integrador Vivo + Consolidación", "duration": "4 min", "summary": "Conecta este capítulo con la evolución del sistema vivo `status-board-devops`.", "stage": {"kind": "live-project", "title": "Proyecto Integrador Vivo · Hito 09", "subtitle": "Tu sistema continúa creciendo capítulo a capítulo sobre la base construida anteriormente."}, "standard": {"blocks": [{"type": "p", "text": "Al completar las misiones de **Pipelines CI/CD**, tu sistema `status-board-devops` suma el artefacto: `.github/workflows/ci.yml`."}, {"type": "ul", "items": ["**Verde**: Pipeline que falla si el código no compila o un test unitario cae.", "**PR check**: El merge a main queda bloqueado si el check está rojo (o documenta cómo se haría).", "**Artefacto**: Publica un build (imagen Docker o zip) con un tag del commit.", "**README del tubo**: Explica cada job en lenguaje humano."]}]}, "hacker": {"blocks": [{"type": "p", "text": "Verifica que tu hito `.github/workflows/ci.yml` cumple los criterios de producción sin deuda técnica."}, {"type": "ul", "items": ["**Matriz**: Corre tests en dos versiones de runtime.", "**Deploy por ambientes**: manual approval para producción. El mismo artefacto que staging."]}]}, "checkpoint": {"kind": "single-choice", "prompt": "Debes aprender a:", "options": ["Montar el CI, integrar código y disparar pipelines, más herramientas de build", "Solo Jira", "Solo Figma", "Solo Excel"], "answer": 0, "explain": "Servidor, integración, tools."}}], "feynman": "Cuenta la historia de un commit desde el teclado hasta un servidor, como si fuera un paquete en una fábrica con scanners en cada cinta.", "flash": [["¿Qué es integración continua (CI)?", "Integrar y probar en cada cambio, no al final de la semana."], ["¿Qué es entrega continua (CD)?", "Entregar o desplegar de forma continua cuando las pruebas pasan."], ["¿Qué es un pipeline?", "La cadena automatizada de esas etapas: clonar, probar, construir, publicar."], ["Nombra herramientas típicas de CI/CD", "Jenkins, GitHub Actions y GitLab CI."], ["¿Cuál es la regla de oro del artefacto?", "Construye una vez, despliega muchas. El binario de staging y el de producción son el mismo."]], "resources": [["What is a CI/CD pipeline?", "https://semaphoreci.com/blog/cicd-pipeline", "Artículo"], ["Jenkins from zero to hero", "https://www.udemy.com/course/jenkins-from-zero-to-hero", "Curso"], ["GitLab CI tutorials", "https://docs.gitlab.com/ee/tutorials/", "Docs"]]}</script>
+<script type="module">
+  import { initChapterWorkspace } from "./assets/components/chapter-workspace.mjs";
+  const root = document.querySelector("[data-chapter-workspace]");
+  if (root) initChapterWorkspace(root);
+</script>
 </main>
   
   <footer class="site-footer">

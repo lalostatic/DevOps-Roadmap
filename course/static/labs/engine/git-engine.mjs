@@ -241,22 +241,22 @@ export function dispatch(state, command) {
     return { state, output: Object.entries(state.branches).map(([name, id]) => `${state.head.type === "branch" && state.head.ref === name ? "* " : "  "}${name} ${id}`).join("\n"), kind: "info" };
   }
 
-  if (verb === "checkout") {
-    const create = args[0] === "-b";
+  if (verb === "checkout" || verb === "switch") {
+    const create = args[0] === "-b" || (verb === "switch" && args[0] === "-c");
     const ref = args[create ? 1 : 0];
     if (!ref) throw new Error("Indica la rama o el commit al que quieres cambiar.");
     if (create) {
       if (state.branches[ref]) throw new Error(`La rama ${ref} ya existe.`);
       const branches = { ...state.branches, [ref]: currentCommitId(state) };
       const next = { ...state, branches, head: { type: "branch", ref } };
-      return { state: { ...next, reflog: logEntry(next, `checkout: crear ${ref}`) }, output: `Cambiado a la nueva rama ${ref}.`, kind: "success" };
+      return { state: { ...next, reflog: logEntry(next, `${verb}: crear ${ref}`) }, output: `Cambiado a la nueva rama ${ref}.`, kind: "success" };
     }
     if (state.branches[ref]) {
       if (checkoutConflicts(state, state.branches[ref])) throw new Error("Tus cambios entrarían en conflicto con esa rama.");
       const next = { ...state, head: { type: "branch", ref } };
-      return { state: { ...next, reflog: logEntry(next, `checkout: ${ref}`) }, output: `Cambiado a la rama ${ref}.`, kind: "success" };
+      return { state: { ...next, reflog: logEntry(next, `${verb}: ${ref}`) }, output: `Cambiado a la rama ${ref}.`, kind: "success" };
     }
-    if (!state.commits[ref]) throw new Error(`No existe la rama ni el commit ${ref}.`);
+    if (verb === "switch" || !state.commits[ref]) throw new Error(`No existe la rama${verb === "checkout" ? " ni el commit" : ""} ${ref}.`);
     if (checkoutConflicts(state, ref)) throw new Error("Tus cambios entrarían en conflicto con ese commit.");
     const next = { ...state, head: { type: "detached", commitId: ref } };
     return { state: { ...next, reflog: logEntry(next, `checkout: ${ref}`, ref) }, output: `HEAD separado en ${ref}.`, kind: "success" };

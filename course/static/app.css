@@ -969,7 +969,7 @@ kbd {
   flex: none;
   transition: transform var(--motion-quick) var(--ease), border-color var(--motion-fast) var(--ease), color var(--motion-fast) var(--ease);
 }
-.sound-btn:hover { color: var(--paper); border-color: var(--paper); }
+.sound-btn:hover { color: var(--fg); border-color: var(--fg); background: var(--bg-subtle); }
 .sound-btn.is-pressed { transform: scale(0.96); }
 .theme-btn .icon-sun { display: none; }
 html[data-theme="dark"] .theme-btn .icon-sun { display: block; }
@@ -2106,7 +2106,8 @@ html.is-leaving-back body { animation: pageOutBack 90ms var(--ease) forwards; }
 .git-branch { fill: var(--git-graph-branch); font: 10px var(--font-mono); }
 .git-branch.is-current { fill: var(--git-graph-current); }
 .git-simulator { display: grid; gap: 14px; }
-.git-mission-nav { display: flex; gap: 8px; overflow-x: auto; padding: 2px 1px 8px; }
+.git-mission-nav { display: flex; gap: 8px; overflow-x: auto; padding: 2px 1px 8px; scrollbar-width: none; }
+.git-mission-nav::-webkit-scrollbar { display: none; }
 .git-mission-tab {
   display: flex;
   align-items: center;

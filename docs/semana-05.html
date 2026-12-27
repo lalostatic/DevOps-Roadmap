@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
-  <title>Semana 5: Administración de servidores · DevOps Roadmap</title>
+  <title>Capítulo 5: Servidores y Proxy · DevOps Roadmap</title>
   <meta name="description" content="Un curso para aprender a construir, publicar y operar software con criterio. Piso bajo, techo alto: se puede empezar sin experiencia y terminar pensando como ingeniera o ingeniero de plataformas."/>
   <meta name="theme-color" content="#f6f7f9"/>
   <script>
@@ -20,7 +20,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes"/>
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
   <meta name="apple-mobile-web-app-title" content="DevOps Roadmap"/>
-  <meta property="og:title" content="Semana 5: Administración de servidores · DevOps Roadmap"/>
+  <meta property="og:title" content="Capítulo 5: Servidores y Proxy · DevOps Roadmap"/>
   <meta property="og:description" content="Un curso para aprender a construir, publicar y operar software con criterio. Piso bajo, techo alto: se puede empezar sin experiencia y terminar pensando como ingeniera o ingeniero de plataformas."/>
   <meta property="og:type" content="website"/>
   <meta property="og:image" content="assets/og.jpg"/>
@@ -32,9 +32,9 @@
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500&family=IBM+Plex+Mono:wght@400&family=Source+Sans+3:wght@400;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'"/>
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500&family=IBM+Plex+Mono:wght@400&family=Source+Sans+3:wght@400;600;700&display=swap"/></noscript>
   <link rel="stylesheet" href="assets/app.css?v=8"/>
-  
+  <link rel="stylesheet" href="assets/styles/workspace.css"/><link rel="stylesheet" href="assets/styles/game3d.css"/>
 </head>
-<body class="is-read">
+<body class="is-read is-workspace">
   <a class="skip" href="#contenido">Saltar al contenido</a>
   <header class="site-header">
     <div class="wrap">
@@ -776,191 +776,70 @@
 </div>
 
   <main id="contenido">
-<div class="read-progress" aria-hidden="true"><i data-read-bar></i></div>
-<div class="wrap week-layout" data-week="05" data-tasks="6">
-  <aside class="toc">
-    <p class="n">En esta semana</p>
-    <a href="#resumen">Resumen</a>
-    <a href="#conferencia">Conferencia</a>
-    <a class="toc-sub" href="#tres-objetivos">Tres objetivos</a><a class="toc-sub" href="#proxies-caches-y-servidores-web">Proxies, cachés y servidores web</a><a class="toc-sub" href="#operar">Operar</a>
-    <a href="#cortos">Cortos</a>
-    <a href="#recorrido">Recorrido</a>
-    <a href="#pset">Problem set</a>
-    <a href="#laboratorio">Laboratorio</a>
-    <a href="#refuerzo">Refuerzo</a>
-    <a href="#quiz">Recuerdo</a>
-    <a href="#feynman">Feynman</a>
-    <a href="#tarjetas">Tarjetas</a>
-    <a href="#recursos">Recursos</a>
-    <p class="n toc-k">Curso</p>
-    <a href="semana-01.html">01 Git</a><a href="semana-02.html">02 Un lenguaje de programación</a><a href="semana-03.html">03 Linux y scripting</a><a href="semana-04.html">04 Redes y seguridad</a><a href="semana-05.html" class="is-active">05 Administración de servidores</a><a href="semana-06.html">06 Contenedores</a><a href="semana-07.html">07 Orquestación de contenedores</a><a href="semana-08.html">08 Infraestructura como código</a><a href="semana-09.html">09 CI/CD</a><a href="semana-10.html">10 Monitoreo y observabilidad</a><a href="semana-11.html">11 Un proveedor cloud</a><a href="semana-12.html">12 Prácticas de ingeniería de software</a><a href="semana-13.html">B Bonus: DevSecOps</a>
-  </aside>
-  <article class="sheet">
-    <section class="page-head" id="resumen">
-      <p class="kicker">Semana 5 · 8–12 h</p>
-      <h1>Administración de servidores</h1>
-      <p class="lede">Mantener un servidor rápido, vivo y aburrido — lo aburrido es un cumplido en operaciones.</p>
-      <div class="chip-row"><span class="chip">Reverse proxy</span><span class="chip">Servidor de caché</span><span class="chip">Firewall</span><span class="chip">Servidor web</span></div>
-      <div class="progress-box">
-        <span class="tiny" data-week-pct>0% completado</span>
+<div class="workspace-wrap" data-chapter-workspace data-week="05">
+  <section class="ws-hero">
+    <div class="ws-hero-top">
+      <div>
+        <p class="kicker">Capítulo 05 · 8–12 h · Aprender haciendo</p>
+        <h1>Administración de servidores</h1>
+        <p class="ws-hero-lede">Mantener un servidor rápido, vivo y aburrido — lo aburrido es un cumplido en operaciones.</p>
       </div>
-      <div class="bar"><i data-week-bar></i></div>
-      <p class="why">El código no sirve si el proceso se cae, el disco se llena o el certificado caduca. Administrar servidores es el oficio de la confiabilidad cotidiana.</p>
-      <p class="session-note">Leer, practicar, volver a leer. Tu progreso se guarda localmente en este navegador; no hay cuentas ni servidor.</p>
-    </section>
-
-    <section id="conferencia">
-      <h2>Conferencia</h2>
-      <label class="tiny"><input type="checkbox" data-mark="lecture"/> Marcar conferencia como leída</label>
-      <div class="lecture"><h2 id="tres-objetivos">Tres objetivos</h2><ul><li>Minimizar lentitud y caídas; maximizar confiabilidad.</li><li>Construir entornos seguros.</li><li>Escalar servidores y operaciones cuando la organización crece.</li></ul><aside class="drill" data-drill="tres-objetivos">
-      <p class="n">Practica ahora</p>
-      <h3>Tres objetivos</h3>
-      <p>Para tu lab, define «confiabilidad» en una métrica tonta pero medible.</p>
-      <textarea data-drill-note rows="4" placeholder="Escribe aquí. Se guarda en este navegador."></textarea>
-      <p class="drill-actions"><button type="button" class="btn btn-ghost" data-hint-open aria-expanded="false">Me atoré</button></p>
-      <div class="hint-body" hidden>
-        <p class="n">Pista</p>
-        <p>«Responde 200 en /salud 99 de cada 100 curl». Mejor una métrica chica que «que no se caiga».</p>
-      </div>
-    </aside><h2 id="proxies-caches-y-servidores-web">Proxies, cachés y servidores web</h2><p>Un proxy inverso (Nginx, Caddy, HAProxy, IIS ARR) recibe el tráfico del mundo y lo reparte a tus aplicaciones. Termina TLS, compacta, limita, enruta. Un proxy directo es el que usan los clientes para salir; no los confundas.</p><p>Un servidor de caché guarda respuestas caras cerca de quien las pide. Un servidor web (Nginx, Apache, IIS) habla HTTP. En la práctica, Nginx suele ser las tres cosas: web, proxy inverso y, con un poco de configuración, caché.</p><div class="callout"><strong>Caja negra</strong><span>El usuario habla con un nombre y un puerto. Detrás puede haber 1 o 50 procesos. El proxy es la fachada. Si la fachada está mal, nada interior importa.</span></div><aside class="drill" data-drill="proxies-caches-y-servidores-web">
-      <p class="n">Practica ahora</p>
-      <h3>Proxies, cachés y servidores web</h3>
-      <p>Dibuja en texto: cliente → proxy → app. ¿Dónde vive el TLS?</p>
-      <textarea data-drill-note rows="4" placeholder="Escribe aquí. Se guarda en este navegador."></textarea>
-      <p class="drill-actions"><button type="button" class="btn btn-ghost" data-hint-open aria-expanded="false">Me atoré</button></p>
-      <div class="hint-body" hidden>
-        <p class="n">Pista</p>
-        <p>Casi siempre en el proxy (Nginx). La app habla HTTP en localhost. 502 = el proxy no logra hablar con la app.</p>
-      </div>
-    </aside><h2 id="operar">Operar</h2><p>systemctl, logs, rotación, actualizaciones, backups, certificados, límites de ulimit, espacio en disco. Un servidor sin backup es un prototipo.</p><aside class="drill" data-drill="operar">
-      <p class="n">Practica ahora</p>
-      <h3>Operar</h3>
-      <p>Si ves 502, ¿qué miras primero: el proxy o la app?</p>
-      <textarea data-drill-note rows="4" placeholder="Escribe aquí. Se guarda en este navegador."></textarea>
-      <p class="drill-actions"><button type="button" class="btn btn-ghost" data-hint-open aria-expanded="false">Me atoré</button></p>
-      <div class="hint-body" hidden>
-        <p class="n">Pista</p>
-        <p>El proxy está vivo (si ves 502). Mira si el upstream escucha, el socket, los permisos y el error.log.</p>
-      </div>
-    </aside></div>
-    </section>
-
-    <section id="cortos">
-      <h2>Cortos</h2>
-      <p class="muted">Un concepto por tarjeta. Léelos en voz alta si puedes.</p>
-      <label class="tiny"><input type="checkbox" data-mark="shorts"/> Ya repasé los cortos</label>
-      <div class="shorts"><article class="short"><h3>Reverse proxy</h3><p>El mundo habla con Nginx; Nginx habla con tu app en 127.0.0.1:3000.</p></article><article class="short"><h3>Caché</h3><p>No recalcules lo que no cambió. Ojo: invalidar caché es el problema difícil.</p></article><article class="short"><h3>Firewall</h3><p>El servidor no necesita 65535 puertas abiertas. Abre las que el diseño pide.</p></article><article class="short"><h3>Load balancing</h3><p>Varios backends, una fachada. Salud, reintentos, afinidad: detalles que evitan dramas.</p></article></div>
-      <aside class="drill" data-drill="shorts">
-      <p class="n">Practica ahora</p>
-      <h3>Después de los cortos</h3>
-      <p>Reverse vs forward proxy, con una analogía de edificio.</p>
-      <textarea data-drill-note rows="4" placeholder="Escribe aquí. Se guarda en este navegador."></textarea>
-      <p class="drill-actions"><button type="button" class="btn btn-ghost" data-hint-open aria-expanded="false">Me atoré</button></p>
-      <div class="hint-body" hidden>
-        <p class="n">Pista</p>
-        <p>Reverse: recepción del edificio (tus servicios). Forward: el portero que sale a la calle por ti (la oficina).</p>
-      </div>
-    </aside>
-    </section>
-
-    <section id="recorrido">
-      <h2>Recorrido</h2>
-      <p class="muted">Como el walkthrough de CS50: solo para arrancar, no para sustituir el problem set.</p>
-      <ol><li>Instala Nginx en Ubuntu.</li><li>Sirve una página estática.</li><li>Pon un proxy_pass a un proceso local (python -m http.server o similar).</li><li>Fuerza HTTPS local con mkcert o un certificado autofirmado de laboratorio.</li></ol>
-      <aside class="drill" data-drill="walk">
-      <p class="n">Practica ahora</p>
-      <h3>Después del recorrido</h3>
-      <p>Anota el server block mínimo que harías copiar/pegar y qué línea no entiendes.</p>
-      <textarea data-drill-note rows="4" placeholder="Escribe aquí. Se guarda en este navegador."></textarea>
-      <p class="drill-actions"><button type="button" class="btn btn-ghost" data-hint-open aria-expanded="false">Me atoré</button></p>
-      <div class="hint-body" hidden>
-        <p class="n">Pista</p>
-        <p>listen 80; server_name; location / { proxy_pass http://127.0.0.1:PUERTO; }. El trailing slash importa.</p>
-      </div>
-    </aside>
-    </section>
-
-    <section id="pset">
-      <h2>Problem set</h2>
-      <p class="muted">Rúbrica: <strong>correctitud</strong> — La app responde a través del proxy, no a puerto crudo público. · <strong>diseño</strong> — TLS, logs y un plan de backup existen aunque sean simples. · <strong>estilo</strong> — La configuración está en Git, no solo en el servidor.</p>
-      <div class="tabs">
-        <button class="tab is-on" type="button" data-tab="std">Estándar</button>
-        <button class="tab" type="button" data-tab="hacker">Hacker</button>
-      </div>
-      <div data-pane="std"><div class="task">
-      <input type="checkbox" data-task="0"/>
-      <div class="task-body"><strong>Fachada</strong><p>Nginx como reverse proxy a una app local. Documenta el server block.</p><p class="drill-actions"><button type="button" class="btn btn-ghost" data-hint-open aria-expanded="false">Me atoré</button></p>
-        <div class="hint-body" hidden><p class="n">Pista</p><p>Un server { listen 80; location / { proxy_pass http://127.0.0.1:3000; } }. nginx -t y recarga.</p></div></div>
-    </div><div class="task">
-      <input type="checkbox" data-task="1"/>
-      <div class="task-body"><strong>Caché</strong><p>Activa caching de un recurso estático y demuestra con curl los encabezados.</p><p class="drill-actions"><button type="button" class="btn btn-ghost" data-hint-open aria-expanded="false">Me atoré</button></p>
-        <div class="hint-body" hidden><p class="n">Pista</p><p>proxy_cache o expires para un CSS. curl -I dos veces: busca Age o X-Cache-Status.</p></div></div>
-    </div><div class="task">
-      <input type="checkbox" data-task="2"/>
-      <div class="task-body"><strong>Salud</strong><p>Explica cómo verías un 502 y qué mirarías primero (backend caído, socket, permisos).</p><p class="drill-actions"><button type="button" class="btn btn-ghost" data-hint-open aria-expanded="false">Me atoré</button></p>
-        <div class="hint-body" hidden><p class="n">Pista</p><p>error.log del proxy + ¿escucha el puerto? ss -lptn. 502 no es «reinicia el mundo».</p></div></div>
-    </div><div class="task">
-      <input type="checkbox" data-task="3"/>
-      <div class="task-body"><strong>Endurecer</strong><p>Oculta la versión del servidor y desactiva listados de directorio.</p><p class="drill-actions"><button type="button" class="btn btn-ghost" data-hint-open aria-expanded="false">Me atoré</button></p>
-        <div class="hint-body" hidden><p class="n">Pista</p><p>server_tokens off; autoindex off. nginx -t. Evidencia: curl -I ya no grita la versión.</p></div></div>
-    </div></div>
-      <div data-pane="hacker" hidden><div class="task">
-      <input type="checkbox" data-task="4"/>
-      <div class="task-body"><strong>Dos backends</strong><p>Balancea dos procesos upstream y mata uno: el sitio debe sobrevivir.</p><p class="drill-actions"><button type="button" class="btn btn-ghost" data-hint-open aria-expanded="false">Me atoré</button></p>
-        <div class="hint-body" hidden><p class="n">Pista</p><p>upstream { server 127.0.0.1:3001; server 127.0.0.1:3002; } Mata uno; curl sigue 200.</p></div></div>
-    </div><div class="task">
-      <input type="checkbox" data-task="5"/>
-      <div class="task-body"><strong>Rate limit</strong><p>Limita peticiones por IP y demuestra el 429.</p><p class="drill-actions"><button type="button" class="btn btn-ghost" data-hint-open aria-expanded="false">Me atoré</button></p>
-        <div class="hint-body" hidden><p class="n">Pista</p><p>limit_req_zone. Demuéstralo con un bucle de curl hasta 429.</p></div></div>
-    </div></div>
-    </section>
-
-
-    <section id="laboratorio" class="lab-section">
-      <h2>Laboratorio interactivo</h2>
-      <p class="muted">Simulación local en el navegador; no ejecuta comandos en tu sistema ni se conecta a servicios externos.</p>
-      <div class="interactive-lab" data-lab="server">
-        <div class="lab-launch">
-          <div><p class="n">Reto práctico</p><h3>Incidente de servidor</h3><p>Corrige el reverse proxy y el servicio para recuperar respuestas HTTP 200.</p></div>
-          <button type="button" class="btn" data-lab-open>Abrir laboratorio</button>
+      <div class="ws-hero-top-actions">
+        <div class="ws-xp-row">
+          <span class="ws-xp-badge" data-ws-xp>Nv.1 · 0 XP</span>
+          <a class="btn btn-ghost ws-campus-link" href="index.html">← Campus 3D</a>
         </div>
-        <p class="lab-load-status tiny" data-lab-load-status role="status" aria-live="polite"></p>
+        <div class="ws-route-switch-box">
+          <div class="ws-route-switch" role="group" aria-label="Selector de ruta de aprendizaje">
+            <button type="button" class="ws-route-btn is-on" data-route-opt="standard" aria-pressed="true">Estándar</button>
+            <button type="button" class="ws-route-btn" data-route-opt="hacker" aria-pressed="false">Hacker</button>
+          </div>
+          <span class="ws-route-badge" data-ws-route-badge>Ruta Estándar · guías y glosario</span>
+        </div>
       </div>
-    </section>
-
-
-    <section id="refuerzo">
-      <h2>Refuerzo</h2>
-      <p class="muted">Un ejercicio extra, después de haber leído y practicado. Si te atas, abre la pista. No es un examen.</p>
-      <aside class="drill" data-drill="encore">
-      <p class="n">Ejercicio extra</p>
-      <h3>Una fachada</h3>
-      <p>Sirve un archivo estático con Nginx en el 8080 de tu máquina (o un contenedor). curl localhost:8080 debe 200.</p>
-      <textarea data-drill-note rows="4" placeholder="Escribe aquí. Se guarda en este navegador."></textarea>
-      <p class="drill-actions"><button type="button" class="btn btn-ghost" data-hint-open aria-expanded="false">Me atoré</button></p>
-      <div class="hint-body" hidden>
-        <p class="n">Pista</p>
-        <p>Un server { listen 8080; root /ruta; index index.html; }. nginx -t. Si el puerto está ocupado, cambia 8080.</p>
+    </div>
+    <div class="ws-hero-meta">
+      <div class="ws-hero-chips"><span class="chip">Reverse proxy</span><span class="chip">Servidor de caché</span><span class="chip">Firewall</span><span class="chip">Servidor web</span></div>
+      <div class="ws-progress-meta">
+        <div class="bar"><i data-ws-bar></i></div>
+        <span class="tiny" data-ws-pct>0% completado</span>
       </div>
+    </div>
+  </section>
+
+  <nav class="ws-stepper" data-ws-stepper aria-label="Micro-lecciones del capítulo"></nav>
+
+  <div class="ws-mobile-tabs" role="tablist" aria-label="Vista móvil">
+    <button type="button" role="tab" class="ws-mobile-tab is-on" data-ws-mobile-tab="guide" aria-selected="true">Guía</button>
+    <button type="button" role="tab" class="ws-mobile-tab" data-ws-mobile-tab="lab" aria-selected="false">Laboratorio</button>
+    <button type="button" role="tab" class="ws-mobile-tab" data-ws-mobile-tab="project" aria-selected="false">Proyecto Vivo</button>
+  </div>
+
+  <div class="ws-split">
+    <div class="ws-guide-col" data-ws-col="guide" data-mobile-active="true">
+      <article class="ws-guide-card" data-ws-lesson-pane aria-live="polite"></article>
+    </div>
+    <aside class="ws-stage-col" data-ws-col="stage" data-mobile-active="false" aria-label="Espacio de práctica interactiva">
+      <div class="ws-stage-switcher" role="tablist" aria-label="Panel derecho">
+        <button type="button" role="tab" class="tab is-on" data-ws-right-tab="stage" aria-selected="true">Laboratorio del paso</button>
+        <button type="button" role="tab" class="tab" data-ws-right-tab="project" aria-selected="false">Proyecto Vivo</button>
+      </div>
+      <div data-ws-stage-host></div>
     </aside>
-    </section>
+  </div>
 
-    <section id="quiz">
-      <h2>Recuerdo activo</h2>
-      <p class="muted">Cierra las notas. Elige. El error también enseña.</p>
-      <div class="quiz"><article class="q-card" data-answer="3"><h3>El objetivo de administrar servidores NO es:</h3><div class="choices"><button class="choice" type="button">Reducir caídas</button><button class="choice" type="button">Hacer el entorno seguro</button><button class="choice" type="button">Escalar con la organización</button><button class="choice" type="button">Memorizar todos los módulos de Apache</button></div><p class="explain" hidden>El objetivo es confiabilidad, seguridad y escala.</p></article><article class="q-card" data-answer="1"><h3>Un reverse proxy:</h3><div class="choices"><button class="choice" type="button">Es un cliente Tor</button><button class="choice" type="button">Recibe tráfico externo y lo envía a servicios internos</button><button class="choice" type="button">Solo cachea DNS</button><button class="choice" type="button">Reemplaza Git</button></div><p class="explain" hidden>Fachada frente a los backends.</p></article><article class="q-card" data-answer="1"><h3>Nginx, Apache e IIS son ejemplos de:</h3><div class="choices"><button class="choice" type="button">Orquestadores</button><button class="choice" type="button">Servidores web</button><button class="choice" type="button">Bases de datos</button><button class="choice" type="button">Hipervisores</button></div><p class="explain" hidden>Hablan HTTP, a menudo también hacen de proxy.</p></article><article class="q-card" data-answer="1"><h3>Un 502 Bad Gateway suele significar:</h3><div class="choices"><button class="choice" type="button">El HTML tiene un typo</button><button class="choice" type="button">El proxy no pudo hablar con el backend</button><button class="choice" type="button">El DNS es perfecto y nada más</button><button class="choice" type="button">Falta un emoji</button></div><p class="explain" hidden>Mira el upstream primero.</p></article></div>
-    </section>
-
-    <section id="feynman">
+  <section class="ws-consolidation" aria-label="Consolidación y repaso">
+    <article class="ws-consolidation-card" id="feynman">
+      <p class="n">Rúbrica · TLS, logs y un plan de backup existen aunque sean simples.</p>
       <h2>Cerrar y enseñar</h2>
       <p class="muted">Dibuja con palabras el camino de una petición desde el navegador hasta tu aplicación pasando por DNS, firewall, proxy y proceso.</p>
-      <p><button class="btn btn-ghost" type="button" data-hide-lecture>Cerrar y enseñar</button></p>
-      <div class="feynman"><textarea data-feynman placeholder="Escribe la explicación como si el otro no hubiera visto jamás un servidor."></textarea></div>
-    </section>
+      <div class="feynman"><textarea data-feynman placeholder="Explícalo con tus palabras sin mirar arriba."></textarea></div>
+    </article>
 
-    <section id="tarjetas">
+    <article class="ws-consolidation-card" id="tarjetas">
+      <p class="n">Leitner</p>
       <h2>Tarjetas espaciadas</h2>
-      <p class="muted">Toca la carta para voltearla. «Otra vez» la devuelve a la caja 1. «La sé» la aleja 1, 3, 7, 14 o 30 días.</p>
+      <p class="muted">Toca la carta para voltearla y reforzar memoria activa.</p>
       <div class="flash" data-flash data-cards="[{&quot;q&quot;: &quot;¿Cuáles son las metas de administrar un servidor?&quot;, &quot;a&quot;: &quot;Confiabilidad, seguridad y escala. Lo aburrido —que no se caiga— es un cumplido.&quot;}, {&quot;q&quot;: &quot;¿En qué se diferencia un reverse proxy de un forward proxy?&quot;, &quot;a&quot;: &quot;El inverso es la fachada de tus servicios. El directo es la salida de los clientes hacia internet.&quot;}, {&quot;q&quot;: &quot;Nombra tres servidores web&quot;, &quot;a&quot;: &quot;Nginx, Apache e IIS.&quot;}, {&quot;q&quot;: &quot;¿Qué es un caché en un servidor?&quot;, &quot;a&quot;: &quot;Una copia temporal de respuestas caras para no calcularlas otra vez.&quot;}, {&quot;q&quot;: &quot;¿Qué códigos HTTP del proxy señalan un backend caído?&quot;, &quot;a&quot;: &quot;502 o 504: el proxy está vivo; lo de atrás no responde a tiempo.&quot;}]">
         <div class="flash-inner">
           <div class="flash-face flash-front">
@@ -976,16 +855,23 @@
         <button class="btn btn-ghost" type="button" data-rate="again">Otra vez</button>
         <button class="btn" type="button" data-rate="ok">La sé</button>
       </div>
-    </section>
+    </article>
 
-    <section id="recursos">
-      <h2>Recursos del roadmap</h2>
+    <article class="ws-consolidation-card" id="recursos">
+      <p class="n">Profundizar</p>
+      <h2>Recursos del capítulo</h2>
       <div class="resources"><a href="https://www.cloudflare.com/en-gb/learning/cdn/glossary/reverse-proxy/" rel="noopener" target="_blank">What is a reverse proxy?<small>Gratis</small></a><a href="https://www.cloudflare.com/en-gb/learning/performance/what-is-load-balancing/" rel="noopener" target="_blank">What is load balancing?<small>Gratis</small></a><a href="https://www.freecodecamp.org/news/the-nginx-handbook/" rel="noopener" target="_blank">The Nginx Handbook<small>Gratis</small></a></div>
-    </section>
+    </article>
+  </section>
 
-    <div class="week-nav"><a class="btn btn-ghost" href="semana-04.html">Semana anterior</a><a class="btn" href="semana-06.html">Siguiente semana</a></div>
-  </article>
+  <div class="week-nav"><a class="btn btn-ghost" href="semana-04.html">Capítulo anterior</a><a class="btn" href="semana-06.html">Capítulo 6 →</a></div>
 </div>
+<script type="application/json" id="chapter-data">{"schemaVersion": 1, "id": "05", "slug": "servidores", "labId": "server", "num": 5, "title": "Administración de servidores", "shortTitle": "Servidores y Proxy", "hours": "8–12 h", "skills": ["Reverse proxy", "Servidor de caché", "Firewall", "Servidor web"], "goal": "Mantener un servidor rápido, vivo y aburrido — lo aburrido es un cumplido en operaciones.", "why": "El código no sirve si el proceso se cae, el disco se llena o el certificado caduca. Administrar servidores es el oficio de la confiabilidad cotidiana.", "rubric": {"correctness": "La app responde a través del proxy, no a puerto crudo público.", "design": "TLS, logs y un plan de backup existen aunque sean simples.", "style": "La configuración está en Git, no solo en el servidor."}, "glossary": {"Reverse proxy": "El mundo habla con Nginx; Nginx habla con tu app en 127.0.0.1:3000.", "Caché": "No recalcules lo que no cambió. Ojo: invalidar caché es el problema difícil.", "Firewall": "El servidor no necesita 65535 puertas abiertas. Abre las que el diseño pide.", "Load balancing": "Varios backends, una fachada. Salud, reintentos, afinidad: detalles que evitan dramas.", "Nombra tres servidores web": "Nginx, Apache e IIS.", "Qué es un caché en un servidor": "Una copia temporal de respuestas caras para no calcularlas otra vez."}, "liveProject": {"systemName": "status-board-devops", "chapterTitle": "Hito 05 · Servidores y Proxy", "summary": "Evolución del sistema `status-board-devops` en el capítulo 05: Servir app vía Nginx proxy con firewall UFW endurecido.", "defaultRepoName": "status-board-devops", "chapterId": "05-servidores", "labId": "server", "milestones": [{"id": "m-05-main", "label": "Servir app vía Nginx proxy con firewall UFW endurecido", "source": "lab:05-servidores", "artifact": "nginx.conf + UFW activo"}], "roadmapEvolution": [{"chapter": "01–03", "title": "Git, Código, Linux", "state": "done", "output": "Repo + Scripts + SO"}, {"chapter": "04–06", "title": "Red, Proxy, Docker", "state": "active", "output": "TLS + Nginx + Contenedor"}, {"chapter": "07–09", "title": "K8s, IaC, CI/CD", "state": "upcoming", "output": "Clúster + Terraform + Pipeline"}, {"chapter": "10–13", "title": "Obs, Cloud, Sec", "state": "upcoming", "output": "Telemetría + VPC + DevSecOps"}]}, "lessons": [{"id": "05-modelo-mental", "title": "Modelo mental y analogía 3D", "duration": "3 min", "summary": "Mantener un servidor rápido, vivo y aburrido — lo aburrido es un cumplido en operaciones.", "stage": {"kind": "visual-analogy", "title": "Analogía 3D: La Recepción del Hotel", "subtitle": "Entiende por qué Nginx actúa como fachada frente a tus procesos internos.", "steps": [{"id": "facade", "label": "1. Recepción (Proxy Inverso)", "actionLabel": "Recibir tráfico en Nginx", "zone": "mesa", "analogyText": "El público entra siempre por recepción (puerto 80/443), nunca directo a la cocina interna (:3000).", "gitTerm": "Reverse Proxy (`proxy_pass`)"}, {"id": "test", "label": "2. Inspección previa", "actionLabel": "Probar sintaxis antes de recargar", "zone": "bandeja", "analogyText": "Antes de cambiar los carteles del hotel, revisas que no haya errores de ortografía.", "gitTerm": "`nginx test` (`nginx -t`)"}, {"id": "reload", "label": "3. Cambio sin caída", "actionLabel": "Recargar configuración validada", "zone": "boveda", "analogyText": "Cambias al recepcionista en caliente sin cerrar las puertas a los huéspedes actuales.", "gitTerm": "`nginx reload`"}, {"id": "ufw", "label": "4. Puertas traseras selladas", "actionLabel": "Bloquear puerto interno con UFW", "zone": "rama", "analogyText": "Cierras con llave el acceso directo a la cocina (:3000) dejando abiertos solo 22 y 80/443.", "gitTerm": "Firewall UFW (`ufw deny 3000/tcp`)"}]}, "standard": {"blocks": [{"type": "p", "text": "El código no sirve si el proceso se cae, el disco se llena o el certificado caduca. Administrar servidores es el oficio de la confiabilidad cotidiana."}, {"type": "callout", "title": "Antes de memorizar comandos", "text": "Interactúa con los 4 pasos de la analogía a la derecha para construir el mapa mental sin jerga innecesaria."}, {"type": "ul", "items": ["**Reverse proxy**: El mundo habla con Nginx; Nginx habla con tu app en 127.0.0.1:3000.", "**Caché**: No recalcules lo que no cambió. Ojo: invalidar caché es el problema difícil.", "**Firewall**: El servidor no necesita 65535 puertas abiertas. Abre las que el diseño pide.", "**Load balancing**: Varios backends, una fachada. Salud, reintentos, afinidad: detalles que evitan dramas."]}]}, "hacker": {"blocks": [{"type": "p", "text": "El código no sirve si el proceso se cae, el disco se llena o el certificado caduca. Administrar servidores es el oficio de la confiabilidad cotidiana."}, {"type": "callout", "title": "Criterios de ingeniería (Rúbrica)", "text": "Correctitud: La app responde a través del proxy, no a puerto crudo público. · Diseño: TLS, logs y un plan de backup existen aunque sean simples. · Estilo: La configuración está en Git, no solo en el servidor."}]}, "checkpoint": {"kind": "single-choice", "prompt": "El objetivo de administrar servidores NO es:", "options": ["Reducir caídas", "Hacer el entorno seguro", "Escalar con la organización", "Memorizar todos los módulos de Apache"], "answer": 3, "explain": "El objetivo es confiabilidad, seguridad y escala."}}, {"id": "05-arquitectura", "title": "Arquitectura interactiva y fallos en cadena", "duration": "4 min", "summary": "Explora cada componente del sistema y simula qué pasa cuando un nodo falla.", "stage": {"kind": "arch-diagram", "title": "Arquitectura Reverse Proxy + Firewall UFW", "subtitle": "Simula un 502 Bad Gateway o un puerto interno expuesto para ver el impacto.", "nodes": [{"id": "ufw", "label": "Firewall UFW", "sublabel": "22 / 80 / 443", "x": 85, "y": 95, "command": "ufw allow / deny", "normal": "Filtra paquetes entrantes antes de que alcancen puertos internos.", "failureTitle": "Puerto 3000 expuesto al público", "failure": "Atacantes saltan el proxy inverso, el rate limit y la terminación TLS.", "cascade": ["nginx", "upstream"]}, {"id": "nginx", "label": "Nginx Proxy", "sublabel": "server_name", "x": 255, "y": 95, "command": "nginx set / test", "normal": "Enruta por host virtual, termina TLS y cachea archivos estáticos.", "failureTitle": "Reload con sintaxis rota", "failure": "Recargar sin `nginx -t` deja el proxy caído y corta todo el sitio.", "cascade": ["upstream"]}, {"id": "cache", "label": "Caché HTTP", "sublabel": "Estáticos rápidos", "x": 425, "y": 95, "command": "Cache-Control", "normal": "Sirve respuestas repetidas sin sobrecargar el proceso de aplicación.", "failureTitle": "Caché de datos privados", "failure": "Cachear respuestas autenticadas filtra sesiones entre usuarios.", "cascade": []}, {"id": "upstream", "label": "Backend :3000", "sublabel": "proxy_pass", "x": 585, "y": 95, "command": "nginx reload", "normal": "Escucha solo en localhost recibiendo tráfico limpio desde Nginx.", "failureTitle": "502 Bad Gateway", "failure": "`proxy_pass` apunta al puerto equivocado o el backend murió.", "cascade": []}], "edges": [["ufw", "nginx"], ["nginx", "cache"], ["nginx", "upstream"]]}, "standard": {"blocks": [{"type": "p", "text": "Haz clic sobre cada nodo del diagrama para entender su función normal y activa «Simular fallo aquí» para observar el impacto en cascada."}, {"type": "ul", "items": ["Instala Nginx en Ubuntu.", "Sirve una página estática.", "Pon un proxy_pass a un proceso local (python -m http.server o similar).", "Fuerza HTTPS local con mkcert o un certificado autofirmado de laboratorio."]}]}, "hacker": {"blocks": [{"type": "p", "text": "Analiza los puntos únicos de fallo y la propagación entre capas antes de entrar al simulador 3D."}, {"type": "ul", "items": ["**Dos backends**: Balancea dos procesos upstream y mata uno: el sitio debe sobrevivir.", "**Rate limit**: Limita peticiones por IP y demuestra el 429."]}]}, "checkpoint": {"kind": "block-builder", "prompt": "Ordena los pasos seguros para cambiar el upstream de Nginx en producción:", "blocks": [{"id": "b1", "code": "nginx set proxy_pass http://127.0.0.1:3000"}, {"id": "b2", "code": "nginx test (validar sintaxis antes de aplicar)"}, {"id": "b3", "code": "nginx reload (aplicar cambio sin caída)"}, {"id": "b4", "code": "ufw deny 3000/tcp && ufw enable"}], "distractors": [{"id": "d1", "code": "ufw allow 3000/tcp (exponer backend crudo)"}], "expectedOrder": ["b1", "b2", "b3", "b4"], "explain": "Siempre edita → prueba sintaxis → recarga → cierra puertos internos con UFW."}}, {"id": "05-mision-3d", "title": "Misión 3D en vivo: Servidores y Proxy", "duration": "5 min", "summary": "Opera la consola real conectada a la escena 3D WebGL del capítulo y supera las 3 misiones.", "stage": {"kind": "mission-3d", "labId": "server", "sceneKind": "server", "title": "Escenario 3D · Servidores y Proxy", "subtitle": "Ejecuta comandos reales en el simulador; la escena 3D reacciona en vivo a cada cambio de estado.", "quickCommands": ["nginx set server_name app.example.test", "nginx set proxy_pass http://127.0.0.1:3000", "nginx test", "nginx reload", "ufw status"]}, "standard": {"blocks": [{"type": "p", "text": "La escena 3D de la derecha refleja en tiempo real el estado del sistema. Usa la terminal con autocompletado (`Tab`) o los chips de comando rápido para completar las 3 misiones."}, {"type": "callout", "title": "Problem set recomendado", "text": "Fachada · Caché · Salud · Endurecer"}]}, "hacker": {"blocks": [{"type": "p", "text": "Modo Hacker activo: las pistas y los atajos de comando están ocultos. Resuelve las 3 misiones dentro del **SLA simulado de 5:00**."}, {"type": "callout", "title": "Exigencia de calidad", "text": "La app responde a través del proxy, no a puerto crudo público. TLS, logs y un plan de backup existen aunque sean simples."}]}, "checkpoint": {"kind": "single-choice", "prompt": "Un reverse proxy:", "options": ["Es un cliente Tor", "Recibe tráfico externo y lo envía a servicios internos", "Solo cachea DNS", "Reemplaza Git"], "answer": 1, "explain": "Fachada frente a los backends."}}, {"id": "05-proyecto-vivo", "title": "Proyecto Integrador Vivo + Consolidación", "duration": "4 min", "summary": "Conecta este capítulo con la evolución del sistema vivo `status-board-devops`.", "stage": {"kind": "live-project", "title": "Proyecto Integrador Vivo · Hito 05", "subtitle": "Tu sistema continúa creciendo capítulo a capítulo sobre la base construida anteriormente."}, "standard": {"blocks": [{"type": "p", "text": "Al completar las misiones de **Servidores y Proxy**, tu sistema `status-board-devops` suma el artefacto: `nginx.conf + UFW activo`."}, {"type": "ul", "items": ["**Fachada**: Nginx como reverse proxy a una app local. Documenta el server block.", "**Caché**: Activa caching de un recurso estático y demuestra con curl los encabezados.", "**Salud**: Explica cómo verías un 502 y qué mirarías primero (backend caído, socket, permisos).", "**Endurecer**: Oculta la versión del servidor y desactiva listados de directorio."]}]}, "hacker": {"blocks": [{"type": "p", "text": "Verifica que tu hito `nginx.conf + UFW activo` cumple los criterios de producción sin deuda técnica."}, {"type": "ul", "items": ["**Dos backends**: Balancea dos procesos upstream y mata uno: el sitio debe sobrevivir.", "**Rate limit**: Limita peticiones por IP y demuestra el 429."]}]}, "checkpoint": {"kind": "single-choice", "prompt": "Nginx, Apache e IIS son ejemplos de:", "options": ["Orquestadores", "Servidores web", "Bases de datos", "Hipervisores"], "answer": 1, "explain": "Hablan HTTP, a menudo también hacen de proxy."}}], "feynman": "Dibuja con palabras el camino de una petición desde el navegador hasta tu aplicación pasando por DNS, firewall, proxy y proceso.", "flash": [["¿Cuáles son las metas de administrar un servidor?", "Confiabilidad, seguridad y escala. Lo aburrido —que no se caiga— es un cumplido."], ["¿En qué se diferencia un reverse proxy de un forward proxy?", "El inverso es la fachada de tus servicios. El directo es la salida de los clientes hacia internet."], ["Nombra tres servidores web", "Nginx, Apache e IIS."], ["¿Qué es un caché en un servidor?", "Una copia temporal de respuestas caras para no calcularlas otra vez."], ["¿Qué códigos HTTP del proxy señalan un backend caído?", "502 o 504: el proxy está vivo; lo de atrás no responde a tiempo."]], "resources": [["What is a reverse proxy?", "https://www.cloudflare.com/en-gb/learning/cdn/glossary/reverse-proxy/", "Gratis"], ["What is load balancing?", "https://www.cloudflare.com/en-gb/learning/performance/what-is-load-balancing/", "Gratis"], ["The Nginx Handbook", "https://www.freecodecamp.org/news/the-nginx-handbook/", "Gratis"]]}</script>
+<script type="module">
+  import { initChapterWorkspace } from "./assets/components/chapter-workspace.mjs";
+  const root = document.querySelector("[data-chapter-workspace]");
+  if (root) initChapterWorkspace(root);
+</script>
 </main>
   
   <footer class="site-footer">

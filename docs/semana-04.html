@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
-  <title>Semana 4: Redes y seguridad · DevOps Roadmap</title>
+  <title>Capítulo 4: Redes y Seguridad · DevOps Roadmap</title>
   <meta name="description" content="Un curso para aprender a construir, publicar y operar software con criterio. Piso bajo, techo alto: se puede empezar sin experiencia y terminar pensando como ingeniera o ingeniero de plataformas."/>
   <meta name="theme-color" content="#f6f7f9"/>
   <script>
@@ -20,7 +20,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes"/>
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
   <meta name="apple-mobile-web-app-title" content="DevOps Roadmap"/>
-  <meta property="og:title" content="Semana 4: Redes y seguridad · DevOps Roadmap"/>
+  <meta property="og:title" content="Capítulo 4: Redes y Seguridad · DevOps Roadmap"/>
   <meta property="og:description" content="Un curso para aprender a construir, publicar y operar software con criterio. Piso bajo, techo alto: se puede empezar sin experiencia y terminar pensando como ingeniera o ingeniero de plataformas."/>
   <meta property="og:type" content="website"/>
   <meta property="og:image" content="assets/og.jpg"/>
@@ -32,9 +32,9 @@
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500&family=IBM+Plex+Mono:wght@400&family=Source+Sans+3:wght@400;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'"/>
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500&family=IBM+Plex+Mono:wght@400&family=Source+Sans+3:wght@400;600;700&display=swap"/></noscript>
   <link rel="stylesheet" href="assets/app.css?v=8"/>
-  
+  <link rel="stylesheet" href="assets/styles/workspace.css"/><link rel="stylesheet" href="assets/styles/game3d.css"/>
 </head>
-<body class="is-read">
+<body class="is-read is-workspace">
   <a class="skip" href="#contenido">Saltar al contenido</a>
   <header class="site-header">
     <div class="wrap">
@@ -776,191 +776,70 @@
 </div>
 
   <main id="contenido">
-<div class="read-progress" aria-hidden="true"><i data-read-bar></i></div>
-<div class="wrap week-layout" data-week="04" data-tasks="6">
-  <aside class="toc">
-    <p class="n">En esta semana</p>
-    <a href="#resumen">Resumen</a>
-    <a href="#conferencia">Conferencia</a>
-    <a class="toc-sub" href="#protocolo-un-contrato-de-conversacion">Protocolo: un contrato de conversación</a><a class="toc-sub" href="#lo-que-debes-poder-explicar">Lo que debes poder explicar</a><a class="toc-sub" href="#seguridad-como-habito">Seguridad como hábito</a>
-    <a href="#cortos">Cortos</a>
-    <a href="#recorrido">Recorrido</a>
-    <a href="#pset">Problem set</a>
-    <a href="#laboratorio">Laboratorio</a>
-    <a href="#refuerzo">Refuerzo</a>
-    <a href="#quiz">Recuerdo</a>
-    <a href="#feynman">Feynman</a>
-    <a href="#tarjetas">Tarjetas</a>
-    <a href="#recursos">Recursos</a>
-    <p class="n toc-k">Curso</p>
-    <a href="semana-01.html">01 Git</a><a href="semana-02.html">02 Un lenguaje de programación</a><a href="semana-03.html">03 Linux y scripting</a><a href="semana-04.html" class="is-active">04 Redes y seguridad</a><a href="semana-05.html">05 Administración de servidores</a><a href="semana-06.html">06 Contenedores</a><a href="semana-07.html">07 Orquestación de contenedores</a><a href="semana-08.html">08 Infraestructura como código</a><a href="semana-09.html">09 CI/CD</a><a href="semana-10.html">10 Monitoreo y observabilidad</a><a href="semana-11.html">11 Un proveedor cloud</a><a href="semana-12.html">12 Prácticas de ingeniería de software</a><a href="semana-13.html">B Bonus: DevSecOps</a>
-  </aside>
-  <article class="sheet">
-    <section class="page-head" id="resumen">
-      <p class="kicker">Semana 4 · 10–14 h</p>
-      <h1>Redes y seguridad</h1>
-      <p class="lede">Dejar de tratar la red como magia. Empaquetar, nombrar, cifrar y filtrar con intención.</p>
-      <div class="chip-row"><span class="chip">Modelo OSI</span><span class="chip">DNS</span><span class="chip">HTTP</span><span class="chip">SSH</span><span class="chip">Herramientas de seguridad</span></div>
-      <div class="progress-box">
-        <span class="tiny" data-week-pct>0% completado</span>
+<div class="workspace-wrap" data-chapter-workspace data-week="04">
+  <section class="ws-hero">
+    <div class="ws-hero-top">
+      <div>
+        <p class="kicker">Capítulo 04 · 10–14 h · Aprender haciendo</p>
+        <h1>Redes y seguridad</h1>
+        <p class="ws-hero-lede">Dejar de tratar la red como magia. Empaquetar, nombrar, cifrar y filtrar con intención.</p>
       </div>
-      <div class="bar"><i data-week-bar></i></div>
-      <p class="why">Cada despliegue es una conversación entre máquinas. Si no entiendes DNS, puertos, TLS y firewalls, vas a depurar a ciegas cuando &#x27;la app no carga&#x27;.</p>
-      <p class="session-note">Leer, practicar, volver a leer. Tu progreso se guarda localmente en este navegador; no hay cuentas ni servidor.</p>
-    </section>
-
-    <section id="conferencia">
-      <h2>Conferencia</h2>
-      <label class="tiny"><input type="checkbox" data-mark="lecture"/> Marcar conferencia como leída</label>
-      <div class="lecture"><h2 id="protocolo-un-contrato-de-conversacion">Protocolo: un contrato de conversación</h2><p>Un protocolo de red es un conjunto de reglas para transmitir datos entre dispositivos distintos. No importa que un lado sea Go y el otro Python: ambos hablan HTTP, DNS o SSH.</p><p>El modelo OSI (7 capas) es un mapa mental, no un aparato. TCP/IP es lo que realmente corre. Tú, en la práctica, vives en: IP, TCP/UDP, TLS, HTTP y DNS.</p><aside class="drill" data-drill="protocolo-un-contrato-de-conversacion">
-      <p class="n">Practica ahora</p>
-      <h3>Protocolo: un contrato de conversación</h3>
-      <p>Inventa un protocolo de 4 reglas para pedir café por mensaje. Luego nombra el análogo en HTTP.</p>
-      <textarea data-drill-note rows="4" placeholder="Escribe aquí. Se guarda en este navegador."></textarea>
-      <p class="drill-actions"><button type="button" class="btn btn-ghost" data-hint-open aria-expanded="false">Me atoré</button></p>
-      <div class="hint-body" hidden>
-        <p class="n">Pista</p>
-        <p>Verbo (GET/POST), recurso (/cafe), encabezados (leche, tamaño), código de respuesta (200, 404, 503).</p>
-      </div>
-    </aside><h2 id="lo-que-debes-poder-explicar">Lo que debes poder explicar</h2><ul><li>Qué es una IP, una máscara y un puerto.</li><li>La diferencia entre TCP (confiable) y UDP (rápido y olvida).</li><li>Cómo un nombre (example.com) se convierte en IP (DNS).</li><li>Qué hace SSH y por qué las llaves ganan a las contraseñas.</li><li>Cómo un firewall decide qué entra y qué no.</li></ul><div class="callout"><strong>HTTP no es &#x27;internet&#x27;</strong><span>HTTP es un protocolo de aplicación. Viaja sobre TCP (o QUIC). HTTPS es HTTP sobre TLS. Si mezclas estos términos en una incidente, el equipo pierde tiempo.</span></div><aside class="drill" data-drill="lo-que-debes-poder-explicar">
-      <p class="n">Practica ahora</p>
-      <h3>Lo que debes poder explicar</h3>
-      <p>Alguien dice «no carga la web». Escribe las tres primeras preguntas que harías.</p>
-      <textarea data-drill-note rows="4" placeholder="Escribe aquí. Se guarda en este navegador."></textarea>
-      <p class="drill-actions"><button type="button" class="btn btn-ghost" data-hint-open aria-expanded="false">Me atoré</button></p>
-      <div class="hint-body" hidden>
-        <p class="n">Pista</p>
-        <p>¿Resuelve DNS? ¿El puerto 443 responde? ¿TLS/certificado? ping no basta; curl -v y dig sí.</p>
-      </div>
-    </aside><h2 id="seguridad-como-habito">Seguridad como hábito</h2><p>Principio de mínimo privilegio, superficies pequeñas, secretos fuera del código, y no exponer paneles a 0.0.0.0 sin autenticación. DevSecOps no empieza en la semana bonus: empieza cuando abres el primer puerto.</p><aside class="drill" data-drill="seguridad-como-habito">
-      <p class="n">Practica ahora</p>
-      <h3>Seguridad como hábito</h3>
-      <p>Nombra dos hábitos de SSH que no cuestan dinero.</p>
-      <textarea data-drill-note rows="4" placeholder="Escribe aquí. Se guarda en este navegador."></textarea>
-      <p class="drill-actions"><button type="button" class="btn btn-ghost" data-hint-open aria-expanded="false">Me atoré</button></p>
-      <div class="hint-body" hidden>
-        <p class="n">Pista</p>
-        <p>Llaves, no contraseñas. No root remoto. Actualizar. Fail2ban si quieres, pero las llaves primero.</p>
-      </div>
-    </aside></div>
-    </section>
-
-    <section id="cortos">
-      <h2>Cortos</h2>
-      <p class="muted">Un concepto por tarjeta. Léelos en voz alta si puedes.</p>
-      <label class="tiny"><input type="checkbox" data-mark="shorts"/> Ya repasé los cortos</label>
-      <div class="shorts"><article class="short"><h3>DNS</h3><p>Jerarquía de nombres. El resolvers pregunta, los nameservers responden. TTL decide cuánto cacheas.</p></article><article class="short"><h3>Puertos</h3><p>22 SSH, 53 DNS, 80 HTTP, 443 HTTPS. Un puerto cerrado es una puerta sin timbre.</p></article><article class="short"><h3>SSH</h3><p>Shell remoto cifrado. Autenticación por llave. Túneles y port forwarding son superpoderes.</p></article><article class="short"><h3>Firewall</h3><p>Reglas: de dónde, a dónde, qué protocolo. Deny by default es más sano que allow all.</p></article></div>
-      <aside class="drill" data-drill="shorts">
-      <p class="n">Practica ahora</p>
-      <h3>Después de los cortos</h3>
-      <p>Explica DNS a alguien que cree que «internet es Google».</p>
-      <textarea data-drill-note rows="4" placeholder="Escribe aquí. Se guarda en este navegador."></textarea>
-      <p class="drill-actions"><button type="button" class="btn btn-ghost" data-hint-open aria-expanded="false">Me atoré</button></p>
-      <div class="hint-body" hidden>
-        <p class="n">Pista</p>
-        <p>DNS traduce nombres a números. Si falla el traductor, la web «no existe» aunque el servidor esté vivo.</p>
-      </div>
-    </aside>
-    </section>
-
-    <section id="recorrido">
-      <h2>Recorrido</h2>
-      <p class="muted">Como el walkthrough de CS50: solo para arrancar, no para sustituir el problem set.</p>
-      <ol><li>Resuelve un dominio con dig o nslookup y lee la cadena de registros.</li><li>Abre una conexión HTTP con curl -v y nombra cada fase.</li><li>Genera un par de llaves SSH y entra a tu VM sin contraseña.</li><li>Lista puertos abiertos con ss -tulpn.</li></ol>
-      <aside class="drill" data-drill="walk">
-      <p class="n">Practica ahora</p>
-      <h3>Después del recorrido</h3>
-      <p>Pega tres líneas de `curl -v` que te hayan servido y qué significan.</p>
-      <textarea data-drill-note rows="4" placeholder="Escribe aquí. Se guarda en este navegador."></textarea>
-      <p class="drill-actions"><button type="button" class="btn btn-ghost" data-hint-open aria-expanded="false">Me atoré</button></p>
-      <div class="hint-body" hidden>
-        <p class="n">Pista</p>
-        <p>Busca HTTP/1.1 o HTTP/2, el código (200/301/403) y server:. El certificado aparece en las líneas SSL.</p>
-      </div>
-    </aside>
-    </section>
-
-    <section id="pset">
-      <h2>Problem set</h2>
-      <p class="muted">Rúbrica: <strong>correctitud</strong> — Puedes diagnosticar DNS vs puerto vs TLS. · <strong>diseño</strong> — Las reglas de firewall son mínimas y justificadas. · <strong>estilo</strong> — No hay secretos en capturas ni en el README.</p>
-      <div class="tabs">
-        <button class="tab is-on" type="button" data-tab="std">Estándar</button>
-        <button class="tab" type="button" data-tab="hacker">Hacker</button>
-      </div>
-      <div data-pane="std"><div class="task">
-      <input type="checkbox" data-task="0"/>
-      <div class="task-body"><strong>Mapa OSI</strong><p>Escribe en una tabla un ejemplo real por cada capa que uses (HTTP, TLS, TCP, IP, Ethernet).</p><p class="drill-actions"><button type="button" class="btn btn-ghost" data-hint-open aria-expanded="false">Me atoré</button></p>
-        <div class="hint-body" hidden><p class="n">Pista</p><p>Capa 7 HTTP, 6 TLS, 4 TCP, 3 IP, 2 Ethernet. Una fila por capa con un ejemplo que uses de verdad.</p></div></div>
-    </div><div class="task">
-      <input type="checkbox" data-task="1"/>
-      <div class="task-body"><strong>Diagnóstico</strong><p>Simula &#x27;no resuelve el dominio&#x27; vs &#x27;resuelve pero el puerto 443 está cerrado&#x27;. Documenta cómo lo distingues.</p><p class="drill-actions"><button type="button" class="btn btn-ghost" data-hint-open aria-expanded="false">Me atoré</button></p>
-        <div class="hint-body" hidden><p class="n">Pista</p><p>No resuelve: dig/nslookup falla. Resuelve pero 443 cerrado: nc/curl timeout tras tener IP. Anótalo.</p></div></div>
-    </div><div class="task">
-      <input type="checkbox" data-task="2"/>
-      <div class="task-body"><strong>Fortaleza mínima</strong><p>En tu VM, desactiva login SSH por contraseña y deja solo llaves.</p><p class="drill-actions"><button type="button" class="btn btn-ghost" data-hint-open aria-expanded="false">Me atoré</button></p>
-        <div class="hint-body" hidden><p class="n">Pista</p><p>sshd_config: PasswordAuthentication no. Recarga sshd. Ten otra sesión abierta antes de cortar.</p></div></div>
-    </div><div class="task">
-      <input type="checkbox" data-task="3"/>
-      <div class="task-body"><strong>HTTP visible</strong><p>Usa curl -v https://example.com y explica tres encabezados de la respuesta.</p><p class="drill-actions"><button type="button" class="btn btn-ghost" data-hint-open aria-expanded="false">Me atoré</button></p>
-        <div class="hint-body" hidden><p class="n">Pista</p><p>curl -v: date, server, cache-control o strict-transport-security. Explícalos en español.</p></div></div>
-    </div></div>
-      <div data-pane="hacker" hidden><div class="task">
-      <input type="checkbox" data-task="4"/>
-      <div class="task-body"><strong>TLS a mano</strong><p>Explica el apretón de manos TLS como una obra de teatro de 6 actos.</p><p class="drill-actions"><button type="button" class="btn btn-ghost" data-hint-open aria-expanded="false">Me atoré</button></p>
-        <div class="hint-body" hidden><p class="n">Pista</p><p>Cliente saluda, servidor certificado, claves, cifrado, datos, cierre. 6 frases numeradas.</p></div></div>
-    </div><div class="task">
-      <input type="checkbox" data-task="5"/>
-      <div class="task-body"><strong>Mini firewall</strong><p>Escribe reglas ufw o iptables que solo permitan 22 y 443 desde tu IP.</p><p class="drill-actions"><button type="button" class="btn btn-ghost" data-hint-open aria-expanded="false">Me atoré</button></p>
-        <div class="hint-body" hidden><p class="n">Pista</p><p>ufw allow from TU_IP to any port 22 y 443. ufw enable con cuidado: no te bloquees.</p></div></div>
-    </div></div>
-    </section>
-
-
-    <section id="laboratorio" class="lab-section">
-      <h2>Laboratorio interactivo</h2>
-      <p class="muted">Simulación local en el navegador; no ejecuta comandos en tu sistema ni se conecta a servicios externos.</p>
-      <div class="interactive-lab" data-lab="network">
-        <div class="lab-launch">
-          <div><p class="n">Reto práctico</p><h3>Incidente de red</h3><p>Repara DNS, firewall y TLS para que el flujo de paquetes vuelva a la aplicación.</p></div>
-          <button type="button" class="btn" data-lab-open>Abrir laboratorio</button>
+      <div class="ws-hero-top-actions">
+        <div class="ws-xp-row">
+          <span class="ws-xp-badge" data-ws-xp>Nv.1 · 0 XP</span>
+          <a class="btn btn-ghost ws-campus-link" href="index.html">← Campus 3D</a>
         </div>
-        <p class="lab-load-status tiny" data-lab-load-status role="status" aria-live="polite"></p>
+        <div class="ws-route-switch-box">
+          <div class="ws-route-switch" role="group" aria-label="Selector de ruta de aprendizaje">
+            <button type="button" class="ws-route-btn is-on" data-route-opt="standard" aria-pressed="true">Estándar</button>
+            <button type="button" class="ws-route-btn" data-route-opt="hacker" aria-pressed="false">Hacker</button>
+          </div>
+          <span class="ws-route-badge" data-ws-route-badge>Ruta Estándar · guías y glosario</span>
+        </div>
       </div>
-    </section>
-
-
-    <section id="refuerzo">
-      <h2>Refuerzo</h2>
-      <p class="muted">Un ejercicio extra, después de haber leído y practicado. Si te atas, abre la pista. No es un examen.</p>
-      <aside class="drill" data-drill="encore">
-      <p class="n">Ejercicio extra</p>
-      <h3>Diagnóstico de café</h3>
-      <p>Escribe un runbook de 8 líneas: «la web no carga». Orden: DNS, puerto, TLS, app.</p>
-      <textarea data-drill-note rows="4" placeholder="Escribe aquí. Se guarda en este navegador."></textarea>
-      <p class="drill-actions"><button type="button" class="btn btn-ghost" data-hint-open aria-expanded="false">Me atoré</button></p>
-      <div class="hint-body" hidden>
-        <p class="n">Pista</p>
-        <p>1. ping o dig. 2. curl -I. 3. ¿certificado?. 4. logs. No empieces por reinstalar Nginx.</p>
+    </div>
+    <div class="ws-hero-meta">
+      <div class="ws-hero-chips"><span class="chip">Modelo OSI</span><span class="chip">DNS</span><span class="chip">HTTP</span><span class="chip">SSH</span><span class="chip">Herramientas de seguridad</span></div>
+      <div class="ws-progress-meta">
+        <div class="bar"><i data-ws-bar></i></div>
+        <span class="tiny" data-ws-pct>0% completado</span>
       </div>
+    </div>
+  </section>
+
+  <nav class="ws-stepper" data-ws-stepper aria-label="Micro-lecciones del capítulo"></nav>
+
+  <div class="ws-mobile-tabs" role="tablist" aria-label="Vista móvil">
+    <button type="button" role="tab" class="ws-mobile-tab is-on" data-ws-mobile-tab="guide" aria-selected="true">Guía</button>
+    <button type="button" role="tab" class="ws-mobile-tab" data-ws-mobile-tab="lab" aria-selected="false">Laboratorio</button>
+    <button type="button" role="tab" class="ws-mobile-tab" data-ws-mobile-tab="project" aria-selected="false">Proyecto Vivo</button>
+  </div>
+
+  <div class="ws-split">
+    <div class="ws-guide-col" data-ws-col="guide" data-mobile-active="true">
+      <article class="ws-guide-card" data-ws-lesson-pane aria-live="polite"></article>
+    </div>
+    <aside class="ws-stage-col" data-ws-col="stage" data-mobile-active="false" aria-label="Espacio de práctica interactiva">
+      <div class="ws-stage-switcher" role="tablist" aria-label="Panel derecho">
+        <button type="button" role="tab" class="tab is-on" data-ws-right-tab="stage" aria-selected="true">Laboratorio del paso</button>
+        <button type="button" role="tab" class="tab" data-ws-right-tab="project" aria-selected="false">Proyecto Vivo</button>
+      </div>
+      <div data-ws-stage-host></div>
     </aside>
-    </section>
+  </div>
 
-    <section id="quiz">
-      <h2>Recuerdo activo</h2>
-      <p class="muted">Cierra las notas. Elige. El error también enseña.</p>
-      <div class="quiz"><article class="q-card" data-answer="1"><h3>Un protocolo de red sirve para:</h3><div class="choices"><button class="choice" type="button">Enfriar el CPU</button><button class="choice" type="button">Acordar cómo se transmiten datos entre dispositivos</button><button class="choice" type="button">Dibujar el OSI en la pared</button><button class="choice" type="button">Reemplazar Git</button></div><p class="explain" hidden>Es un contrato, no un producto.</p></article><article class="q-card" data-answer="1"><h3>DNS convierte:</h3><div class="choices"><button class="choice" type="button">JSON en YAML</button><button class="choice" type="button">Nombres de dominio en direcciones IP (y más)</button><button class="choice" type="button">HTTP en SSH</button><button class="choice" type="button">Contenedores en VMs</button></div><p class="explain" hidden>El directorio telefónico de internet.</p></article><article class="q-card" data-answer="1"><h3>SSH debería autenticarse preferentemente con:</h3><div class="choices"><button class="choice" type="button">La contraseña root compartida</button><button class="choice" type="button">Llaves públicas/privadas</button><button class="choice" type="button">FTP</button><button class="choice" type="button">Telnet</button></div><p class="explain" hidden>Las llaves no viajan y se revocan mejor.</p></article><article class="q-card" data-answer="0"><h3>¿Qué debes saber configurar además de DNS y OSI?</h3><div class="choices"><button class="choice" type="button">Firewalls, IPs y puertos</button><button class="choice" type="button">Solo CSS</button><button class="choice" type="button">Solo Jira</button><button class="choice" type="button">Solo Figma</button></div><p class="explain" hidden>El temario pide red operativa, no teoría aislada.</p></article></div>
-    </section>
-
-    <section id="feynman">
+  <section class="ws-consolidation" aria-label="Consolidación y repaso">
+    <article class="ws-consolidation-card" id="feynman">
+      <p class="n">Rúbrica · Las reglas de firewall son mínimas y justificadas.</p>
       <h2>Cerrar y enseñar</h2>
       <p class="muted">Explícale a un adolescente cómo su teléfono encuentra google.com: nombre, DNS, IP, puerto 443, TLS, HTTP.</p>
-      <p><button class="btn btn-ghost" type="button" data-hide-lecture>Cerrar y enseñar</button></p>
-      <div class="feynman"><textarea data-feynman placeholder="Escribe la explicación como si el otro no hubiera visto jamás un servidor."></textarea></div>
-    </section>
+      <div class="feynman"><textarea data-feynman placeholder="Explícalo con tus palabras sin mirar arriba."></textarea></div>
+    </article>
 
-    <section id="tarjetas">
+    <article class="ws-consolidation-card" id="tarjetas">
+      <p class="n">Leitner</p>
       <h2>Tarjetas espaciadas</h2>
-      <p class="muted">Toca la carta para voltearla. «Otra vez» la devuelve a la caja 1. «La sé» la aleja 1, 3, 7, 14 o 30 días.</p>
+      <p class="muted">Toca la carta para voltearla y reforzar memoria activa.</p>
       <div class="flash" data-flash data-cards="[{&quot;q&quot;: &quot;¿Qué es un protocolo de red?&quot;, &quot;a&quot;: &quot;Un contrato de conversación: reglas para transmitir datos entre dispositivos distintos.&quot;}, {&quot;q&quot;: &quot;¿Qué capas de red debes poder explicar?&quot;, &quot;a&quot;: &quot;IP, puertos, TCP y UDP, DNS, HTTP, SSH y el firewall.&quot;}, {&quot;q&quot;: &quot;¿Cuál es el puerto de HTTPS?&quot;, &quot;a&quot;: &quot;443. HTTP en claro usa 80.&quot;}, {&quot;q&quot;: &quot;¿Qué herramienta usas para un shell remoto cifrado?&quot;, &quot;a&quot;: &quot;SSH.&quot;}, {&quot;q&quot;: &quot;¿Qué es el modelo OSI?&quot;, &quot;a&quot;: &quot;Un mapa de referencia de siete capas. En la práctica corre TCP/IP; OSI sirve para pensar.&quot;}]">
         <div class="flash-inner">
           <div class="flash-face flash-front">
@@ -976,16 +855,23 @@
         <button class="btn btn-ghost" type="button" data-rate="again">Otra vez</button>
         <button class="btn" type="button" data-rate="ok">La sé</button>
       </div>
-    </section>
+    </article>
 
-    <section id="recursos">
-      <h2>Recursos del roadmap</h2>
+    <article class="ws-consolidation-card" id="recursos">
+      <p class="n">Profundizar</p>
+      <h2>Recursos del capítulo</h2>
       <div class="resources"><a href="https://www.cloudflare.com/en-gb/learning/ddos/glossary/open-systems-interconnection-model-osi/" rel="noopener" target="_blank">OSI Model (Cloudflare)<small>Gratis</small></a><a href="https://howdns.works/" rel="noopener" target="_blank">How DNS works<small>Gratis</small></a><a href="https://howhttps.works/" rel="noopener" target="_blank">How HTTPS works<small>Gratis</small></a><a href="https://www.amazon.com/Computer-Networking-Top-Down-Approach-7th/dp/0133594149" rel="noopener" target="_blank">Computer Networking: A Top-Down Approach<small>Libro</small></a><a href="https://www.professormesser.com/network-plus/n10-008/n10-008-video/n10-008-training-course/" rel="noopener" target="_blank">Professor Messer Network+<small>Gratis</small></a></div>
-    </section>
+    </article>
+  </section>
 
-    <div class="week-nav"><a class="btn btn-ghost" href="semana-03.html">Semana anterior</a><a class="btn" href="semana-05.html">Siguiente semana</a></div>
-  </article>
+  <div class="week-nav"><a class="btn btn-ghost" href="semana-03.html">Capítulo anterior</a><a class="btn" href="semana-05.html">Capítulo 5 →</a></div>
 </div>
+<script type="application/json" id="chapter-data">{"schemaVersion": 1, "id": "04", "slug": "redes", "labId": "network", "num": 4, "title": "Redes y seguridad", "shortTitle": "Redes y Seguridad", "hours": "10–14 h", "skills": ["Modelo OSI", "DNS", "HTTP", "SSH", "Herramientas de seguridad"], "goal": "Dejar de tratar la red como magia. Empaquetar, nombrar, cifrar y filtrar con intención.", "why": "Cada despliegue es una conversación entre máquinas. Si no entiendes DNS, puertos, TLS y firewalls, vas a depurar a ciegas cuando 'la app no carga'.", "rubric": {"correctness": "Puedes diagnosticar DNS vs puerto vs TLS.", "design": "Las reglas de firewall son mínimas y justificadas.", "style": "No hay secretos en capturas ni en el README."}, "glossary": {"DNS": "Jerarquía de nombres. El resolvers pregunta, los nameservers responden. TTL decide cuánto cacheas.", "Puertos": "22 SSH, 53 DNS, 80 HTTP, 443 HTTPS. Un puerto cerrado es una puerta sin timbre.", "SSH": "Shell remoto cifrado. Autenticación por llave. Túneles y port forwarding son superpoderes.", "Firewall": "Reglas: de dónde, a dónde, qué protocolo. Deny by default es más sano que allow all.", "Qué es un protocolo de red": "Un contrato de conversación: reglas para transmitir datos entre dispositivos distintos.", "Cuál es el puerto de HTTPS": "443. HTTP en claro usa 80.", "Qué es el modelo OSI": "Un mapa de referencia de siete capas. En la práctica corre TCP/IP; OSI sirve para pensar."}, "liveProject": {"systemName": "status-board-devops", "chapterTitle": "Hito 04 · Redes y Seguridad", "summary": "Evolución del sistema `status-board-devops` en el capítulo 04: Trazar DNS, TLS y encabezados HTTP de extremo a extremo.", "defaultRepoName": "status-board-devops", "chapterId": "04-redes", "labId": "network", "milestones": [{"id": "m-04-main", "label": "Trazar DNS, TLS y encabezados HTTP de extremo a extremo", "source": "lab:04-redes", "artifact": "diagnóstico de red verificado"}], "roadmapEvolution": [{"chapter": "01–03", "title": "Git, Código, Linux", "state": "done", "output": "Repo + Scripts + SO"}, {"chapter": "04–06", "title": "Red, Proxy, Docker", "state": "active", "output": "TLS + Nginx + Contenedor"}, {"chapter": "07–09", "title": "K8s, IaC, CI/CD", "state": "upcoming", "output": "Clúster + Terraform + Pipeline"}, {"chapter": "10–13", "title": "Obs, Cloud, Sec", "state": "upcoming", "output": "Telemetría + VPC + DevSecOps"}]}, "lessons": [{"id": "04-modelo-mental", "title": "Modelo mental y analogía 3D", "duration": "3 min", "summary": "Dejar de tratar la red como magia. Empaquetar, nombrar, cifrar y filtrar con intención.", "stage": {"kind": "visual-analogy", "title": "Analogía 3D: El Servicio Postal Cifrado", "subtitle": "Sigue el viaje de una petición desde el nombre de dominio hasta el apretón TLS.", "steps": [{"id": "dns", "label": "1. Directorio DNS", "actionLabel": "Traducir dominio a IP", "zone": "mesa", "analogyText": "Tu navegador no sabe dónde vive `api.ejemplo.test`; primero consulta al directorio telefónico DNS.", "gitTerm": "Resolución DNS (`dig host`)"}, {"id": "fw", "label": "2. Caseta Firewall", "actionLabel": "Cruzar puerto 443", "zone": "bandeja", "analogyText": "La puerta 22 (SSH) y la 443 (HTTPS) tienen portero: el firewall bloquea puertos innecesarios.", "gitTerm": "Puertos TCP y Firewall"}, {"id": "tls", "label": "3. Sobre lacrado TLS", "actionLabel": "Verificar certificado válido", "zone": "boveda", "analogyText": "Antes de enviar datos, compruebas el sello oficial del destinatario para evitar suplantación.", "gitTerm": "TLS / HTTPS (`curl -I`)"}, {"id": "osi", "label": "4. Diagnóstico por capas", "actionLabel": "Aislar capa exacta del fallo", "zone": "rama", "analogyText": "Si el paquete no llega, revisas en orden: nombre → puerta → sello → aplicación.", "gitTerm": "Modelo OSI (`osi diagnose`)"}]}, "standard": {"blocks": [{"type": "p", "text": "Cada despliegue es una conversación entre máquinas. Si no entiendes DNS, puertos, TLS y firewalls, vas a depurar a ciegas cuando 'la app no carga'."}, {"type": "callout", "title": "Antes de memorizar comandos", "text": "Interactúa con los 4 pasos de la analogía a la derecha para construir el mapa mental sin jerga innecesaria."}, {"type": "ul", "items": ["**DNS**: Jerarquía de nombres. El resolvers pregunta, los nameservers responden. TTL decide cuánto cacheas.", "**Puertos**: 22 SSH, 53 DNS, 80 HTTP, 443 HTTPS. Un puerto cerrado es una puerta sin timbre.", "**SSH**: Shell remoto cifrado. Autenticación por llave. Túneles y port forwarding son superpoderes.", "**Firewall**: Reglas: de dónde, a dónde, qué protocolo. Deny by default es más sano que allow all."]}]}, "hacker": {"blocks": [{"type": "p", "text": "Cada despliegue es una conversación entre máquinas. Si no entiendes DNS, puertos, TLS y firewalls, vas a depurar a ciegas cuando 'la app no carga'."}, {"type": "callout", "title": "Criterios de ingeniería (Rúbrica)", "text": "Correctitud: Puedes diagnosticar DNS vs puerto vs TLS. · Diseño: Las reglas de firewall son mínimas y justificadas. · Estilo: No hay secretos en capturas ni en el README."}]}, "checkpoint": {"kind": "single-choice", "prompt": "Un protocolo de red sirve para:", "options": ["Enfriar el CPU", "Acordar cómo se transmiten datos entre dispositivos", "Dibujar el OSI en la pared", "Reemplazar Git"], "answer": 1, "explain": "Es un contrato, no un producto."}}, {"id": "04-arquitectura", "title": "Arquitectura interactiva y fallos en cadena", "duration": "4 min", "summary": "Explora cada componente del sistema y simula qué pasa cuando un nodo falla.", "stage": {"kind": "arch-diagram", "title": "Ruta de red: Cliente → DNS → Firewall → TLS → App", "subtitle": "Haz clic en cada salto y simula su fallo para aprender a diagnosticar en minutos.", "nodes": [{"id": "dns", "label": "DNS", "sublabel": "Nombre → IP", "x": 85, "y": 95, "command": "dig <host>", "normal": "Traduce nombres legibles a direcciones IP vigentes respetando el TTL.", "failureTitle": "Registro DNS apuntando a IP vieja", "failure": "El cliente golpea un servidor apagado aunque el nuevo clúster esté sano.", "cascade": ["firewall", "tls", "app"]}, {"id": "firewall", "label": "Firewall", "sublabel": "Puertos 22 / 443", "x": 255, "y": 95, "command": "Puertos TCP/UDP", "normal": "Aplica deny-by-default y abre exclusivamente los puertos requeridos.", "failureTitle": "Puerto 443 cerrado o 0.0.0.0 abierto", "failure": "Si cierras 443 hay timeout total; si abres todo expones bases de datos.", "cascade": ["tls", "app"]}, {"id": "tls", "label": "TLS / HTTPS", "sublabel": "Certificado + SAN", "x": 425, "y": 95, "command": "curl -I https://...", "normal": "Cifra el tráfico en tránsito y verifica identidad del servidor.", "failureTitle": "Certificado expirado o SAN incorrecto", "failure": "Navegadores y clientes API rechazan la conexión por riesgo de MitM.", "cascade": ["app"]}, {"id": "app", "label": "HTTP / App", "sublabel": "200 OK · Headers", "x": 585, "y": 95, "command": "osi diagnose <host>", "normal": "Responde peticiones HTTP válidas con encabezados de seguridad.", "failureTitle": "Fallo en capa 7 oculto tras red sana", "failure": "DNS y TLS pasan, pero la app devuelve 500 o redirecciones infinitas.", "cascade": []}], "edges": [["dns", "firewall"], ["firewall", "tls"], ["tls", "app"]]}, "standard": {"blocks": [{"type": "p", "text": "Haz clic sobre cada nodo del diagrama para entender su función normal y activa «Simular fallo aquí» para observar el impacto en cascada."}, {"type": "ul", "items": ["Resuelve un dominio con dig o nslookup y lee la cadena de registros.", "Abre una conexión HTTP con curl -v y nombra cada fase.", "Genera un par de llaves SSH y entra a tu VM sin contraseña.", "Lista puertos abiertos con ss -tulpn."]}]}, "hacker": {"blocks": [{"type": "p", "text": "Analiza los puntos únicos de fallo y la propagación entre capas antes de entrar al simulador 3D."}, {"type": "ul", "items": ["**TLS a mano**: Explica el apretón de manos TLS como una obra de teatro de 6 actos.", "**Mini firewall**: Escribe reglas ufw o iptables que solo permitan 22 y 443 desde tu IP."]}]}, "checkpoint": {"kind": "block-builder", "prompt": "Ordena los pasos de diagnóstico cuando un usuario reporta «la web no carga»:", "blocks": [{"id": "b1", "code": "dig api.example.test (verificar resolución DNS)"}, {"id": "b2", "code": "Comprobar conectividad TCP al puerto 443"}, {"id": "b3", "code": "curl -I https://api.example.test (validar TLS y HTTP)"}, {"id": "b4", "code": "osi diagnose api.example.test (confirmar capa raíz)"}], "distractors": [{"id": "d1", "code": "Reiniciar la base de datos sin mirar DNS"}], "expectedOrder": ["b1", "b2", "b3", "b4"], "explain": "De capa inferior/resolución hacia capa de aplicación: DNS → puerto → TLS → HTTP."}}, {"id": "04-mision-3d", "title": "Misión 3D en vivo: Redes y Seguridad", "duration": "5 min", "summary": "Opera la consola real conectada a la escena 3D WebGL del capítulo y supera las 3 misiones.", "stage": {"kind": "mission-3d", "labId": "network", "sceneKind": "network", "title": "Escenario 3D · Redes y Seguridad", "subtitle": "Ejecuta comandos reales en el simulador; la escena 3D reacciona en vivo a cada cambio de estado.", "quickCommands": ["dig app.example.test", "curl -I https://app.example.test/health", "osi diagnose app.example.test"]}, "standard": {"blocks": [{"type": "p", "text": "La escena 3D de la derecha refleja en tiempo real el estado del sistema. Usa la terminal con autocompletado (`Tab`) o los chips de comando rápido para completar las 3 misiones."}, {"type": "callout", "title": "Problem set recomendado", "text": "Mapa OSI · Diagnóstico · Fortaleza mínima · HTTP visible"}]}, "hacker": {"blocks": [{"type": "p", "text": "Modo Hacker activo: las pistas y los atajos de comando están ocultos. Resuelve las 3 misiones dentro del **SLA simulado de 5:00**."}, {"type": "callout", "title": "Exigencia de calidad", "text": "Puedes diagnosticar DNS vs puerto vs TLS. Las reglas de firewall son mínimas y justificadas."}]}, "checkpoint": {"kind": "single-choice", "prompt": "DNS convierte:", "options": ["JSON en YAML", "Nombres de dominio en direcciones IP (y más)", "HTTP en SSH", "Contenedores en VMs"], "answer": 1, "explain": "El directorio telefónico de internet."}}, {"id": "04-proyecto-vivo", "title": "Proyecto Integrador Vivo + Consolidación", "duration": "4 min", "summary": "Conecta este capítulo con la evolución del sistema vivo `status-board-devops`.", "stage": {"kind": "live-project", "title": "Proyecto Integrador Vivo · Hito 04", "subtitle": "Tu sistema continúa creciendo capítulo a capítulo sobre la base construida anteriormente."}, "standard": {"blocks": [{"type": "p", "text": "Al completar las misiones de **Redes y Seguridad**, tu sistema `status-board-devops` suma el artefacto: `diagnóstico de red verificado`."}, {"type": "ul", "items": ["**Mapa OSI**: Escribe en una tabla un ejemplo real por cada capa que uses (HTTP, TLS, TCP, IP, Ethernet).", "**Diagnóstico**: Simula 'no resuelve el dominio' vs 'resuelve pero el puerto 443 está cerrado'. Documenta cómo lo distingues.", "**Fortaleza mínima**: En tu VM, desactiva login SSH por contraseña y deja solo llaves.", "**HTTP visible**: Usa curl -v https://example.com y explica tres encabezados de la respuesta."]}]}, "hacker": {"blocks": [{"type": "p", "text": "Verifica que tu hito `diagnóstico de red verificado` cumple los criterios de producción sin deuda técnica."}, {"type": "ul", "items": ["**TLS a mano**: Explica el apretón de manos TLS como una obra de teatro de 6 actos.", "**Mini firewall**: Escribe reglas ufw o iptables que solo permitan 22 y 443 desde tu IP."]}]}, "checkpoint": {"kind": "single-choice", "prompt": "SSH debería autenticarse preferentemente con:", "options": ["La contraseña root compartida", "Llaves públicas/privadas", "FTP", "Telnet"], "answer": 1, "explain": "Las llaves no viajan y se revocan mejor."}}], "feynman": "Explícale a un adolescente cómo su teléfono encuentra google.com: nombre, DNS, IP, puerto 443, TLS, HTTP.", "flash": [["¿Qué es un protocolo de red?", "Un contrato de conversación: reglas para transmitir datos entre dispositivos distintos."], ["¿Qué capas de red debes poder explicar?", "IP, puertos, TCP y UDP, DNS, HTTP, SSH y el firewall."], ["¿Cuál es el puerto de HTTPS?", "443. HTTP en claro usa 80."], ["¿Qué herramienta usas para un shell remoto cifrado?", "SSH."], ["¿Qué es el modelo OSI?", "Un mapa de referencia de siete capas. En la práctica corre TCP/IP; OSI sirve para pensar."]], "resources": [["OSI Model (Cloudflare)", "https://www.cloudflare.com/en-gb/learning/ddos/glossary/open-systems-interconnection-model-osi/", "Gratis"], ["How DNS works", "https://howdns.works/", "Gratis"], ["How HTTPS works", "https://howhttps.works/", "Gratis"], ["Computer Networking: A Top-Down Approach", "https://www.amazon.com/Computer-Networking-Top-Down-Approach-7th/dp/0133594149", "Libro"], ["Professor Messer Network+", "https://www.professormesser.com/network-plus/n10-008/n10-008-video/n10-008-training-course/", "Gratis"]]}</script>
+<script type="module">
+  import { initChapterWorkspace } from "./assets/components/chapter-workspace.mjs";
+  const root = document.querySelector("[data-chapter-workspace]");
+  if (root) initChapterWorkspace(root);
+</script>
 </main>
   
   <footer class="site-footer">

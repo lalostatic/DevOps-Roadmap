@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
-  <title>Semana 7: Orquestación de contenedores · DevOps Roadmap</title>
+  <title>Capítulo 7: Kubernetes · DevOps Roadmap</title>
   <meta name="description" content="Un curso para aprender a construir, publicar y operar software con criterio. Piso bajo, techo alto: se puede empezar sin experiencia y terminar pensando como ingeniera o ingeniero de plataformas."/>
   <meta name="theme-color" content="#f6f7f9"/>
   <script>
@@ -20,7 +20,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes"/>
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
   <meta name="apple-mobile-web-app-title" content="DevOps Roadmap"/>
-  <meta property="og:title" content="Semana 7: Orquestación de contenedores · DevOps Roadmap"/>
+  <meta property="og:title" content="Capítulo 7: Kubernetes · DevOps Roadmap"/>
   <meta property="og:description" content="Un curso para aprender a construir, publicar y operar software con criterio. Piso bajo, techo alto: se puede empezar sin experiencia y terminar pensando como ingeniera o ingeniero de plataformas."/>
   <meta property="og:type" content="website"/>
   <meta property="og:image" content="assets/og.jpg"/>
@@ -32,9 +32,9 @@
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500&family=IBM+Plex+Mono:wght@400&family=Source+Sans+3:wght@400;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'"/>
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500&family=IBM+Plex+Mono:wght@400&family=Source+Sans+3:wght@400;600;700&display=swap"/></noscript>
   <link rel="stylesheet" href="assets/app.css?v=8"/>
-  
+  <link rel="stylesheet" href="assets/styles/workspace.css"/><link rel="stylesheet" href="assets/styles/game3d.css"/>
 </head>
-<body class="is-read">
+<body class="is-read is-workspace">
   <a class="skip" href="#contenido">Saltar al contenido</a>
   <header class="site-header">
     <div class="wrap">
@@ -776,184 +776,70 @@
 </div>
 
   <main id="contenido">
-<div class="read-progress" aria-hidden="true"><i data-read-bar></i></div>
-<div class="wrap week-layout" data-week="07" data-tasks="6">
-  <aside class="toc">
-    <p class="n">En esta semana</p>
-    <a href="#resumen">Resumen</a>
-    <a href="#conferencia">Conferencia</a>
-    <a class="toc-sub" href="#que-orquesta-un-orquestador">Qué orquesta un orquestador</a><a class="toc-sub" href="#kubernetes-sin-mito">Kubernetes, sin mito</a>
-    <a href="#cortos">Cortos</a>
-    <a href="#recorrido">Recorrido</a>
-    <a href="#pset">Problem set</a>
-    <a href="#laboratorio">Laboratorio</a>
-    <a href="#refuerzo">Refuerzo</a>
-    <a href="#quiz">Recuerdo</a>
-    <a href="#feynman">Feynman</a>
-    <a href="#tarjetas">Tarjetas</a>
-    <a href="#recursos">Recursos</a>
-    <p class="n toc-k">Curso</p>
-    <a href="semana-01.html">01 Git</a><a href="semana-02.html">02 Un lenguaje de programación</a><a href="semana-03.html">03 Linux y scripting</a><a href="semana-04.html">04 Redes y seguridad</a><a href="semana-05.html">05 Administración de servidores</a><a href="semana-06.html">06 Contenedores</a><a href="semana-07.html" class="is-active">07 Orquestación de contenedores</a><a href="semana-08.html">08 Infraestructura como código</a><a href="semana-09.html">09 CI/CD</a><a href="semana-10.html">10 Monitoreo y observabilidad</a><a href="semana-11.html">11 Un proveedor cloud</a><a href="semana-12.html">12 Prácticas de ingeniería de software</a><a href="semana-13.html">B Bonus: DevSecOps</a>
-  </aside>
-  <article class="sheet">
-    <section class="page-head" id="resumen">
-      <p class="kicker">Semana 7 · 12–18 h</p>
-      <h1>Orquestación de contenedores</h1>
-      <p class="lede">Dejar de cuidar contenedores a mano. Kubernetes (o similar) declara el estado deseado y el clúster se esfuerza por cumplirlo.</p>
-      <div class="chip-row"><span class="chip">Componentes</span><span class="chip">CLI</span><span class="chip">Namespaces</span><span class="chip">Administrar</span><span class="chip">Despliegue</span></div>
-      <div class="progress-box">
-        <span class="tiny" data-week-pct>0% completado</span>
+<div class="workspace-wrap" data-chapter-workspace data-week="07">
+  <section class="ws-hero">
+    <div class="ws-hero-top">
+      <div>
+        <p class="kicker">Capítulo 07 · 12–18 h · Aprender haciendo</p>
+        <h1>Orquestación de contenedores</h1>
+        <p class="ws-hero-lede">Dejar de cuidar contenedores a mano. Kubernetes (o similar) declara el estado deseado y el clúster se esfuerza por cumplirlo.</p>
       </div>
-      <div class="bar"><i data-week-bar></i></div>
-      <p class="why">Un contenedor es un proceso. Diez contenedores son un sistema. Cuando hay que reiniciar, escalar, sanar y exponer servicios, aparece el orquestador.</p>
-      <p class="session-note">Leer, practicar, volver a leer. Tu progreso se guarda localmente en este navegador; no hay cuentas ni servidor.</p>
-    </section>
-
-    <section id="conferencia">
-      <h2>Conferencia</h2>
-      <label class="tiny"><input type="checkbox" data-mark="lecture"/> Marcar conferencia como leída</label>
-      <div class="lecture"><h2 id="que-orquesta-un-orquestador">Qué orquesta un orquestador</h2><p>La orquestación automatiza despliegue, gestión, escala y red de contenedores. Sirve en cualquier entorno donde ya usas contenedores: el mismo manifiesto puede acercarte a desarrollo, staging y producción.</p><p>Los microservicios en contenedores se vuelven manejables cuando el orquestador se ocupa del almacenamiento, la red y parte de la seguridad.</p><aside class="drill" data-drill="que-orquesta-un-orquestador">
-      <p class="n">Practica ahora</p>
-      <h3>Qué orquesta un orquestador</h3>
-      <p>¿Qué deja de hacer una persona cuando hay Kubernetes (o similar)?</p>
-      <textarea data-drill-note rows="4" placeholder="Escribe aquí. Se guarda en este navegador."></textarea>
-      <p class="drill-actions"><button type="button" class="btn btn-ghost" data-hint-open aria-expanded="false">Me atoré</button></p>
-      <div class="hint-body" hidden>
-        <p class="n">Pista</p>
-        <p>Reiniciar a mano, decidir en qué máquina, abrir puertos a dedo. Tú declaras replicas: 2; el clúster se esfuerza.</p>
-      </div>
-    </aside><h2 id="kubernetes-sin-mito">Kubernetes, sin mito</h2><p>Un clúster tiene plano de control (API server, scheduler, etcd, controllers) y nodos de trabajo. Tú declaras: &#x27;quiero 3 réplicas de esta imagen, con este puerto&#x27;. El control loop compara el mundo real con el declarado.</p><ul><li>Pod: el átomo. Uno o más contenedores que viajan juntos.</li><li>Deployment: cómo se actualizan los pods.</li><li>Service: un nombre estable frente a pods que nacen y mueren.</li><li>Namespace: paredes de papel para equipos y ambientes.</li></ul><pre class="codeblock"><span class="code-lang">bash</span><code>kubectl get nodes
-kubectl create deployment web --image=nginx
-kubectl expose deployment web --port=80 --type=ClusterIP
-kubectl get pods -A</code></pre><div class="callout"><strong>No empieces en un EKS de 20 nodos</strong><span>Kind, k3d o minikube bastan para aprender el idioma. El cloud es la semana 11.</span></div><aside class="drill" data-drill="kubernetes-sin-mito">
-      <p class="n">Practica ahora</p>
-      <h3>Kubernetes, sin mito</h3>
-      <p>¿Qué es un Pod, en una analogía, y por qué casi nunca corres un contenedor «suelto» en K8s?</p>
-      <textarea data-drill-note rows="4" placeholder="Escribe aquí. Se guarda en este navegador."></textarea>
-      <p class="drill-actions"><button type="button" class="btn btn-ghost" data-hint-open aria-expanded="false">Me atoré</button></p>
-      <div class="hint-body" hidden>
-        <p class="n">Pista</p>
-        <p>El Pod es la caja donde viven los contenedores que se necesitan juntos. K8s programa Pods, no Docker run sueltos.</p>
-      </div>
-    </aside></div>
-    </section>
-
-    <section id="cortos">
-      <h2>Cortos</h2>
-      <p class="muted">Un concepto por tarjeta. Léelos en voz alta si puedes.</p>
-      <label class="tiny"><input type="checkbox" data-mark="shorts"/> Ya repasé los cortos</label>
-      <div class="shorts"><article class="short"><h3>Estado deseado</h3><p>Tú no &#x27;arrancas&#x27; tanto como &#x27;declaras&#x27;. El clúster reconcilia.</p></article><article class="short"><h3>kubectl</h3><p>El CLI. Habla con el API server. Casi todo es un objeto YAML.</p></article><article class="short"><h3>Namespace</h3><p>No es un firewall mágico, pero organiza y aplica cuotas y RBAC.</p></article><article class="short"><h3>Rollout</h3><p>Un Deployment cambia pods poco a poco. Un crashloop es información, no un misterio.</p></article></div>
-      <aside class="drill" data-drill="shorts">
-      <p class="n">Practica ahora</p>
-      <h3>Después de los cortos</h3>
-      <p>kubectl en una frase: ¿qué le pides al clúster?</p>
-      <textarea data-drill-note rows="4" placeholder="Escribe aquí. Se guarda en este navegador."></textarea>
-      <p class="drill-actions"><button type="button" class="btn btn-ghost" data-hint-open aria-expanded="false">Me atoré</button></p>
-      <div class="hint-body" hidden>
-        <p class="n">Pista</p>
-        <p>«Aplica este YAML» y «enséñame el estado». get, describe, logs, apply. Poco más para empezar.</p>
-      </div>
-    </aside>
-    </section>
-
-    <section id="recorrido">
-      <h2>Recorrido</h2>
-      <p class="muted">Como el walkthrough de CS50: solo para arrancar, no para sustituir el problem set.</p>
-      <ol><li>Instala kubectl y un clúster local (kind/k3d/minikube).</li><li>Despliega nginx y expónlo.</li><li>Escala a 3 réplicas y observa los pods.</li><li>Aplica un cambio de imagen y sigue el rollout.</li></ol>
-      <aside class="drill" data-drill="walk">
-      <p class="n">Practica ahora</p>
-      <h3>Después del recorrido</h3>
-      <p>Anota un apply que falló y el campo YAML que lo rompió.</p>
-      <textarea data-drill-note rows="4" placeholder="Escribe aquí. Se guarda en este navegador."></textarea>
-      <p class="drill-actions"><button type="button" class="btn btn-ghost" data-hint-open aria-expanded="false">Me atoré</button></p>
-      <div class="hint-body" hidden>
-        <p class="n">Pista</p>
-        <p>indentación. apiVersion/kind. image: que no existe. kubectl describe pod es más útil que el apply rojo.</p>
-      </div>
-    </aside>
-    </section>
-
-    <section id="pset">
-      <h2>Problem set</h2>
-      <p class="muted">Rúbrica: <strong>correctitud</strong> — El YAML aplica en un clúster limpio. · <strong>diseño</strong> — Probes, recursos (CPU/RAM) y nombres con sentido. · <strong>estilo</strong> — Sin kubectl apply de objetos sueltos sin etiqueta ni namespace.</p>
-      <div class="tabs">
-        <button class="tab is-on" type="button" data-tab="std">Estándar</button>
-        <button class="tab" type="button" data-tab="hacker">Hacker</button>
-      </div>
-      <div data-pane="std"><div class="task">
-      <input type="checkbox" data-task="0"/>
-      <div class="task-body"><strong>Declarar</strong><p>Escribe un Deployment + Service en YAML. Nada de comandos imperativos en la entrega final.</p><p class="drill-actions"><button type="button" class="btn btn-ghost" data-hint-open aria-expanded="false">Me atoré</button></p>
-        <div class="hint-body" hidden><p class="n">Pista</p><p>kind: Deployment y Service. kubectl apply -f. Nada de kubectl run en la entrega.</p></div></div>
-    </div><div class="task">
-      <input type="checkbox" data-task="1"/>
-      <div class="task-body"><strong>Sanar</strong><p>Rompe la imagen a propósito y documenta los eventos del pod.</p><p class="drill-actions"><button type="button" class="btn btn-ghost" data-hint-open aria-expanded="false">Me atoré</button></p>
-        <div class="hint-body" hidden><p class="n">Pista</p><p>Pon un tag de imagen inventado, apply, kubectl describe pod / get events.</p></div></div>
-    </div><div class="task">
-      <input type="checkbox" data-task="2"/>
-      <div class="task-body"><strong>Namespace</strong><p>Crea un namespace dev y despliega ahí. kubectl -n dev get all.</p><p class="drill-actions"><button type="button" class="btn btn-ghost" data-hint-open aria-expanded="false">Me atoré</button></p>
-        <div class="hint-body" hidden><p class="n">Pista</p><p>kubectl create ns dev; metadata.namespace: dev. kubectl -n dev get all.</p></div></div>
-    </div><div class="task">
-      <input type="checkbox" data-task="3"/>
-      <div class="task-body"><strong>Sonda</strong><p>Añade liveness o readiness y explica la diferencia en una frase cada una.</p><p class="drill-actions"><button type="button" class="btn btn-ghost" data-hint-open aria-expanded="false">Me atoré</button></p>
-        <div class="hint-body" hidden><p class="n">Pista</p><p>liveness = «¿sigo vivo?»; readiness = «¿ya puedo recibir tráfico?». Una frase cada una en el README.</p></div></div>
-    </div></div>
-      <div data-pane="hacker" hidden><div class="task">
-      <input type="checkbox" data-task="4"/>
-      <div class="task-body"><strong>Helm o Kustomize</strong><p>Parametriza el manifiesto. Un valor cambia el tag de imagen.</p><p class="drill-actions"><button type="button" class="btn btn-ghost" data-hint-open aria-expanded="false">Me atoré</button></p>
-        <div class="hint-body" hidden><p class="n">Pista</p><p>values.yaml con image.tag. helm upgrade o kustomize edit set image.</p></div></div>
-    </div><div class="task">
-      <input type="checkbox" data-task="5"/>
-      <div class="task-body"><strong>RBAC mínimo</strong><p>Una ServiceAccount que solo puede leer pods. Demuéstralo.</p><p class="drill-actions"><button type="button" class="btn btn-ghost" data-hint-open aria-expanded="false">Me atoré</button></p>
-        <div class="hint-body" hidden><p class="n">Pista</p><p>Role + RoleBinding + ServiceAccount. kubectl auth can-i get pods --as=system:serviceaccount:dev:sa</p></div></div>
-    </div></div>
-    </section>
-
-
-    <section id="laboratorio" class="lab-section">
-      <h2>Laboratorio interactivo</h2>
-      <p class="muted">Simulación local en el navegador; no ejecuta comandos en tu sistema ni se conecta a servicios externos.</p>
-      <div class="interactive-lab" data-lab="orchestration">
-        <div class="lab-launch">
-          <div><p class="n">Reto práctico</p><h3>Estabiliza Kubernetes</h3><p>Corrige probes y memoria para que los pods lleguen a Running.</p></div>
-          <button type="button" class="btn" data-lab-open>Abrir laboratorio</button>
+      <div class="ws-hero-top-actions">
+        <div class="ws-xp-row">
+          <span class="ws-xp-badge" data-ws-xp>Nv.1 · 0 XP</span>
+          <a class="btn btn-ghost ws-campus-link" href="index.html">← Campus 3D</a>
         </div>
-        <p class="lab-load-status tiny" data-lab-load-status role="status" aria-live="polite"></p>
+        <div class="ws-route-switch-box">
+          <div class="ws-route-switch" role="group" aria-label="Selector de ruta de aprendizaje">
+            <button type="button" class="ws-route-btn is-on" data-route-opt="standard" aria-pressed="true">Estándar</button>
+            <button type="button" class="ws-route-btn" data-route-opt="hacker" aria-pressed="false">Hacker</button>
+          </div>
+          <span class="ws-route-badge" data-ws-route-badge>Ruta Estándar · guías y glosario</span>
+        </div>
       </div>
-    </section>
-
-
-    <section id="refuerzo">
-      <h2>Refuerzo</h2>
-      <p class="muted">Un ejercicio extra, después de haber leído y practicado. Si te atas, abre la pista. No es un examen.</p>
-      <aside class="drill" data-drill="encore">
-      <p class="n">Ejercicio extra</p>
-      <h3>Declarar, no pulsar</h3>
-      <p>Un YAML de Deployment con 2 réplicas de nginx. Aplícalo en kind, k3d o minikube.</p>
-      <textarea data-drill-note rows="4" placeholder="Escribe aquí. Se guarda en este navegador."></textarea>
-      <p class="drill-actions"><button type="button" class="btn btn-ghost" data-hint-open aria-expanded="false">Me atoré</button></p>
-      <div class="hint-body" hidden>
-        <p class="n">Pista</p>
-        <p>Si no tienes clúster: instala kind. kind create cluster. kubectl apply -f. kubectl get pods.</p>
+    </div>
+    <div class="ws-hero-meta">
+      <div class="ws-hero-chips"><span class="chip">Componentes</span><span class="chip">CLI</span><span class="chip">Namespaces</span><span class="chip">Administrar</span><span class="chip">Despliegue</span></div>
+      <div class="ws-progress-meta">
+        <div class="bar"><i data-ws-bar></i></div>
+        <span class="tiny" data-ws-pct>0% completado</span>
       </div>
+    </div>
+  </section>
+
+  <nav class="ws-stepper" data-ws-stepper aria-label="Micro-lecciones del capítulo"></nav>
+
+  <div class="ws-mobile-tabs" role="tablist" aria-label="Vista móvil">
+    <button type="button" role="tab" class="ws-mobile-tab is-on" data-ws-mobile-tab="guide" aria-selected="true">Guía</button>
+    <button type="button" role="tab" class="ws-mobile-tab" data-ws-mobile-tab="lab" aria-selected="false">Laboratorio</button>
+    <button type="button" role="tab" class="ws-mobile-tab" data-ws-mobile-tab="project" aria-selected="false">Proyecto Vivo</button>
+  </div>
+
+  <div class="ws-split">
+    <div class="ws-guide-col" data-ws-col="guide" data-mobile-active="true">
+      <article class="ws-guide-card" data-ws-lesson-pane aria-live="polite"></article>
+    </div>
+    <aside class="ws-stage-col" data-ws-col="stage" data-mobile-active="false" aria-label="Espacio de práctica interactiva">
+      <div class="ws-stage-switcher" role="tablist" aria-label="Panel derecho">
+        <button type="button" role="tab" class="tab is-on" data-ws-right-tab="stage" aria-selected="true">Laboratorio del paso</button>
+        <button type="button" role="tab" class="tab" data-ws-right-tab="project" aria-selected="false">Proyecto Vivo</button>
+      </div>
+      <div data-ws-stage-host></div>
     </aside>
-    </section>
+  </div>
 
-    <section id="quiz">
-      <h2>Recuerdo activo</h2>
-      <p class="muted">Cierra las notas. Elige. El error también enseña.</p>
-      <div class="quiz"><article class="q-card" data-answer="1"><h3>La orquestación automatiza:</h3><div class="choices"><button class="choice" type="button">Solo el diseño gráfico</button><button class="choice" type="button">Despliegue, gestión, escala y red de contenedores</button><button class="choice" type="button">Únicamente DNS público</button><button class="choice" type="button">La escritura de Python</button></div><p class="explain" hidden>Esa es la definición del temario.</p></article><article class="q-card" data-answer="1"><h3>Kubernetes te pide, sobre todo:</h3><div class="choices"><button class="choice" type="button">Hacer clic en 40 pantallas cada viernes</button><button class="choice" type="button">Administrar el clúster y desplegar aplicaciones en él</button><button class="choice" type="button">Reemplazar Linux</button><button class="choice" type="button">Evitar YAML</button></div><p class="explain" hidden>Aprender a operar y a desplegar.</p></article><article class="q-card" data-answer="1"><h3>Un namespace sirve para:</h3><div class="choices"><button class="choice" type="button">Cifrar discos</button><button class="choice" type="button">Aislar lógicamente objetos dentro del clúster</button><button class="choice" type="button">Comprar dominios</button><button class="choice" type="button">Hacer merge</button></div><p class="explain" hidden>Multitenancy ligera y orden.</p></article><article class="q-card" data-answer="1"><h3>El CLI principal es:</h3><div class="choices"><button class="choice" type="button">psql</button><button class="choice" type="button">kubectl</button><button class="choice" type="button">ffmpeg</button><button class="choice" type="button">npm</button></div><p class="explain" hidden>Habla con el API server.</p></article></div>
-    </section>
-
-    <section id="feynman">
+  <section class="ws-consolidation" aria-label="Consolidación y repaso">
+    <article class="ws-consolidation-card" id="feynman">
+      <p class="n">Rúbrica · Probes, recursos (CPU/RAM) y nombres con sentido.</p>
       <h2>Cerrar y enseñar</h2>
       <p class="muted">Compara un orquestador con un director de escena: tú escribes el libreto (YAML); el director se asegura de que siempre haya tres actores en el escenario.</p>
-      <p><button class="btn btn-ghost" type="button" data-hide-lecture>Cerrar y enseñar</button></p>
-      <div class="feynman"><textarea data-feynman placeholder="Escribe la explicación como si el otro no hubiera visto jamás un servidor."></textarea></div>
-    </section>
+      <div class="feynman"><textarea data-feynman placeholder="Explícalo con tus palabras sin mirar arriba."></textarea></div>
+    </article>
 
-    <section id="tarjetas">
+    <article class="ws-consolidation-card" id="tarjetas">
+      <p class="n">Leitner</p>
       <h2>Tarjetas espaciadas</h2>
-      <p class="muted">Toca la carta para voltearla. «Otra vez» la devuelve a la caja 1. «La sé» la aleja 1, 3, 7, 14 o 30 días.</p>
+      <p class="muted">Toca la carta para voltearla y reforzar memoria activa.</p>
       <div class="flash" data-flash data-cards="[{&quot;q&quot;: &quot;¿Qué automatiza un orquestador de contenedores?&quot;, &quot;a&quot;: &quot;Despliegue, reinicio, escala y red. Tú declaras el estado deseado; el clúster se esfuerza por cumplirlo.&quot;}, {&quot;q&quot;: &quot;¿Cuál es el orquestador dominante?&quot;, &quot;a&quot;: &quot;Kubernetes.&quot;}, {&quot;q&quot;: &quot;¿Cuál es la unidad mínima de Kubernetes?&quot;, &quot;a&quot;: &quot;El Pod: uno o más contenedores que comparten red y almacenamiento.&quot;}, {&quot;q&quot;: &quot;¿Cuál es la CLI de Kubernetes?&quot;, &quot;a&quot;: &quot;kubectl. Con ella aplicas YAML, miras pods y lees logs.&quot;}, {&quot;q&quot;: &quot;¿Qué es un namespace en Kubernetes?&quot;, &quot;a&quot;: &quot;Una partición lógica del clúster: nombres, cuotas y permisos separados.&quot;}]">
         <div class="flash-inner">
           <div class="flash-face flash-front">
@@ -969,16 +855,23 @@ kubectl get pods -A</code></pre><div class="callout"><strong>No empieces en un E
         <button class="btn btn-ghost" type="button" data-rate="again">Otra vez</button>
         <button class="btn" type="button" data-rate="ok">La sé</button>
       </div>
-    </section>
+    </article>
 
-    <section id="recursos">
-      <h2>Recursos del roadmap</h2>
+    <article class="ws-consolidation-card" id="recursos">
+      <p class="n">Profundizar</p>
+      <h2>Recursos del capítulo</h2>
       <div class="resources"><a href="https://www.youtube.com/watch?v=s_o8dwzRIu4" rel="noopener" target="_blank">Kubernetes in 4 hours (video)<small>Video</small></a><a href="https://thenewstack.io/primer-how-kubernetes-came-to-be-what-it-is-and-why-you-should-care/" rel="noopener" target="_blank">How Kubernetes came to be<small>Artículo</small></a><a href="https://kodekloud.com/learning-path-kubernetes/" rel="noopener" target="_blank">KodeKloud Kubernetes path<small>Curso</small></a></div>
-    </section>
+    </article>
+  </section>
 
-    <div class="week-nav"><a class="btn btn-ghost" href="semana-06.html">Semana anterior</a><a class="btn" href="semana-08.html">Siguiente semana</a></div>
-  </article>
+  <div class="week-nav"><a class="btn btn-ghost" href="semana-06.html">Capítulo anterior</a><a class="btn" href="semana-08.html">Capítulo 8 →</a></div>
 </div>
+<script type="application/json" id="chapter-data">{"schemaVersion": 1, "id": "07", "slug": "kubernetes", "labId": "orchestration", "num": 7, "title": "Orquestación de contenedores", "shortTitle": "Kubernetes", "hours": "12–18 h", "skills": ["Componentes", "CLI", "Namespaces", "Administrar", "Despliegue"], "goal": "Dejar de cuidar contenedores a mano. Kubernetes (o similar) declara el estado deseado y el clúster se esfuerza por cumplirlo.", "why": "Un contenedor es un proceso. Diez contenedores son un sistema. Cuando hay que reiniciar, escalar, sanar y exponer servicios, aparece el orquestador.", "rubric": {"correctness": "El YAML aplica en un clúster limpio.", "design": "Probes, recursos (CPU/RAM) y nombres con sentido.", "style": "Sin kubectl apply de objetos sueltos sin etiqueta ni namespace."}, "glossary": {"Estado deseado": "Tú no 'arrancas' tanto como 'declaras'. El clúster reconcilia.", "kubectl": "El CLI. Habla con el API server. Casi todo es un objeto YAML.", "Namespace": "No es un firewall mágico, pero organiza y aplica cuotas y RBAC.", "Rollout": "Un Deployment cambia pods poco a poco. Un crashloop es información, no un misterio.", "Cuál es el orquestador dominante": "Kubernetes.", "Cuál es la CLI de Kubernetes": "kubectl. Con ella aplicas YAML, miras pods y lees logs.", "Qué es un namespace en Kubernetes": "Una partición lógica del clúster: nombres, cuotas y permisos separados."}, "liveProject": {"systemName": "status-board-devops", "chapterTitle": "Hito 07 · Kubernetes", "summary": "Evolución del sistema `status-board-devops` en el capítulo 07: Orquestar réplicas Ready y Service en Kubernetes.", "defaultRepoName": "status-board-devops", "chapterId": "07-kubernetes", "labId": "orchestration", "milestones": [{"id": "m-07-main", "label": "Orquestar réplicas Ready y Service en Kubernetes", "source": "lab:07-kubernetes", "artifact": "deployment.yaml + service.yaml"}], "roadmapEvolution": [{"chapter": "01–03", "title": "Git, Código, Linux", "state": "done", "output": "Repo + Scripts + SO"}, {"chapter": "04–06", "title": "Red, Proxy, Docker", "state": "done", "output": "TLS + Nginx + Contenedor"}, {"chapter": "07–09", "title": "K8s, IaC, CI/CD", "state": "active", "output": "Clúster + Terraform + Pipeline"}, {"chapter": "10–13", "title": "Obs, Cloud, Sec", "state": "upcoming", "output": "Telemetría + VPC + DevSecOps"}]}, "lessons": [{"id": "07-modelo-mental", "title": "Modelo mental y analogía 3D", "duration": "3 min", "summary": "Dejar de cuidar contenedores a mano. Kubernetes (o similar) declara el estado deseado y el clúster se esfuerza por cumplirlo.", "stage": {"kind": "visual-analogy", "title": "Analogía 3D: El Director de Orquesta", "subtitle": "Cómo un estado deseado en YAML mantiene vivos tus Pods sin intervención manual.", "steps": [{"id": "pod", "label": "1. El Músico (Pod)", "actionLabel": "Encapsular contenedor en Pod", "zone": "mesa", "analogyText": "Un Pod envuelve uno o más contenedores con red compartida. Si muere, nadie llora: nace otro.", "gitTerm": "Pod (`kubectl get pods`)"}, {"id": "deploy", "label": "2. Partitura (Deployment)", "actionLabel": "Declarar 3 réplicas y sondas", "zone": "bandeja", "analogyText": "Tú declaras «quiero 3 músicos siempre listos» con pruebas médicas (probes) antes de darles tráfico.", "gitTerm": "Deployment + ReadinessProbe"}, {"id": "svc", "label": "3. Ventanilla fija (Service)", "actionLabel": "Enrutar por selector de labels", "zone": "boveda", "analogyText": "Aunque los Pods cambien de IP al reiniciar, el Service ofrece un nombre estable.", "gitTerm": "Service (`selector` → `targetPort`)"}, {"id": "rollout", "label": "4. Cambio sin corte (Rollout)", "actionLabel": "Actualizar versión gradualmente", "zone": "rama", "analogyText": "Reemplazas músicos uno por uno: si el nuevo desafina, detienes el cambio antes de romper la obra.", "gitTerm": "`kubectl rollout status`"}]}, "standard": {"blocks": [{"type": "p", "text": "Un contenedor es un proceso. Diez contenedores son un sistema. Cuando hay que reiniciar, escalar, sanar y exponer servicios, aparece el orquestador."}, {"type": "callout", "title": "Antes de memorizar comandos", "text": "Interactúa con los 4 pasos de la analogía a la derecha para construir el mapa mental sin jerga innecesaria."}, {"type": "ul", "items": ["**Estado deseado**: Tú no 'arrancas' tanto como 'declaras'. El clúster reconcilia.", "**kubectl**: El CLI. Habla con el API server. Casi todo es un objeto YAML.", "**Namespace**: No es un firewall mágico, pero organiza y aplica cuotas y RBAC.", "**Rollout**: Un Deployment cambia pods poco a poco. Un crashloop es información, no un misterio."]}]}, "hacker": {"blocks": [{"type": "p", "text": "Un contenedor es un proceso. Diez contenedores son un sistema. Cuando hay que reiniciar, escalar, sanar y exponer servicios, aparece el orquestador."}, {"type": "callout", "title": "Criterios de ingeniería (Rúbrica)", "text": "Correctitud: El YAML aplica en un clúster limpio. · Diseño: Probes, recursos (CPU/RAM) y nombres con sentido. · Estilo: Sin kubectl apply de objetos sueltos sin etiqueta ni namespace."}]}, "checkpoint": {"kind": "single-choice", "prompt": "La orquestación automatiza:", "options": ["Solo el diseño gráfico", "Despliegue, gestión, escala y red de contenedores", "Únicamente DNS público", "La escritura de Python"], "answer": 1, "explain": "Esa es la definición del temario."}}, {"id": "07-arquitectura", "title": "Arquitectura interactiva y fallos en cadena", "duration": "4 min", "summary": "Explora cada componente del sistema y simula qué pasa cuando un nodo falla.", "stage": {"kind": "arch-diagram", "title": "Bucle de reconciliación de Kubernetes", "subtitle": "Inspecciona cómo el API Server, Deployment, Pods y Service cooperan para auto-sanar el clúster.", "nodes": [{"id": "api", "label": "API Server", "sublabel": "YAML declarativo", "x": 85, "y": 95, "command": "kubectl apply -f", "normal": "Valida manifiestos YAML y guarda el estado deseado en etcd.", "failureTitle": "YAML mal indentado o sin recursos", "failure": "El clúster rechaza el manifiesto o ubica pods sin límites de memoria.", "cascade": ["deploy", "pods"]}, {"id": "deploy", "label": "Deployment", "sublabel": "Replicas & Probes", "x": 255, "y": 95, "command": "kubectl rollout status", "normal": "Orquesta ReplicaSets, actualizaciones progresivas y rollbacks seguros.", "failureTitle": "Memory limit muy bajo (OOMKilled)", "failure": "El kernel mata el contenedor en bucle (`CrashLoopBackOff`).", "cascade": ["pods", "service"]}, {"id": "pods", "label": "Pods", "sublabel": "Running / Ready", "x": 425, "y": 95, "command": "kubectl get pods", "normal": "Ejecutan la carga de trabajo y reportan salud con `readinessProbe`.", "failureTitle": "Tag de imagen inexistente", "failure": "El Pod queda atrapado en `ImagePullBackOff` y nunca recibe tráfico.", "cascade": ["service"]}, {"id": "service", "label": "Service", "sublabel": "Selector + Puerto", "x": 585, "y": 95, "command": "kubectl get services", "normal": "Balancea peticiones solo hacia Pods que pasaron `readinessProbe`.", "failureTitle": "Selector no coincide con labels del Pod", "failure": "El Service no tiene endpoints y todo tráfico responde error de conexión.", "cascade": []}], "edges": [["api", "deploy"], ["deploy", "pods"], ["pods", "service"]]}, "standard": {"blocks": [{"type": "p", "text": "Haz clic sobre cada nodo del diagrama para entender su función normal y activa «Simular fallo aquí» para observar el impacto en cascada."}, {"type": "ul", "items": ["Instala kubectl y un clúster local (kind/k3d/minikube).", "Despliega nginx y expónlo.", "Escala a 3 réplicas y observa los pods.", "Aplica un cambio de imagen y sigue el rollout."]}]}, "hacker": {"blocks": [{"type": "p", "text": "Analiza los puntos únicos de fallo y la propagación entre capas antes de entrar al simulador 3D."}, {"type": "ul", "items": ["**Helm o Kustomize**: Parametriza el manifiesto. Un valor cambia el tag de imagen.", "**RBAC mínimo**: Una ServiceAccount que solo puede leer pods. Demuéstralo."]}]}, "checkpoint": {"kind": "block-builder", "prompt": "Ordena la secuencia correcta para desplegar y verificar una actualización en Kubernetes:", "blocks": [{"id": "b1", "code": "Definir requests/limits y readinessProbe en deployment.yaml"}, {"id": "b2", "code": "kubectl apply -f deployment.yaml"}, {"id": "b3", "code": "kubectl get pods (verificar Running / Ready)"}, {"id": "b4", "code": "kubectl rollout status deployment/api"}], "distractors": [{"id": "d1", "code": "Ejecutar kubectl run ad-hoc sin YAML versionado"}], "expectedOrder": ["b1", "b2", "b3", "b4"], "explain": "Manifiesto declarativo con recursos y sondas → apply → comprobar pods → verificar rollout."}}, {"id": "07-mision-3d", "title": "Misión 3D en vivo: Kubernetes", "duration": "5 min", "summary": "Opera la consola real conectada a la escena 3D WebGL del capítulo y supera las 3 misiones.", "stage": {"kind": "mission-3d", "labId": "orchestration", "sceneKind": "orchestration", "title": "Escenario 3D · Kubernetes", "subtitle": "Ejecuta comandos reales en el simulador; la escena 3D reacciona en vivo a cada cambio de estado.", "quickCommands": ["kubectl get deployments", "kubectl get pods", "kubectl apply -f deployment.yaml", "kubectl rollout status deployment/api"], "editorPreset": {"type": "manifest", "path": "deployment.yaml", "label": "deployment.yaml", "template": "apiVersion: apps/v1\nkind: Deployment\nmetadata:\n  name: api\nspec:\n  replicas: 2\n  selector:\n    matchLabels:\n      app: api\n  template:\n    metadata:\n      labels:\n        app: api\n    spec:\n      containers:\n        - name: api\n          image: api:1.0\n          resources:\n            requests:\n              memory: 128Mi\n            limits:\n              memory: 256Mi\n          readinessProbe:\n            httpGet:\n              path: /health\n              port: 3000\n"}}, "standard": {"blocks": [{"type": "p", "text": "La escena 3D de la derecha refleja en tiempo real el estado del sistema. Usa la terminal con autocompletado (`Tab`) o los chips de comando rápido para completar las 3 misiones."}, {"type": "callout", "title": "Problem set recomendado", "text": "Declarar · Sanar · Namespace · Sonda"}]}, "hacker": {"blocks": [{"type": "p", "text": "Modo Hacker activo: las pistas y los atajos de comando están ocultos. Resuelve las 3 misiones dentro del **SLA simulado de 5:00**."}, {"type": "callout", "title": "Exigencia de calidad", "text": "El YAML aplica en un clúster limpio. Probes, recursos (CPU/RAM) y nombres con sentido."}]}, "checkpoint": {"kind": "single-choice", "prompt": "Kubernetes te pide, sobre todo:", "options": ["Hacer clic en 40 pantallas cada viernes", "Administrar el clúster y desplegar aplicaciones en él", "Reemplazar Linux", "Evitar YAML"], "answer": 1, "explain": "Aprender a operar y a desplegar."}}, {"id": "07-proyecto-vivo", "title": "Proyecto Integrador Vivo + Consolidación", "duration": "4 min", "summary": "Conecta este capítulo con la evolución del sistema vivo `status-board-devops`.", "stage": {"kind": "live-project", "title": "Proyecto Integrador Vivo · Hito 07", "subtitle": "Tu sistema continúa creciendo capítulo a capítulo sobre la base construida anteriormente."}, "standard": {"blocks": [{"type": "p", "text": "Al completar las misiones de **Kubernetes**, tu sistema `status-board-devops` suma el artefacto: `deployment.yaml + service.yaml`."}, {"type": "ul", "items": ["**Declarar**: Escribe un Deployment + Service en YAML. Nada de comandos imperativos en la entrega final.", "**Sanar**: Rompe la imagen a propósito y documenta los eventos del pod.", "**Namespace**: Crea un namespace dev y despliega ahí. kubectl -n dev get all.", "**Sonda**: Añade liveness o readiness y explica la diferencia en una frase cada una."]}]}, "hacker": {"blocks": [{"type": "p", "text": "Verifica que tu hito `deployment.yaml + service.yaml` cumple los criterios de producción sin deuda técnica."}, {"type": "ul", "items": ["**Helm o Kustomize**: Parametriza el manifiesto. Un valor cambia el tag de imagen.", "**RBAC mínimo**: Una ServiceAccount que solo puede leer pods. Demuéstralo."]}]}, "checkpoint": {"kind": "single-choice", "prompt": "Un namespace sirve para:", "options": ["Cifrar discos", "Aislar lógicamente objetos dentro del clúster", "Comprar dominios", "Hacer merge"], "answer": 1, "explain": "Multitenancy ligera y orden."}}], "feynman": "Compara un orquestador con un director de escena: tú escribes el libreto (YAML); el director se asegura de que siempre haya tres actores en el escenario.", "flash": [["¿Qué automatiza un orquestador de contenedores?", "Despliegue, reinicio, escala y red. Tú declaras el estado deseado; el clúster se esfuerza por cumplirlo."], ["¿Cuál es el orquestador dominante?", "Kubernetes."], ["¿Cuál es la unidad mínima de Kubernetes?", "El Pod: uno o más contenedores que comparten red y almacenamiento."], ["¿Cuál es la CLI de Kubernetes?", "kubectl. Con ella aplicas YAML, miras pods y lees logs."], ["¿Qué es un namespace en Kubernetes?", "Una partición lógica del clúster: nombres, cuotas y permisos separados."]], "resources": [["Kubernetes in 4 hours (video)", "https://www.youtube.com/watch?v=s_o8dwzRIu4", "Video"], ["How Kubernetes came to be", "https://thenewstack.io/primer-how-kubernetes-came-to-be-what-it-is-and-why-you-should-care/", "Artículo"], ["KodeKloud Kubernetes path", "https://kodekloud.com/learning-path-kubernetes/", "Curso"]]}</script>
+<script type="module">
+  import { initChapterWorkspace } from "./assets/components/chapter-workspace.mjs";
+  const root = document.querySelector("[data-chapter-workspace]");
+  if (root) initChapterWorkspace(root);
+</script>
 </main>
   
   <footer class="site-footer">

@@ -11,10 +11,12 @@ import zlib
 from pathlib import Path
 
 from content import BOOKS, COURSE, DRILLS, PEDAGOGY, TOOLS, WEEKS
+from schema import load_chapters_dir
 
 ROOT = Path(__file__).resolve().parent
 OUT = ROOT.parent / "docs"
 STATIC = ROOT / "static"
+CHAPTER_DATA = load_chapters_dir(ROOT / "chapters")
 
 LABS = {
     "01": ("git", "Grafo de commits", "Reconstruye el historial con comandos Git y deja la rama principal con la corrección integrada."),
@@ -494,41 +496,59 @@ def week_cards() -> str:
 
 def home() -> str:
     return f"""
-<section class="cover">
-  <div class="wrap cover-wrap">
-    <article class="cover-book">
-      <span class="cover-spine" aria-hidden="true"></span>
-      <p class="kicker">Vol. I · {e(COURSE['year'])}</p>
-      <p class="cover-vol">Doce capítulos y un bonus</p>
-      <h1>{e(COURSE['tagline'])}</h1>
-      <p class="lede">{e(COURSE['lede'])}</p>
-      <div class="actions">
-        <a class="btn" href="semana-01.html">Abrir el capítulo 1</a>
-        <a class="btn btn-ghost" href="temario.html">Leer el índice</a>
-      </div>
-      <p class="cover-meta">{e(COURSE['authors'])}</p>
-    </article>
-    <div class="cover-side">
-      <div class="stats">
-        <div class="stat"><b>12+1</b><span>capítulos</span></div>
-        <div class="stat"><b>Estándar / Hacker</b><span>dos vías, un temario</span></div>
-        <div class="stat"><b data-total-progress>0%</b><span>tu progreso en este navegador</span></div>
-      </div>
-      <p class="muted" style="margin:22px 0 10px">Antes de entrar, como en CS50: elige comodidad. Ajusta pistas, telemetría y criterios de optimización en los laboratorios.</p>
-      <div class="comfort">
-        <button type="button" data-comfort="standard"><strong>Menos cómodo</strong><br/><span class="tiny">Vía estándar. Pasos guiados, un concepto a la vez.</span></button>
-        <button type="button" data-comfort="hacker"><strong>Más cómodo</strong><br/><span class="tiny">Vía hacker. Más filo, menos andamio.</span></button>
-      </div>
+<section class="campus-section">
+  <div class="campus-intro-bar">
+    <div>
+      <p class="kicker">Vol. I · {e(COURSE['year'])} · Videojuego Interactivo 3D</p>
+      <h1>{e(COURSE['tagline'])} · Campus 3D</h1>
+      <p class="campus-intro-lede">Explora el centro de datos 3D con el dron Bit, resuelve incidentes reales en las 13 estaciones y haz crecer tu sistema vivo.</p>
+    </div>
+    <div class="actions">
+      <a class="btn" href="semana-01.html">Entrar a Misión 01</a>
+      <a class="btn btn-ghost" href="temario.html">Índice completo</a>
     </div>
   </div>
+  <div id="campus-3d-root"></div>
 </section>
 <section class="section">
   <div class="wrap">
-    <h2>El mapa del oficio</h2>
-    <p class="muted">El mismo orden del roadmap original. Cada placa abre la semana completa. Pulsa <strong>Buscar temario</strong> o <kbd>/</kbd> para el índice.</p>
+    <div class="stats" style="margin-top:0; margin-bottom:28px;">
+      <div class="stat"><b>12+1</b><span>estaciones 3D jugables</span></div>
+      <div class="stat"><b>Estándar / Hacker</b><span>dos vías en vivo</span></div>
+      <div class="stat"><b data-total-progress>0%</b><span>progreso global guardado</span></div>
+    </div>
+    <h2>Mapa rápido de estaciones</h2>
+    <p class="muted">Haz clic en una estación del mundo 3D o entra directo desde cualquier placa. Pulsa <kbd>/</kbd> para buscar en el temario.</p>
     {week_cards()}
   </div>
 </section>
+<script type="module">
+  import {{ mountCampus3D }} from "./assets/game/campus-3d.mjs";
+  const STORE_KEY = "devops-roadmap-2026";
+  const readStore = () => {{
+    try {{
+      return JSON.parse(localStorage.getItem(STORE_KEY) || "{{}}");
+    }} catch {{
+      return {{}};
+    }}
+  }};
+  const root = document.getElementById("campus-3d-root");
+  if (root) {{
+    const campus = mountCampus3D(root, {{
+      getStore: readStore,
+      onToggleMode(nextMode) {{
+        const data = readStore();
+        data.comfort = nextMode;
+        data.version = 3;
+        localStorage.setItem(STORE_KEY, JSON.stringify(data));
+        window.dispatchEvent(new Event("progress-change"));
+        campus.refresh();
+      }},
+    }});
+    window.addEventListener("progress-change", () => campus.refresh());
+    window.addEventListener("storage", () => campus.refresh());
+  }}
+</script>
 """
 
 
@@ -1034,15 +1054,147 @@ def write_pwa() -> None:
     write(OUT / "service-worker.js", worker)
 
 
+def format_inline(text: str) -> str:
+    import re
+    parts = re.split(r"(`[^`]+`)", text)
+    return "".join(f"<code>{e(p[1:-1])}</code>" if p.startswith("`") and p.endswith("`") else e(p) for p in parts)
+
+
+def interactive_week_page(ch: dict) -> str:
+    skills = "".join(f'<span class="chip">{e(s)}</span>' for s in ch["skills"])
+    cards_json = e(json.dumps([{"q": q, "a": a} for q, a in ch["flash"]], ensure_ascii=False))
+    res = "".join(
+        f'<a href="{e(u)}" rel="noopener" target="_blank">{e(t)}<small>{e(k)}</small></a>'
+        for t, u, k in ch["resources"]
+    )
+    rub = ch["rubric"]
+    chapter_json = json.dumps(ch, ensure_ascii=False).replace("</", "<\\/")
+    prev_n = ch["num"] - 1
+    next_n = ch["num"] + 1
+    prev = f'<a class="btn btn-ghost" href="semana-{prev_n:02d}.html">Capítulo anterior</a>' if prev_n >= 1 else '<a class="btn btn-ghost" href="temario.html">Índice</a>'
+    nxt = f'<a class="btn" href="semana-{next_n:02d}.html">Capítulo {next_n} →</a>' if next_n <= 13 else '<a class="btn" href="proyecto.html">Proyecto final</a>'
+
+    return f"""
+<div class="workspace-wrap" data-chapter-workspace data-week="{e(ch['id'])}">
+  <section class="ws-hero">
+    <div class="ws-hero-top">
+      <div>
+        <p class="kicker">Capítulo {ch['num']:02d} · {e(ch['hours'])} · Aprender haciendo</p>
+        <h1>{e(ch['title'])}</h1>
+        <p class="ws-hero-lede">{e(ch['goal'])}</p>
+      </div>
+      <div class="ws-hero-top-actions">
+        <div class="ws-xp-row">
+          <span class="ws-xp-badge" data-ws-xp>Nv.1 · 0 XP</span>
+          <a class="btn btn-ghost ws-campus-link" href="index.html">← Campus 3D</a>
+        </div>
+        <div class="ws-route-switch-box">
+          <div class="ws-route-switch" role="group" aria-label="Selector de ruta de aprendizaje">
+            <button type="button" class="ws-route-btn is-on" data-route-opt="standard" aria-pressed="true">Estándar</button>
+            <button type="button" class="ws-route-btn" data-route-opt="hacker" aria-pressed="false">Hacker</button>
+          </div>
+          <span class="ws-route-badge" data-ws-route-badge>Ruta Estándar · guías y glosario</span>
+        </div>
+      </div>
+    </div>
+    <div class="ws-hero-meta">
+      <div class="ws-hero-chips">{skills}</div>
+      <div class="ws-progress-meta">
+        <div class="bar"><i data-ws-bar></i></div>
+        <span class="tiny" data-ws-pct>0% completado</span>
+      </div>
+    </div>
+  </section>
+
+  <nav class="ws-stepper" data-ws-stepper aria-label="Micro-lecciones del capítulo"></nav>
+
+  <div class="ws-mobile-tabs" role="tablist" aria-label="Vista móvil">
+    <button type="button" role="tab" class="ws-mobile-tab is-on" data-ws-mobile-tab="guide" aria-selected="true">Guía</button>
+    <button type="button" role="tab" class="ws-mobile-tab" data-ws-mobile-tab="lab" aria-selected="false">Laboratorio</button>
+    <button type="button" role="tab" class="ws-mobile-tab" data-ws-mobile-tab="project" aria-selected="false">Proyecto Vivo</button>
+  </div>
+
+  <div class="ws-split">
+    <div class="ws-guide-col" data-ws-col="guide" data-mobile-active="true">
+      <article class="ws-guide-card" data-ws-lesson-pane aria-live="polite"></article>
+    </div>
+    <aside class="ws-stage-col" data-ws-col="stage" data-mobile-active="false" aria-label="Espacio de práctica interactiva">
+      <div class="ws-stage-switcher" role="tablist" aria-label="Panel derecho">
+        <button type="button" role="tab" class="tab is-on" data-ws-right-tab="stage" aria-selected="true">Laboratorio del paso</button>
+        <button type="button" role="tab" class="tab" data-ws-right-tab="project" aria-selected="false">Proyecto Vivo</button>
+      </div>
+      <div data-ws-stage-host></div>
+    </aside>
+  </div>
+
+  <section class="ws-consolidation" aria-label="Consolidación y repaso">
+    <article class="ws-consolidation-card" id="feynman">
+      <p class="n">Rúbrica · {e(rub['design'])}</p>
+      <h2>Cerrar y enseñar</h2>
+      <p class="muted">{format_inline(ch['feynman'])}</p>
+      <div class="feynman"><textarea data-feynman placeholder="Explícalo con tus palabras sin mirar arriba."></textarea></div>
+    </article>
+
+    <article class="ws-consolidation-card" id="tarjetas">
+      <p class="n">Leitner</p>
+      <h2>Tarjetas espaciadas</h2>
+      <p class="muted">Toca la carta para voltearla y reforzar memoria activa.</p>
+      <div class="flash" data-flash data-cards="{cards_json}">
+        <div class="flash-inner">
+          <div class="flash-face flash-front">
+            <p data-q></p>
+            <p class="hint">Toca para voltear · <span data-box></span></p>
+          </div>
+          <div class="flash-face flash-back">
+            <p data-a></p>
+          </div>
+        </div>
+      </div>
+      <div class="rate">
+        <button class="btn btn-ghost" type="button" data-rate="again">Otra vez</button>
+        <button class="btn" type="button" data-rate="ok">La sé</button>
+      </div>
+    </article>
+
+    <article class="ws-consolidation-card" id="recursos">
+      <p class="n">Profundizar</p>
+      <h2>Recursos del capítulo</h2>
+      <div class="resources">{res}</div>
+    </article>
+  </section>
+
+  <div class="week-nav">{prev}{nxt}</div>
+</div>
+<script type="application/json" id="chapter-data">{chapter_json}</script>
+<script type="module">
+  import {{ initChapterWorkspace }} from "./assets/components/chapter-workspace.mjs";
+  const root = document.querySelector("[data-chapter-workspace]");
+  if (root) initChapterWorkspace(root);
+</script>
+"""
+
+
 def main() -> None:
-    if OUT.exists():
-        shutil.rmtree(OUT)
+    OUT.mkdir(parents=True, exist_ok=True)
+    for child in list(OUT.iterdir()):
+        if child.is_dir():
+            shutil.rmtree(child)
+        else:
+            child.unlink()
     assets = OUT / "assets"
     assets.mkdir(parents=True)
     shutil.copyfile(STATIC / "app.css", assets / "app.css")
     shutil.copyfile(STATIC / "app.js", assets / "app.js")
     if (STATIC / "labs").is_dir():
         shutil.copytree(STATIC / "labs", assets / "labs")
+    if (STATIC / "components").is_dir():
+        shutil.copytree(STATIC / "components", assets / "components")
+    if (STATIC / "styles").is_dir():
+        shutil.copytree(STATIC / "styles", assets / "styles")
+    if (STATIC / "game").is_dir():
+        shutil.copytree(STATIC / "game", assets / "game")
+    if (STATIC / "vendor").is_dir():
+        shutil.copytree(STATIC / "vendor", assets / "vendor")
     write(assets / "favicon.svg", favicon())
     og_candidates = [STATIC / "og.jpg", Path("/workspace/public/og.jpg")]
     for og in og_candidates:
@@ -1050,14 +1202,37 @@ def main() -> None:
             shutil.copyfile(og, assets / "og.jpg")
             break
     write(OUT / ".nojekyll", "")
-    write(OUT / "index.html", layout(COURSE["title"], "inicio", home(), body_class="is-cover"))
+    write(
+        OUT / "index.html",
+        layout(
+            COURSE["title"],
+            "inicio",
+            home(),
+            extra_head='<link rel="stylesheet" href="assets/styles/workspace.css"/><link rel="stylesheet" href="assets/styles/game3d.css"/>',
+            body_class="is-cover is-campus",
+        ),
+    )
     write(OUT / "temario.html", layout("Índice", "temario", temario(), body_class="is-front"))
     write(OUT / "metodo.html", layout("Prólogo", "metodo", metodo(), body_class="is-front"))
     write(OUT / "repaso.html", layout("Repaso", "repaso", repaso(), body_class="is-front"))
     write(OUT / "proyecto.html", layout("Proyecto final", "proyecto", proyecto(), body_class="is-front"))
     for w in WEEKS:
-        title = f"Semana {w['num']}: {w['title']}" if w["num"] != 13 else w["title"]
-        write(OUT / f"semana-{w['id']}.html", layout(title, "temario", week_page(w), body_class="is-read"))
+        if w["id"] in CHAPTER_DATA:
+            ch = CHAPTER_DATA[w["id"]]
+            title = f"Capítulo {ch['num']}: {ch['shortTitle']}"
+            write(
+                OUT / f"semana-{w['id']}.html",
+                layout(
+                    title,
+                    "temario",
+                    interactive_week_page(ch),
+                    extra_head='<link rel="stylesheet" href="assets/styles/workspace.css"/><link rel="stylesheet" href="assets/styles/game3d.css"/>',
+                    body_class="is-read is-workspace",
+                ),
+            )
+        else:
+            title = f"Semana {w['num']}: {w['title']}" if w["num"] != 13 else w["title"]
+            write(OUT / f"semana-{w['id']}.html", layout(title, "temario", week_page(w), body_class="is-read"))
     write_pwa()
     print(f"Wrote {len(list(OUT.rglob('*')))} paths to {OUT}")
 

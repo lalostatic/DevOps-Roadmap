@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
-  <title>Semana 8: Infraestructura como código · DevOps Roadmap</title>
+  <title>Capítulo 8: Infraestructura como Código · DevOps Roadmap</title>
   <meta name="description" content="Un curso para aprender a construir, publicar y operar software con criterio. Piso bajo, techo alto: se puede empezar sin experiencia y terminar pensando como ingeniera o ingeniero de plataformas."/>
   <meta name="theme-color" content="#f6f7f9"/>
   <script>
@@ -20,7 +20,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes"/>
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
   <meta name="apple-mobile-web-app-title" content="DevOps Roadmap"/>
-  <meta property="og:title" content="Semana 8: Infraestructura como código · DevOps Roadmap"/>
+  <meta property="og:title" content="Capítulo 8: Infraestructura como Código · DevOps Roadmap"/>
   <meta property="og:description" content="Un curso para aprender a construir, publicar y operar software con criterio. Piso bajo, techo alto: se puede empezar sin experiencia y terminar pensando como ingeniera o ingeniero de plataformas."/>
   <meta property="og:type" content="website"/>
   <meta property="og:image" content="assets/og.jpg"/>
@@ -32,9 +32,9 @@
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500&family=IBM+Plex+Mono:wght@400&family=Source+Sans+3:wght@400;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'"/>
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500&family=IBM+Plex+Mono:wght@400&family=Source+Sans+3:wght@400;600;700&display=swap"/></noscript>
   <link rel="stylesheet" href="assets/app.css?v=8"/>
-  
+  <link rel="stylesheet" href="assets/styles/workspace.css"/><link rel="stylesheet" href="assets/styles/game3d.css"/>
 </head>
-<body class="is-read">
+<body class="is-read is-workspace">
   <a class="skip" href="#contenido">Saltar al contenido</a>
   <header class="site-header">
     <div class="wrap">
@@ -776,184 +776,70 @@
 </div>
 
   <main id="contenido">
-<div class="read-progress" aria-hidden="true"><i data-read-bar></i></div>
-<div class="wrap week-layout" data-week="08" data-tasks="6">
-  <aside class="toc">
-    <p class="n">En esta semana</p>
-    <a href="#resumen">Resumen</a>
-    <a href="#conferencia">Conferencia</a>
-    <a class="toc-sub" href="#dos-oficios-que-se-confunden">Dos oficios que se confunden</a><a class="toc-sub" href="#service-mesh-en-una-idea">Service mesh, en una idea</a>
-    <a href="#cortos">Cortos</a>
-    <a href="#recorrido">Recorrido</a>
-    <a href="#pset">Problem set</a>
-    <a href="#laboratorio">Laboratorio</a>
-    <a href="#refuerzo">Refuerzo</a>
-    <a href="#quiz">Recuerdo</a>
-    <a href="#feynman">Feynman</a>
-    <a href="#tarjetas">Tarjetas</a>
-    <a href="#recursos">Recursos</a>
-    <p class="n toc-k">Curso</p>
-    <a href="semana-01.html">01 Git</a><a href="semana-02.html">02 Un lenguaje de programación</a><a href="semana-03.html">03 Linux y scripting</a><a href="semana-04.html">04 Redes y seguridad</a><a href="semana-05.html">05 Administración de servidores</a><a href="semana-06.html">06 Contenedores</a><a href="semana-07.html">07 Orquestación de contenedores</a><a href="semana-08.html" class="is-active">08 Infraestructura como código</a><a href="semana-09.html">09 CI/CD</a><a href="semana-10.html">10 Monitoreo y observabilidad</a><a href="semana-11.html">11 Un proveedor cloud</a><a href="semana-12.html">12 Prácticas de ingeniería de software</a><a href="semana-13.html">B Bonus: DevSecOps</a>
-  </aside>
-  <article class="sheet">
-    <section class="page-head" id="resumen">
-      <p class="kicker">Semana 8 · 10–16 h</p>
-      <h1>Infraestructura como código</h1>
-      <p class="lede">Crear y destruir entornos con un comando, no con una checklist de la wiki.</p>
-      <div class="chip-row"><span class="chip">Aprovisionamiento</span><span class="chip">Gestión de configuración</span><span class="chip">Service mesh</span></div>
-      <div class="progress-box">
-        <span class="tiny" data-week-pct>0% completado</span>
+<div class="workspace-wrap" data-chapter-workspace data-week="08">
+  <section class="ws-hero">
+    <div class="ws-hero-top">
+      <div>
+        <p class="kicker">Capítulo 08 · 10–16 h · Aprender haciendo</p>
+        <h1>Infraestructura como código</h1>
+        <p class="ws-hero-lede">Crear y destruir entornos con un comando, no con una checklist de la wiki.</p>
       </div>
-      <div class="bar"><i data-week-bar></i></div>
-      <p class="why">IaC (YAML, JSON, HCL) convierte el centro de datos en un repositorio. Acelera y reduce el riesgo: el entorno &#x27;dorado&#x27; se puede volver a nacer mañana.</p>
-      <p class="session-note">Leer, practicar, volver a leer. Tu progreso se guarda localmente en este navegador; no hay cuentas ni servidor.</p>
-    </section>
-
-    <section id="conferencia">
-      <h2>Conferencia</h2>
-      <label class="tiny"><input type="checkbox" data-mark="lecture"/> Marcar conferencia como leída</label>
-      <div class="lecture"><h2 id="dos-oficios-que-se-confunden">Dos oficios que se confunden</h2><p>Aprovisionar es crear la materia: redes, VMs, buckets, clústeres. Terraform, Pulumi, CloudFormation, Bicep viven aquí. Configurar es dejar esa materia en el estado deseado: paquetes, usuarios, plantillas. Ansible, Chef, Puppet, y a veces cloud-init.</p><p>Terraform es hoy el aprovisionador más portable entre nubes. El estado (state) es sagrado: describe qué existe de verdad. Sin backend remoto y locking, dos personas se pisan.</p><div class="callout"><strong>El entorno como oro</strong><span>Si tardas una semana en recrear staging, no tienes IaC: tienes arqueología. El estándar es nacer un ambiente bajo demanda.</span></div><aside class="drill" data-drill="dos-oficios-que-se-confunden">
-      <p class="n">Practica ahora</p>
-      <h3>Dos oficios que se confunden</h3>
-      <p>¿Qué hace Terraform que Ansible no hace (y al revés), en una frase cada uno?</p>
-      <textarea data-drill-note rows="4" placeholder="Escribe aquí. Se guarda en este navegador."></textarea>
-      <p class="drill-actions"><button type="button" class="btn btn-ghost" data-hint-open aria-expanded="false">Me atoré</button></p>
-      <div class="hint-body" hidden>
-        <p class="n">Pista</p>
-        <p>Terraform crea/destruye la nube (provisioning). Ansible configura lo que ya existe (configuration management). Se pueden usar juntos.</p>
-      </div>
-    </aside><h2 id="service-mesh-en-una-idea">Service mesh, en una idea</h2><p>Cuando hay muchos servicios, el malla (Istio, Linkerd, Consul) mueve mTLS, reintentos y observabilidad al lado de cada pod. No lo necesitas el primer día. Sí debes saber que existe y qué problema ataca.</p><pre class="codeblock"><span class="code-lang">hcl</span><code>resource &quot;local_file&quot; &quot;bitacora&quot; {
-  filename = &quot;${path.module}/hola.txt&quot;
-  content  = &quot;Infraestructura como código\n&quot;
-}</code></pre><aside class="drill" data-drill="service-mesh-en-una-idea">
-      <p class="n">Practica ahora</p>
-      <h3>Service mesh, en una idea</h3>
-      <p>¿Qué problema de mTLS/tráfico resolvería un mesh que no quieres meter en cada app?</p>
-      <textarea data-drill-note rows="4" placeholder="Escribe aquí. Se guarda en este navegador."></textarea>
-      <p class="drill-actions"><button type="button" class="btn btn-ghost" data-hint-open aria-expanded="false">Me atoré</button></p>
-      <div class="hint-body" hidden>
-        <p class="n">Pista</p>
-        <p>Certificados entre servicios, reintentos, observabilidad. El sidecar habla; tu código sigue siendo HTTP.</p>
-      </div>
-    </aside></div>
-    </section>
-
-    <section id="cortos">
-      <h2>Cortos</h2>
-      <p class="muted">Un concepto por tarjeta. Léelos en voz alta si puedes.</p>
-      <label class="tiny"><input type="checkbox" data-mark="shorts"/> Ya repasé los cortos</label>
-      <div class="shorts"><article class="short"><h3>Declarativo</h3><p>Dices el qué, no el cómo. El motor calcula el diff.</p></article><article class="short"><h3>Estado</h3><p>El archivo de state es el mapa. Cuídalo como una base de datos.</p></article><article class="short"><h3>Módulos</h3><p>No copies 400 líneas. Empaqueta patrones reutilizables.</p></article><article class="short"><h3>Drift</h3><p>Alguien cambió algo a mano en la consola. El próximo plan lo va a pelear.</p></article></div>
-      <aside class="drill" data-drill="shorts">
-      <p class="n">Practica ahora</p>
-      <h3>Después de los cortos</h3>
-      <p>plan vs apply, como si firmaras un contrato.</p>
-      <textarea data-drill-note rows="4" placeholder="Escribe aquí. Se guarda en este navegador."></textarea>
-      <p class="drill-actions"><button type="button" class="btn btn-ghost" data-hint-open aria-expanded="false">Me atoré</button></p>
-      <div class="hint-body" hidden>
-        <p class="n">Pista</p>
-        <p>plan = lees el contrato. apply = firmas. Nunca firmes sin leer. terraform plan -out y luego apply ese archivo.</p>
-      </div>
-    </aside>
-    </section>
-
-    <section id="recorrido">
-      <h2>Recorrido</h2>
-      <p class="muted">Como el walkthrough de CS50: solo para arrancar, no para sustituir el problem set.</p>
-      <ol><li>Instala Terraform.</li><li>Haz un laboratorio local (local_file o Docker provider) para entender init/plan/apply/destroy.</li><li>Lee un plan antes de aplicar. Siempre.</li><li>Destruye todo. El teardown es parte del oficio.</li></ol>
-      <aside class="drill" data-drill="walk">
-      <p class="n">Practica ahora</p>
-      <h3>Después del recorrido</h3>
-      <p>Escribe el recurso más pequeño que te atreverías a crear y cómo lo destruirías.</p>
-      <textarea data-drill-note rows="4" placeholder="Escribe aquí. Se guarda en este navegador."></textarea>
-      <p class="drill-actions"><button type="button" class="btn btn-ghost" data-hint-open aria-expanded="false">Me atoré</button></p>
-      <div class="hint-body" hidden>
-        <p class="n">Pista</p>
-        <p>Un local_file o un droplet de 5 dólares. terraform destroy es parte de la demo, no un apéndice.</p>
-      </div>
-    </aside>
-    </section>
-
-    <section id="pset">
-      <h2>Problem set</h2>
-      <p class="muted">Rúbrica: <strong>correctitud</strong> — plan es legible; apply es reproducible. · <strong>diseño</strong> — Módulos y variables; secretos fuera. · <strong>estilo</strong> — Nombres consistentes; state no se sube al git público.</p>
-      <div class="tabs">
-        <button class="tab is-on" type="button" data-tab="std">Estándar</button>
-        <button class="tab" type="button" data-tab="hacker">Hacker</button>
-      </div>
-      <div data-pane="std"><div class="task">
-      <input type="checkbox" data-task="0"/>
-      <div class="task-body"><strong>Plan primero</strong><p>Un módulo mínimo con terraform plan que cree un recurso inofensivo. Adjunta el plan en el README.</p><p class="drill-actions"><button type="button" class="btn btn-ghost" data-hint-open aria-expanded="false">Me atoré</button></p>
-        <div class="hint-body" hidden><p class="n">Pista</p><p>Un .tf mínimo, terraform init, terraform plan. Pega el plan (sin secretos) en el README.</p></div></div>
-    </div><div class="task">
-      <input type="checkbox" data-task="1"/>
-      <div class="task-body"><strong>Idempotente</strong><p>Aplica dos veces. La segunda no debe recrear de más.</p><p class="drill-actions"><button type="button" class="btn btn-ghost" data-hint-open aria-expanded="false">Me atoré</button></p>
-        <div class="hint-body" hidden><p class="n">Pista</p><p>terraform apply dos veces. La segunda: 0 to add, 0 to destroy.</p></div></div>
-    </div><div class="task">
-      <input type="checkbox" data-task="2"/>
-      <div class="task-body"><strong>Variables</strong><p>Ningún valor mágico. variables.tf + terraform.tfvars de ejemplo (sin secretos).</p><p class="drill-actions"><button type="button" class="btn btn-ghost" data-hint-open aria-expanded="false">Me atoré</button></p>
-        <div class="hint-body" hidden><p class="n">Pista</p><p>variable &quot;nombre&quot; {}. tfvars de ejemplo. Cero IPs o passwords en el .tf.</p></div></div>
-    </div><div class="task">
-      <input type="checkbox" data-task="3"/>
-      <div class="task-body"><strong>Destroy</strong><p>Documenta el destroy. Un entorno que no se puede apagar no es IaC, es una mascota.</p><p class="drill-actions"><button type="button" class="btn btn-ghost" data-hint-open aria-expanded="false">Me atoré</button></p>
-        <div class="hint-body" hidden><p class="n">Pista</p><p>terraform destroy y captura la salida. Si da miedo, el diseño es de mascota, no de ganado.</p></div></div>
-    </div></div>
-      <div data-pane="hacker" hidden><div class="task">
-      <input type="checkbox" data-task="4"/>
-      <div class="task-body"><strong>Ansible corto</strong><p>Un playbook que instale Nginx en tu VM y quede reejecutable.</p><p class="drill-actions"><button type="button" class="btn btn-ghost" data-hint-open aria-expanded="false">Me atoré</button></p>
-        <div class="hint-body" hidden><p class="n">Pista</p><p>hosts.ini + playbook.yml con apt: name=nginx state=present. ansible-playbook dos veces.</p></div></div>
-    </div><div class="task">
-      <input type="checkbox" data-task="5"/>
-      <div class="task-body"><strong>Remote state</strong><p>Explica cómo guardar el state en S3/GitLab/Terraform Cloud y por qué el locking importa.</p><p class="drill-actions"><button type="button" class="btn btn-ghost" data-hint-open aria-expanded="false">Me atoré</button></p>
-        <div class="hint-body" hidden><p class="n">Pista</p><p>El state es el mapa del mundo. Si dos personas apply a la vez, se pisan. Locking = un candado en el mapa.</p></div></div>
-    </div></div>
-    </section>
-
-
-    <section id="laboratorio" class="lab-section">
-      <h2>Laboratorio interactivo</h2>
-      <p class="muted">Simulación local en el navegador; no ejecuta comandos en tu sistema ni se conecta a servicios externos.</p>
-      <div class="interactive-lab" data-lab="iac">
-        <div class="lab-launch">
-          <div><p class="n">Reto práctico</p><h3>Plan de infraestructura</h3><p>Detecta drift, revisa el plan y aplica el estado deseado simulado.</p></div>
-          <button type="button" class="btn" data-lab-open>Abrir laboratorio</button>
+      <div class="ws-hero-top-actions">
+        <div class="ws-xp-row">
+          <span class="ws-xp-badge" data-ws-xp>Nv.1 · 0 XP</span>
+          <a class="btn btn-ghost ws-campus-link" href="index.html">← Campus 3D</a>
         </div>
-        <p class="lab-load-status tiny" data-lab-load-status role="status" aria-live="polite"></p>
+        <div class="ws-route-switch-box">
+          <div class="ws-route-switch" role="group" aria-label="Selector de ruta de aprendizaje">
+            <button type="button" class="ws-route-btn is-on" data-route-opt="standard" aria-pressed="true">Estándar</button>
+            <button type="button" class="ws-route-btn" data-route-opt="hacker" aria-pressed="false">Hacker</button>
+          </div>
+          <span class="ws-route-badge" data-ws-route-badge>Ruta Estándar · guías y glosario</span>
+        </div>
       </div>
-    </section>
-
-
-    <section id="refuerzo">
-      <h2>Refuerzo</h2>
-      <p class="muted">Un ejercicio extra, después de haber leído y practicado. Si te atas, abre la pista. No es un examen.</p>
-      <aside class="drill" data-drill="encore">
-      <p class="n">Ejercicio extra</p>
-      <h3>Plan de juguete</h3>
-      <p>Un terraform que cree un archivo local. plan, apply, destroy. Tres capturas en el README.</p>
-      <textarea data-drill-note rows="4" placeholder="Escribe aquí. Se guarda en este navegador."></textarea>
-      <p class="drill-actions"><button type="button" class="btn btn-ghost" data-hint-open aria-expanded="false">Me atoré</button></p>
-      <div class="hint-body" hidden>
-        <p class="n">Pista</p>
-        <p>resource &quot;local_file&quot; &quot;hola&quot; { content = &quot;hola\n&quot; filename = &quot;${path.module}/hola.txt&quot; } terraform init &amp;&amp; plan &amp;&amp; apply.</p>
+    </div>
+    <div class="ws-hero-meta">
+      <div class="ws-hero-chips"><span class="chip">Aprovisionamiento</span><span class="chip">Gestión de configuración</span><span class="chip">Service mesh</span></div>
+      <div class="ws-progress-meta">
+        <div class="bar"><i data-ws-bar></i></div>
+        <span class="tiny" data-ws-pct>0% completado</span>
       </div>
+    </div>
+  </section>
+
+  <nav class="ws-stepper" data-ws-stepper aria-label="Micro-lecciones del capítulo"></nav>
+
+  <div class="ws-mobile-tabs" role="tablist" aria-label="Vista móvil">
+    <button type="button" role="tab" class="ws-mobile-tab is-on" data-ws-mobile-tab="guide" aria-selected="true">Guía</button>
+    <button type="button" role="tab" class="ws-mobile-tab" data-ws-mobile-tab="lab" aria-selected="false">Laboratorio</button>
+    <button type="button" role="tab" class="ws-mobile-tab" data-ws-mobile-tab="project" aria-selected="false">Proyecto Vivo</button>
+  </div>
+
+  <div class="ws-split">
+    <div class="ws-guide-col" data-ws-col="guide" data-mobile-active="true">
+      <article class="ws-guide-card" data-ws-lesson-pane aria-live="polite"></article>
+    </div>
+    <aside class="ws-stage-col" data-ws-col="stage" data-mobile-active="false" aria-label="Espacio de práctica interactiva">
+      <div class="ws-stage-switcher" role="tablist" aria-label="Panel derecho">
+        <button type="button" role="tab" class="tab is-on" data-ws-right-tab="stage" aria-selected="true">Laboratorio del paso</button>
+        <button type="button" role="tab" class="tab" data-ws-right-tab="project" aria-selected="false">Proyecto Vivo</button>
+      </div>
+      <div data-ws-stage-host></div>
     </aside>
-    </section>
+  </div>
 
-    <section id="quiz">
-      <h2>Recuerdo activo</h2>
-      <p class="muted">Cierra las notas. Elige. El error también enseña.</p>
-      <div class="quiz"><article class="q-card" data-answer="1"><h3>IaC significa, sobre todo:</h3><div class="choices"><button class="choice" type="button">Dibujar servidores en Figma</button><button class="choice" type="button">Definir infraestructura en código (YAML, JSON, HCL…)</button><button class="choice" type="button">Apagar el firewall</button><button class="choice" type="button">Evitar Git</button></div><p class="explain" hidden>Infraestructura versionada.</p></article><article class="q-card" data-answer="1"><h3>Terraform es popular para:</h3><div class="choices"><button class="choice" type="button">Edición de video</button><button class="choice" type="button">Aprovisionar infraestructura</button><button class="choice" type="button">Diseño de tipografías</button><button class="choice" type="button">Compilar C</button></div><p class="explain" hidden>El temario lo señala como la herramienta más popular de provisioning.</p></article><article class="q-card" data-answer="1"><h3>Debes saber hacer:</h3><div class="choices"><button class="choice" type="button">Solo monitoreo</button><button class="choice" type="button">Provisioning y configuration management</button><button class="choice" type="button">Solo Scrum</button><button class="choice" type="button">Solo HTML</button></div><p class="explain" hidden>Crear la materia y dejarla configurada.</p></article><article class="q-card" data-answer="1"><h3>El &#x27;drift&#x27; es:</h3><div class="choices"><button class="choice" type="button">Un tipo de pod</button><button class="choice" type="button">Cuando la realidad se aleja de lo declarado en código</button><button class="choice" type="button">Un registro DNS</button><button class="choice" type="button">Un load balancer</button></div><p class="explain" hidden>Cambios manuales contra el plan.</p></article></div>
-    </section>
-
-    <section id="feynman">
+  <section class="ws-consolidation" aria-label="Consolidación y repaso">
+    <article class="ws-consolidation-card" id="feynman">
+      <p class="n">Rúbrica · Módulos y variables; secretos fuera.</p>
       <h2>Cerrar y enseñar</h2>
       <p class="muted">Explica por qué un servidor creado a mano es una mascota y uno creado con Terraform es ganado: se puede reemplazar sin funeral.</p>
-      <p><button class="btn btn-ghost" type="button" data-hide-lecture>Cerrar y enseñar</button></p>
-      <div class="feynman"><textarea data-feynman placeholder="Escribe la explicación como si el otro no hubiera visto jamás un servidor."></textarea></div>
-    </section>
+      <div class="feynman"><textarea data-feynman placeholder="Explícalo con tus palabras sin mirar arriba."></textarea></div>
+    </article>
 
-    <section id="tarjetas">
+    <article class="ws-consolidation-card" id="tarjetas">
+      <p class="n">Leitner</p>
       <h2>Tarjetas espaciadas</h2>
-      <p class="muted">Toca la carta para voltearla. «Otra vez» la devuelve a la caja 1. «La sé» la aleja 1, 3, 7, 14 o 30 días.</p>
+      <p class="muted">Toca la carta para voltearla y reforzar memoria activa.</p>
       <div class="flash" data-flash data-cards="[{&quot;q&quot;: &quot;¿Qué es infraestructura como código?&quot;, &quot;a&quot;: &quot;Definir servidores, redes y políticas en archivos versionados, no en clics de consola.&quot;}, {&quot;q&quot;: &quot;¿Cuál es la herramienta de provisioning más citada?&quot;, &quot;a&quot;: &quot;Terraform. Describe el qué; el proveedor construye el cómo.&quot;}, {&quot;q&quot;: &quot;Nombra herramientas de configuration management&quot;, &quot;a&quot;: &quot;Ansible, Chef y Puppet. Configuran máquinas ya existentes.&quot;}, {&quot;q&quot;: &quot;¿Qué es un service mesh?&quot;, &quot;a&quot;: &quot;Una capa entre servicios para mTLS, tráfico y telemetría, sin reescribir cada app.&quot;}, {&quot;q&quot;: &quot;¿Qué diferencia hay entre terraform plan y apply?&quot;, &quot;a&quot;: &quot;plan muestra el diff. apply muta el mundo. Nunca apply a ciegas.&quot;}]">
         <div class="flash-inner">
           <div class="flash-face flash-front">
@@ -969,16 +855,23 @@
         <button class="btn btn-ghost" type="button" data-rate="again">Otra vez</button>
         <button class="btn" type="button" data-rate="ok">La sé</button>
       </div>
-    </section>
+    </article>
 
-    <section id="recursos">
-      <h2>Recursos del roadmap</h2>
+    <article class="ws-consolidation-card" id="recursos">
+      <p class="n">Profundizar</p>
+      <h2>Recursos del capítulo</h2>
       <div class="resources"><a href="https://thenewstack.io/guis-cli-apis-learn-basic-terms-of-infrastructure-as-code/" rel="noopener" target="_blank">Basic terms of IaC<small>Artículo</small></a><a href="https://blog.gruntwork.io/a-comprehensive-guide-to-terraform-b3d32832baca" rel="noopener" target="_blank">Comprehensive guide to Terraform<small>Guía</small></a></div>
-    </section>
+    </article>
+  </section>
 
-    <div class="week-nav"><a class="btn btn-ghost" href="semana-07.html">Semana anterior</a><a class="btn" href="semana-09.html">Siguiente semana</a></div>
-  </article>
+  <div class="week-nav"><a class="btn btn-ghost" href="semana-07.html">Capítulo anterior</a><a class="btn" href="semana-09.html">Capítulo 9 →</a></div>
 </div>
+<script type="application/json" id="chapter-data">{"schemaVersion": 1, "id": "08", "slug": "iac", "labId": "iac", "num": 8, "title": "Infraestructura como código", "shortTitle": "Infraestructura como Código", "hours": "10–16 h", "skills": ["Aprovisionamiento", "Gestión de configuración", "Service mesh"], "goal": "Crear y destruir entornos con un comando, no con una checklist de la wiki.", "why": "IaC (YAML, JSON, HCL) convierte el centro de datos en un repositorio. Acelera y reduce el riesgo: el entorno 'dorado' se puede volver a nacer mañana.", "rubric": {"correctness": "plan es legible; apply es reproducible.", "design": "Módulos y variables; secretos fuera.", "style": "Nombres consistentes; state no se sube al git público."}, "glossary": {"Declarativo": "Dices el qué, no el cómo. El motor calcula el diff.", "Estado": "El archivo de state es el mapa. Cuídalo como una base de datos.", "Módulos": "No copies 400 líneas. Empaqueta patrones reutilizables.", "Drift": "Alguien cambió algo a mano en la consola. El próximo plan lo va a pelear.", "Qué es infraestructura como código": "Definir servidores, redes y políticas en archivos versionados, no en clics de consola.", "Qué es un service mesh": "Una capa entre servicios para mTLS, tráfico y telemetría, sin reescribir cada app."}, "liveProject": {"systemName": "status-board-devops", "chapterTitle": "Hito 08 · Infraestructura como Código", "summary": "Evolución del sistema `status-board-devops` en el capítulo 08: Provisionar infraestructura reproducible con plan y destroy limpio.", "defaultRepoName": "status-board-devops", "chapterId": "08-iac", "labId": "iac", "milestones": [{"id": "m-08-main", "label": "Provisionar infraestructura reproducible con plan y destroy limpio", "source": "lab:08-iac", "artifact": "infra/main.tf validado"}], "roadmapEvolution": [{"chapter": "01–03", "title": "Git, Código, Linux", "state": "done", "output": "Repo + Scripts + SO"}, {"chapter": "04–06", "title": "Red, Proxy, Docker", "state": "done", "output": "TLS + Nginx + Contenedor"}, {"chapter": "07–09", "title": "K8s, IaC, CI/CD", "state": "active", "output": "Clúster + Terraform + Pipeline"}, {"chapter": "10–13", "title": "Obs, Cloud, Sec", "state": "upcoming", "output": "Telemetría + VPC + DevSecOps"}]}, "lessons": [{"id": "08-modelo-mental", "title": "Modelo mental y analogía 3D", "duration": "3 min", "summary": "Crear y destruir entornos con un comando, no con una checklist de la wiki.", "stage": {"kind": "visual-analogy", "title": "Analogía 3D: Planos de Arquitectura vs Obra", "subtitle": "Entiende código declarativo, archivo de estado (state), drift y destrucción limpia.", "steps": [{"id": "hcl", "label": "1. El Plano (HCL)", "actionLabel": "Validar sintaxis y grafo", "zone": "mesa", "analogyText": "Describes qué edificio quieres (red + subred + servidor), no los clics manuales para levantarlo.", "gitTerm": "HCL (`terraform validate`)"}, {"id": "plan", "label": "2. Presupuesto antes de construir", "actionLabel": "Revisar el diff del plan", "zone": "bandeja", "analogyText": "Nunca firmas una obra sin leer qué paredes se construyen y cuáles se derriban.", "gitTerm": "`terraform plan`"}, {"id": "drift", "label": "3. Detectar cambios a mano", "actionLabel": "Reconciliar estado real", "zone": "boveda", "analogyText": "Si alguien pintó una pared a escondidas en consola (`drift`), el plano lo detecta y lo corrige.", "gitTerm": "State & Drift (`terraform apply`)"}, {"id": "destroy", "label": "4. Desmontaje quirúrgico", "actionLabel": "Destruir solo el entorno sandbox", "zone": "rama", "analogyText": "La infraestructura es efímera («ganado, no mascotas»): destruyes el lab sin tocar la base productiva.", "gitTerm": "`terraform destroy -target=...`"}]}, "standard": {"blocks": [{"type": "p", "text": "IaC (YAML, JSON, HCL) convierte el centro de datos en un repositorio. Acelera y reduce el riesgo: el entorno 'dorado' se puede volver a nacer mañana."}, {"type": "callout", "title": "Antes de memorizar comandos", "text": "Interactúa con los 4 pasos de la analogía a la derecha para construir el mapa mental sin jerga innecesaria."}, {"type": "ul", "items": ["**Declarativo**: Dices el qué, no el cómo. El motor calcula el diff.", "**Estado**: El archivo de state es el mapa. Cuídalo como una base de datos.", "**Módulos**: No copies 400 líneas. Empaqueta patrones reutilizables.", "**Drift**: Alguien cambió algo a mano en la consola. El próximo plan lo va a pelear."]}]}, "hacker": {"blocks": [{"type": "p", "text": "IaC (YAML, JSON, HCL) convierte el centro de datos en un repositorio. Acelera y reduce el riesgo: el entorno 'dorado' se puede volver a nacer mañana."}, {"type": "callout", "title": "Criterios de ingeniería (Rúbrica)", "text": "Correctitud: plan es legible; apply es reproducible. · Diseño: Módulos y variables; secretos fuera. · Estilo: Nombres consistentes; state no se sube al git público."}]}, "checkpoint": {"kind": "single-choice", "prompt": "IaC significa, sobre todo:", "options": ["Dibujar servidores en Figma", "Definir infraestructura en código (YAML, JSON, HCL…)", "Apagar el firewall", "Evitar Git"], "answer": 1, "explain": "Infraestructura versionada."}}, {"id": "08-arquitectura", "title": "Arquitectura interactiva y fallos en cadena", "duration": "4 min", "summary": "Explora cada componente del sistema y simula qué pasa cuando un nodo falla.", "stage": {"kind": "arch-diagram", "title": "Ciclo Terraform: Código → State → Plan → Apply", "subtitle": "Haz clic en cada fase y simula aplicar sin plan o perder el state remoto.", "nodes": [{"id": "code", "label": "Código HCL", "sublabel": "fmt + validate", "x": 85, "y": 95, "command": "terraform validate", "normal": "Declara recursos, variables y dependencias (`depends_on`) versionadas en Git.", "failureTitle": "Secretos o dependencias circulares", "failure": "El grafo de recursos no resuelve o filtra credenciales en el repositorio.", "cascade": ["plan", "apply"]}, {"id": "state", "label": "State Remoto", "sublabel": "Locking + Mapa", "x": 255, "y": 95, "command": "Drift check", "normal": "Mantiene el inventario real de recursos con bloqueo concurrente.", "failureTitle": "State subido a Git o sin locking", "failure": "Dos ingenieros aplican a la vez y corrompen el entorno productivo.", "cascade": ["plan", "apply"]}, {"id": "plan", "label": "Terraform Plan", "sublabel": "+ / ~ / - diff", "x": 425, "y": 95, "command": "terraform plan", "normal": "Calcula el diff exacto y evidencia cualquier drift manual antes de mutar nada.", "failureTitle": "Apply a ciegas sin revisar plan", "failure": "Un cambio de nombre destruye y recrea la base de datos de producción.", "cascade": ["apply"]}, {"id": "apply", "label": "Apply / Destroy", "sublabel": "Orden topológico", "x": 585, "y": 95, "command": "terraform apply", "normal": "Crea o elimina recursos respetando el grafo de dependencias.", "failureTitle": "Destroy global por error de target", "failure": "Sin `-target` o separación de ambientes, borras recursos críticos.", "cascade": []}], "edges": [["code", "plan"], ["state", "plan"], ["plan", "apply"]]}, "standard": {"blocks": [{"type": "p", "text": "Haz clic sobre cada nodo del diagrama para entender su función normal y activa «Simular fallo aquí» para observar el impacto en cascada."}, {"type": "ul", "items": ["Instala Terraform.", "Haz un laboratorio local (local_file o Docker provider) para entender init/plan/apply/destroy.", "Lee un plan antes de aplicar. Siempre.", "Destruye todo. El teardown es parte del oficio."]}]}, "hacker": {"blocks": [{"type": "p", "text": "Analiza los puntos únicos de fallo y la propagación entre capas antes de entrar al simulador 3D."}, {"type": "ul", "items": ["**Ansible corto**: Un playbook que instale Nginx en tu VM y quede reejecutable.", "**Remote state**: Explica cómo guardar el state en S3/GitLab/Terraform Cloud y por qué el locking importa."]}]}, "checkpoint": {"kind": "block-builder", "prompt": "Ordena el flujo seguro de Terraform antes de tocar infraestructura real:", "blocks": [{"id": "b1", "code": "terraform fmt && terraform validate"}, {"id": "b2", "code": "terraform plan (inspeccionar adiciones y destrucciones)"}, {"id": "b3", "code": "terraform apply (aplicar solo el plan revisado)"}, {"id": "b4", "code": "terraform destroy -target=instance.sandbox"}], "distractors": [{"id": "d1", "code": "Subir terraform.tfstate al repositorio público"}], "expectedOrder": ["b1", "b2", "b3", "b4"], "explain": "Validar sintaxis y grafo → revisar plan completo → aplicar → destruir solo el target deseado."}}, {"id": "08-mision-3d", "title": "Misión 3D en vivo: Infraestructura como Código", "duration": "5 min", "summary": "Opera la consola real conectada a la escena 3D WebGL del capítulo y supera las 3 misiones.", "stage": {"kind": "mission-3d", "labId": "iac", "sceneKind": "iac", "title": "Escenario 3D · Infraestructura como Código", "subtitle": "Ejecuta comandos reales en el simulador; la escena 3D reacciona en vivo a cada cambio de estado.", "quickCommands": ["terraform fmt", "terraform validate", "terraform plan", "terraform apply"], "editorPreset": {"type": "config", "label": "main.tf (HCL)", "template": "resource \"web_pool\" \"primary\" {\n  replicas = 2\n  region = \"us-west-2\"\n}\n"}}, "standard": {"blocks": [{"type": "p", "text": "La escena 3D de la derecha refleja en tiempo real el estado del sistema. Usa la terminal con autocompletado (`Tab`) o los chips de comando rápido para completar las 3 misiones."}, {"type": "callout", "title": "Problem set recomendado", "text": "Plan primero · Idempotente · Variables · Destroy"}]}, "hacker": {"blocks": [{"type": "p", "text": "Modo Hacker activo: las pistas y los atajos de comando están ocultos. Resuelve las 3 misiones dentro del **SLA simulado de 5:00**."}, {"type": "callout", "title": "Exigencia de calidad", "text": "plan es legible; apply es reproducible. Módulos y variables; secretos fuera."}]}, "checkpoint": {"kind": "single-choice", "prompt": "Terraform es popular para:", "options": ["Edición de video", "Aprovisionar infraestructura", "Diseño de tipografías", "Compilar C"], "answer": 1, "explain": "El temario lo señala como la herramienta más popular de provisioning."}}, {"id": "08-proyecto-vivo", "title": "Proyecto Integrador Vivo + Consolidación", "duration": "4 min", "summary": "Conecta este capítulo con la evolución del sistema vivo `status-board-devops`.", "stage": {"kind": "live-project", "title": "Proyecto Integrador Vivo · Hito 08", "subtitle": "Tu sistema continúa creciendo capítulo a capítulo sobre la base construida anteriormente."}, "standard": {"blocks": [{"type": "p", "text": "Al completar las misiones de **Infraestructura como Código**, tu sistema `status-board-devops` suma el artefacto: `infra/main.tf validado`."}, {"type": "ul", "items": ["**Plan primero**: Un módulo mínimo con terraform plan que cree un recurso inofensivo. Adjunta el plan en el README.", "**Idempotente**: Aplica dos veces. La segunda no debe recrear de más.", "**Variables**: Ningún valor mágico. variables.tf + terraform.tfvars de ejemplo (sin secretos).", "**Destroy**: Documenta el destroy. Un entorno que no se puede apagar no es IaC, es una mascota."]}]}, "hacker": {"blocks": [{"type": "p", "text": "Verifica que tu hito `infra/main.tf validado` cumple los criterios de producción sin deuda técnica."}, {"type": "ul", "items": ["**Ansible corto**: Un playbook que instale Nginx en tu VM y quede reejecutable.", "**Remote state**: Explica cómo guardar el state en S3/GitLab/Terraform Cloud y por qué el locking importa."]}]}, "checkpoint": {"kind": "single-choice", "prompt": "Debes saber hacer:", "options": ["Solo monitoreo", "Provisioning y configuration management", "Solo Scrum", "Solo HTML"], "answer": 1, "explain": "Crear la materia y dejarla configurada."}}], "feynman": "Explica por qué un servidor creado a mano es una mascota y uno creado con Terraform es ganado: se puede reemplazar sin funeral.", "flash": [["¿Qué es infraestructura como código?", "Definir servidores, redes y políticas en archivos versionados, no en clics de consola."], ["¿Cuál es la herramienta de provisioning más citada?", "Terraform. Describe el qué; el proveedor construye el cómo."], ["Nombra herramientas de configuration management", "Ansible, Chef y Puppet. Configuran máquinas ya existentes."], ["¿Qué es un service mesh?", "Una capa entre servicios para mTLS, tráfico y telemetría, sin reescribir cada app."], ["¿Qué diferencia hay entre terraform plan y apply?", "plan muestra el diff. apply muta el mundo. Nunca apply a ciegas."]], "resources": [["Basic terms of IaC", "https://thenewstack.io/guis-cli-apis-learn-basic-terms-of-infrastructure-as-code/", "Artículo"], ["Comprehensive guide to Terraform", "https://blog.gruntwork.io/a-comprehensive-guide-to-terraform-b3d32832baca", "Guía"]]}</script>
+<script type="module">
+  import { initChapterWorkspace } from "./assets/components/chapter-workspace.mjs";
+  const root = document.querySelector("[data-chapter-workspace]");
+  if (root) initChapterWorkspace(root);
+</script>
 </main>
   
   <footer class="site-footer">

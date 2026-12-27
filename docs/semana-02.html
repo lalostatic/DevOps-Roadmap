@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
-  <title>Semana 2: Un lenguaje de programación · DevOps Roadmap</title>
+  <title>Capítulo 2: Código y Automatización · DevOps Roadmap</title>
   <meta name="description" content="Un curso para aprender a construir, publicar y operar software con criterio. Piso bajo, techo alto: se puede empezar sin experiencia y terminar pensando como ingeniera o ingeniero de plataformas."/>
   <meta name="theme-color" content="#f6f7f9"/>
   <script>
@@ -20,7 +20,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes"/>
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
   <meta name="apple-mobile-web-app-title" content="DevOps Roadmap"/>
-  <meta property="og:title" content="Semana 2: Un lenguaje de programación · DevOps Roadmap"/>
+  <meta property="og:title" content="Capítulo 2: Código y Automatización · DevOps Roadmap"/>
   <meta property="og:description" content="Un curso para aprender a construir, publicar y operar software con criterio. Piso bajo, techo alto: se puede empezar sin experiencia y terminar pensando como ingeniera o ingeniero de plataformas."/>
   <meta property="og:type" content="website"/>
   <meta property="og:image" content="assets/og.jpg"/>
@@ -32,9 +32,9 @@
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500&family=IBM+Plex+Mono:wght@400&family=Source+Sans+3:wght@400;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'"/>
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500&family=IBM+Plex+Mono:wght@400&family=Source+Sans+3:wght@400;600;700&display=swap"/></noscript>
   <link rel="stylesheet" href="assets/app.css?v=8"/>
-  
+  <link rel="stylesheet" href="assets/styles/workspace.css"/><link rel="stylesheet" href="assets/styles/game3d.css"/>
 </head>
-<body class="is-read">
+<body class="is-read is-workspace">
   <a class="skip" href="#contenido">Saltar al contenido</a>
   <header class="site-header">
     <div class="wrap">
@@ -776,195 +776,70 @@
 </div>
 
   <main id="contenido">
-<div class="read-progress" aria-hidden="true"><i data-read-bar></i></div>
-<div class="wrap week-layout" data-week="02" data-tasks="6">
-  <aside class="toc">
-    <p class="n">En esta semana</p>
-    <a href="#resumen">Resumen</a>
-    <a href="#conferencia">Conferencia</a>
-    <a class="toc-sub" href="#elige-uno-dominalo">Elige uno. Domínalo.</a><a class="toc-sub" href="#conceptos-que-no-son-opcionales">Conceptos que no son opcionales</a><a class="toc-sub" href="#automatizar-lo-aburrido">Automatizar lo aburrido</a>
-    <a href="#cortos">Cortos</a>
-    <a href="#recorrido">Recorrido</a>
-    <a href="#pset">Problem set</a>
-    <a href="#laboratorio">Laboratorio</a>
-    <a href="#refuerzo">Refuerzo</a>
-    <a href="#quiz">Recuerdo</a>
-    <a href="#feynman">Feynman</a>
-    <a href="#tarjetas">Tarjetas</a>
-    <a href="#recursos">Recursos</a>
-    <p class="n toc-k">Curso</p>
-    <a href="semana-01.html">01 Git</a><a href="semana-02.html" class="is-active">02 Un lenguaje de programación</a><a href="semana-03.html">03 Linux y scripting</a><a href="semana-04.html">04 Redes y seguridad</a><a href="semana-05.html">05 Administración de servidores</a><a href="semana-06.html">06 Contenedores</a><a href="semana-07.html">07 Orquestación de contenedores</a><a href="semana-08.html">08 Infraestructura como código</a><a href="semana-09.html">09 CI/CD</a><a href="semana-10.html">10 Monitoreo y observabilidad</a><a href="semana-11.html">11 Un proveedor cloud</a><a href="semana-12.html">12 Prácticas de ingeniería de software</a><a href="semana-13.html">B Bonus: DevSecOps</a>
-  </aside>
-  <article class="sheet">
-    <section class="page-head" id="resumen">
-      <p class="kicker">Semana 2 · 10–16 h</p>
-      <h1>Un lenguaje de programación</h1>
-      <p class="lede">Escribir automatización, no solo pulsar botones. Elige un lenguaje y llévalo a la fluidez básica.</p>
-      <div class="chip-row"><span class="chip">Python</span><span class="chip">Go</span><span class="chip">JavaScript</span></div>
-      <div class="progress-box">
-        <span class="tiny" data-week-pct>0% completado</span>
+<div class="workspace-wrap" data-chapter-workspace data-week="02">
+  <section class="ws-hero">
+    <div class="ws-hero-top">
+      <div>
+        <p class="kicker">Capítulo 02 · 10–16 h · Aprender haciendo</p>
+        <h1>Un lenguaje de programación</h1>
+        <p class="ws-hero-lede">Escribir automatización, no solo pulsar botones. Elige un lenguaje y llévalo a la fluidez básica.</p>
       </div>
-      <div class="bar"><i data-week-bar></i></div>
-      <p class="why">DevOps sin código es un operador eterno. Con un lenguaje puedes convertir un ritual de 40 clics en un script revisable, testeable y versionado.</p>
-      <p class="session-note">Leer, practicar, volver a leer. Tu progreso se guarda localmente en este navegador; no hay cuentas ni servidor.</p>
-    </section>
-
-    <section id="conferencia">
-      <h2>Conferencia</h2>
-      <label class="tiny"><input type="checkbox" data-mark="lecture"/> Marcar conferencia como leída</label>
-      <div class="lecture"><h2 id="elige-uno-dominalo">Elige uno. Domínalo.</h2><p>Python, Go y JavaScript son los más comunes en este oficio. Python brilla en scripts, APIs y pegamento. Go en CLIs, agentes y servicios concurrentes. JavaScript/TypeScript en tooling de front, GitHub Actions y lambdas. El curso no te pide los tres: te pide uno con criterio.</p><p>Python es el más recomendable para empezar: se lee casi como prosa, se interpreta al momento y hay librerías para SSH, HTTP, YAML y nubes.</p><div class="callout"><strong>Correctitud, diseño, estilo</strong><span>Un script de 30 líneas también se diseña. Nombres claros, funciones cortas, cero secretos en el código, y un README que explique cómo correrlo.</span></div><aside class="drill" data-drill="elige-uno-dominalo">
-      <p class="n">Practica ahora</p>
-      <h3>Elige uno. Domínalo.</h3>
-      <p>Elige Python, Go o JavaScript y escribe por qué te sirve en operaciones, no en abstracto.</p>
-      <textarea data-drill-note rows="4" placeholder="Escribe aquí. Se guarda en este navegador."></textarea>
-      <p class="drill-actions"><button type="button" class="btn btn-ghost" data-hint-open aria-expanded="false">Me atoré</button></p>
-      <div class="hint-body" hidden>
-        <p class="n">Pista</p>
-        <p>Python: scripts y pegamento. Go: binarios y CLIs. JS: automatizar lo que ya vive en Node. Uno basta para empezar.</p>
-      </div>
-    </aside><h2 id="conceptos-que-no-son-opcionales">Conceptos que no son opcionales</h2><ul><li>Sintaxis, variables, tipos.</li><li>Condicionales y bucles.</li><li>Funciones y módulos.</li><li>Listas, diccionarios y manejo de errores.</li><li>Leer archivos, JSON/YAML y hacer una petición HTTP.</li></ul><aside class="drill" data-drill="conceptos-que-no-son-opcionales">
-      <p class="n">Practica ahora</p>
-      <h3>Conceptos que no son opcionales</h3>
-      <p>Escribe un pseudo-código de 8 líneas: leer un archivo, filtrar líneas, imprimir. Sin copiar un tutorial.</p>
-      <textarea data-drill-note rows="4" placeholder="Escribe aquí. Se guarda en este navegador."></textarea>
-      <p class="drill-actions"><button type="button" class="btn btn-ghost" data-hint-open aria-expanded="false">Me atoré</button></p>
-      <div class="hint-body" hidden>
-        <p class="n">Pista</p>
-        <p>Abre, recorre, if, print. Si no recuerdas la sintaxis, anota «abrir archivo» y «filtrar» en español: ya es un algoritmo.</p>
-      </div>
-    </aside><h2 id="automatizar-lo-aburrido">Automatizar lo aburrido</h2><p>El primer programa útil de DevOps no es un algoritmo elegante: es el que lista instancias, rota un log, valida un manifiesto o abre un ticket. Si ahorra trabajo humano repetible, ya es ingeniería.</p><pre class="codeblock"><span class="code-lang">python</span><code>import json, urllib.request
-url = &quot;https://httpbin.org/get&quot;
-with urllib.request.urlopen(url) as r:
-    data = json.load(r)
-print(data[&quot;url&quot;])</code></pre><aside class="drill" data-drill="automatizar-lo-aburrido">
-      <p class="n">Practica ahora</p>
-      <h3>Automatizar lo aburrido</h3>
-      <p>Nombra una tarea de 5 clics que harás más de una vez esta semana y descríbela como entrada → proceso → salida.</p>
-      <textarea data-drill-note rows="4" placeholder="Escribe aquí. Se guarda en este navegador."></textarea>
-      <p class="drill-actions"><button type="button" class="btn btn-ghost" data-hint-open aria-expanded="false">Me atoré</button></p>
-      <div class="hint-body" hidden>
-        <p class="n">Pista</p>
-        <p>Entrada: lista o carpeta. Proceso: transformar. Salida: archivo o mensaje. Los secretos no van en el script.</p>
-      </div>
-    </aside></div>
-    </section>
-
-    <section id="cortos">
-      <h2>Cortos</h2>
-      <p class="muted">Un concepto por tarjeta. Léelos en voz alta si puedes.</p>
-      <label class="tiny"><input type="checkbox" data-mark="shorts"/> Ya repasé los cortos</label>
-      <div class="shorts"><article class="short"><h3>Python</h3><p>Legible, enorme ecosistema, ideal para pegar APIs y archivos. Empieza aquí si no tienes preferencia.</p></article><article class="short"><h3>Go</h3><p>Binario único, excelente concurrencia, muy usado en Kubernetes y CLIs. Curva más estricta, pago después.</p></article><article class="short"><h3>JavaScript</h3><p>El lenguaje del navegador y de Node. Útil si ya vives en el ecosistema web o en GitHub Actions.</p></article><article class="short"><h3>Prueba pequeña</h3><p>Si no puedes explicar un if, un for y una función, aún no automatices producción.</p></article></div>
-      <aside class="drill" data-drill="shorts">
-      <p class="n">Practica ahora</p>
-      <h3>Después de los cortos</h3>
-      <p>Explica idempotencia con un ejemplo casero (no de servidores).</p>
-      <textarea data-drill-note rows="4" placeholder="Escribe aquí. Se guarda en este navegador."></textarea>
-      <p class="drill-actions"><button type="button" class="btn btn-ghost" data-hint-open aria-expanded="false">Me atoré</button></p>
-      <div class="hint-body" hidden>
-        <p class="n">Pista</p>
-        <p>Encender la luz dos veces no funde la bombilla. Un script que crea una carpeta no debe fallar si ya existe.</p>
-      </div>
-    </aside>
-    </section>
-
-    <section id="recorrido">
-      <h2>Recorrido</h2>
-      <p class="muted">Como el walkthrough de CS50: solo para arrancar, no para sustituir el problem set.</p>
-      <ol><li>Instala el runtime (Python 3 recomendado).</li><li>Escribe un script que imprima el día y liste archivos de un directorio.</li><li>Añade un argumento de línea de comandos.</li><li>Maneja un error (archivo que no existe) sin trazar un pánico ilegible.</li></ol>
-      <aside class="drill" data-drill="walk">
-      <p class="n">Practica ahora</p>
-      <h3>Después del recorrido</h3>
-      <p>Pega aquí la primera función que te compiló o ejecutó.</p>
-      <textarea data-drill-note rows="4" placeholder="Escribe aquí. Se guarda en este navegador."></textarea>
-      <p class="drill-actions"><button type="button" class="btn btn-ghost" data-hint-open aria-expanded="false">Me atoré</button></p>
-      <div class="hint-body" hidden>
-        <p class="n">Pista</p>
-        <p>Si el lenguaje «no se encuentra»: instálalo y cierra la terminal. Empieza con print/fmt.Println, no con un framework.</p>
-      </div>
-    </aside>
-    </section>
-
-    <section id="pset">
-      <h2>Problem set</h2>
-      <p class="muted">Rúbrica: <strong>correctitud</strong> — El script hace lo que promete el README. · <strong>diseño</strong> — Funciones cortas, una responsabilidad, errores manejados. · <strong>estilo</strong> — Nombres honestos, sin secretos, formato consistente.</p>
-      <div class="tabs">
-        <button class="tab is-on" type="button" data-tab="std">Estándar</button>
-        <button class="tab" type="button" data-tab="hacker">Hacker</button>
-      </div>
-      <div data-pane="std"><div class="task">
-      <input type="checkbox" data-task="0"/>
-      <div class="task-body"><strong>Inventario</strong><p>Escribe un script que lea un JSON de servidores ficticios y imprima cuáles están &#x27;down&#x27;.</p><p class="drill-actions"><button type="button" class="btn btn-ghost" data-hint-open aria-expanded="false">Me atoré</button></p>
-        <div class="hint-body" hidden><p class="n">Pista</p><p>Un JSON con 3 servidores y un campo status. Recorre e imprime los down. En Python: json.load + un for.</p></div></div>
-    </div><div class="task">
-      <input type="checkbox" data-task="1"/>
-      <div class="task-body"><strong>Repetición</strong><p>Convierte un proceso manual de 5 pasos (renombrar archivos, por ejemplo) en un script.</p><p class="drill-actions"><button type="button" class="btn btn-ghost" data-hint-open aria-expanded="false">Me atoré</button></p>
-        <div class="hint-body" hidden><p class="n">Pista</p><p>Renombrar, copiar o listar. 15 líneas cuentan. No uses la GUI para el paso repetido.</p></div></div>
-    </div><div class="task">
-      <input type="checkbox" data-task="2"/>
-      <div class="task-body"><strong>Contrato</strong><p>Tu script debe aceptar --help y no crashear con entrada vacía.</p><p class="drill-actions"><button type="button" class="btn btn-ghost" data-hint-open aria-expanded="false">Me atoré</button></p>
-        <div class="hint-body" hidden><p class="n">Pista</p><p>argparse o flag. Si argv está vacío, imprime uso y sal con código 0 o 1 consciente, no con traceback.</p></div></div>
-    </div><div class="task">
-      <input type="checkbox" data-task="3"/>
-      <div class="task-body"><strong>Bitácora</strong><p>Registra lo que hace el script en un archivo app.log.</p><p class="drill-actions"><button type="button" class="btn btn-ghost" data-hint-open aria-expanded="false">Me atoré</button></p>
-        <div class="hint-body" hidden><p class="n">Pista</p><p>open(&#x27;app.log&#x27;,&#x27;a&#x27;) o equivalente. Una línea por acción: hora y qué hizo.</p></div></div>
-    </div></div>
-      <div data-pane="hacker" hidden><div class="task">
-      <input type="checkbox" data-task="4"/>
-      <div class="task-body"><strong>Idempotencia</strong><p>Haz que correr el script dos veces no duplique efectos. Eso es DevOps de verdad.</p><p class="drill-actions"><button type="button" class="btn btn-ghost" data-hint-open aria-expanded="false">Me atoré</button></p>
-        <div class="hint-body" hidden><p class="n">Pista</p><p>Si creas un archivo, comprueba que no exista o ábrelo en modo que no duplique. mkdir -p es el espíritu.</p></div></div>
-    </div><div class="task">
-      <input type="checkbox" data-task="5"/>
-      <div class="task-body"><strong>Tests</strong><p>Si elegiste Go, sigue &#x27;Learn Go with Tests&#x27;. Si Python, añade pytest a una función pura.</p><p class="drill-actions"><button type="button" class="btn btn-ghost" data-hint-open aria-expanded="false">Me atoré</button></p>
-        <div class="hint-body" hidden><p class="n">Pista</p><p>Una función pura + un assert o pytest. En Go, TestXxx en el mismo paquete.</p></div></div>
-    </div></div>
-    </section>
-
-
-    <section id="laboratorio" class="lab-section">
-      <h2>Laboratorio interactivo</h2>
-      <p class="muted">Simulación local en el navegador; no ejecuta comandos en tu sistema ni se conecta a servicios externos.</p>
-      <div class="interactive-lab" data-lab="code">
-        <div class="lab-launch">
-          <div><p class="n">Reto práctico</p><h3>Automatización JavaScript</h3><p>Edita una función de inventario y pásala por pruebas automáticas en un Web Worker.</p></div>
-          <button type="button" class="btn" data-lab-open>Abrir laboratorio</button>
+      <div class="ws-hero-top-actions">
+        <div class="ws-xp-row">
+          <span class="ws-xp-badge" data-ws-xp>Nv.1 · 0 XP</span>
+          <a class="btn btn-ghost ws-campus-link" href="index.html">← Campus 3D</a>
         </div>
-        <p class="lab-load-status tiny" data-lab-load-status role="status" aria-live="polite"></p>
+        <div class="ws-route-switch-box">
+          <div class="ws-route-switch" role="group" aria-label="Selector de ruta de aprendizaje">
+            <button type="button" class="ws-route-btn is-on" data-route-opt="standard" aria-pressed="true">Estándar</button>
+            <button type="button" class="ws-route-btn" data-route-opt="hacker" aria-pressed="false">Hacker</button>
+          </div>
+          <span class="ws-route-badge" data-ws-route-badge>Ruta Estándar · guías y glosario</span>
+        </div>
       </div>
-    </section>
-
-
-    <section id="refuerzo">
-      <h2>Refuerzo</h2>
-      <p class="muted">Un ejercicio extra, después de haber leído y practicado. Si te atas, abre la pista. No es un examen.</p>
-      <aside class="drill" data-drill="encore">
-      <p class="n">Ejercicio extra</p>
-      <h3>Script de bolsillo</h3>
-      <p>Un script `hoy.py`/`hoy.go`/`hoy.js` que reciba un nombre y salude, y que `--help` exista.</p>
-      <textarea data-drill-note rows="4" placeholder="Escribe aquí. Se guarda en este navegador."></textarea>
-      <p class="drill-actions"><button type="button" class="btn btn-ghost" data-hint-open aria-expanded="false">Me atoré</button></p>
-      <div class="hint-body" hidden>
-        <p class="n">Pista</p>
-        <p>Empieza por print. Luego un if de argumentos. El help puede ser un string. No hace falta un parser elegante.</p>
+    </div>
+    <div class="ws-hero-meta">
+      <div class="ws-hero-chips"><span class="chip">Python</span><span class="chip">Go</span><span class="chip">JavaScript</span></div>
+      <div class="ws-progress-meta">
+        <div class="bar"><i data-ws-bar></i></div>
+        <span class="tiny" data-ws-pct>0% completado</span>
       </div>
+    </div>
+  </section>
+
+  <nav class="ws-stepper" data-ws-stepper aria-label="Micro-lecciones del capítulo"></nav>
+
+  <div class="ws-mobile-tabs" role="tablist" aria-label="Vista móvil">
+    <button type="button" role="tab" class="ws-mobile-tab is-on" data-ws-mobile-tab="guide" aria-selected="true">Guía</button>
+    <button type="button" role="tab" class="ws-mobile-tab" data-ws-mobile-tab="lab" aria-selected="false">Laboratorio</button>
+    <button type="button" role="tab" class="ws-mobile-tab" data-ws-mobile-tab="project" aria-selected="false">Proyecto Vivo</button>
+  </div>
+
+  <div class="ws-split">
+    <div class="ws-guide-col" data-ws-col="guide" data-mobile-active="true">
+      <article class="ws-guide-card" data-ws-lesson-pane aria-live="polite"></article>
+    </div>
+    <aside class="ws-stage-col" data-ws-col="stage" data-mobile-active="false" aria-label="Espacio de práctica interactiva">
+      <div class="ws-stage-switcher" role="tablist" aria-label="Panel derecho">
+        <button type="button" role="tab" class="tab is-on" data-ws-right-tab="stage" aria-selected="true">Laboratorio del paso</button>
+        <button type="button" role="tab" class="tab" data-ws-right-tab="project" aria-selected="false">Proyecto Vivo</button>
+      </div>
+      <div data-ws-stage-host></div>
     </aside>
-    </section>
+  </div>
 
-    <section id="quiz">
-      <h2>Recuerdo activo</h2>
-      <p class="muted">Cierra las notas. Elige. El error también enseña.</p>
-      <div class="quiz"><article class="q-card" data-answer="1"><h3>¿Por qué un lenguaje en DevOps?</h3><div class="choices"><button class="choice" type="button">Para diseñar logos</button><button class="choice" type="button">Para automatizar y versionar operaciones</button><button class="choice" type="button">Para reemplazar Linux</button><button class="choice" type="button">Para evitar Git</button></div><p class="explain" hidden>El código convierte ritos en sistemas.</p></article><article class="q-card" data-answer="1"><h3>¿Cuál es una buena primera lengua según este temario?</h3><div class="choices"><button class="choice" type="button">COBOL</button><button class="choice" type="button">Python</button><button class="choice" type="button">Malbolge</button><button class="choice" type="button">Ensamblador del 6502</button></div><p class="explain" hidden>Python prioriza lectura y velocidad de llegada.</p></article><article class="q-card" data-answer="1"><h3>¿Qué debe vivir fuera del código?</h3><div class="choices"><button class="choice" type="button">Los nombres de funciones</button><button class="choice" type="button">Los secretos y contraseñas</button><button class="choice" type="button">Los bucles</button><button class="choice" type="button">Los comentarios</button></div><p class="explain" hidden>Secretos en Git son incidentes esperando fecha.</p></article><article class="q-card" data-answer="1"><h3>Idempotencia significa:</h3><div class="choices"><button class="choice" type="button">Que el script es rápido</button><button class="choice" type="button">Que repetirlo no cambia el resultado ya alcanzado</button><button class="choice" type="button">Que usa hilos</button><button class="choice" type="button">Que imprime JSON</button></div><p class="explain" hidden>La automatización segura se puede reejecutar.</p></article></div>
-    </section>
-
-    <section id="feynman">
+  <section class="ws-consolidation" aria-label="Consolidación y repaso">
+    <article class="ws-consolidation-card" id="feynman">
+      <p class="n">Rúbrica · Funciones cortas, una responsabilidad, errores manejados.</p>
       <h2>Cerrar y enseñar</h2>
       <p class="muted">Enseña qué es un script de automatización a una persona de negocio: entrada, proceso, salida, y por qué es mejor que un documento de 20 pasos.</p>
-      <p><button class="btn btn-ghost" type="button" data-hide-lecture>Cerrar y enseñar</button></p>
-      <div class="feynman"><textarea data-feynman placeholder="Escribe la explicación como si el otro no hubiera visto jamás un servidor."></textarea></div>
-    </section>
+      <div class="feynman"><textarea data-feynman placeholder="Explícalo con tus palabras sin mirar arriba."></textarea></div>
+    </article>
 
-    <section id="tarjetas">
+    <article class="ws-consolidation-card" id="tarjetas">
+      <p class="n">Leitner</p>
       <h2>Tarjetas espaciadas</h2>
-      <p class="muted">Toca la carta para voltearla. «Otra vez» la devuelve a la caja 1. «La sé» la aleja 1, 3, 7, 14 o 30 días.</p>
+      <p class="muted">Toca la carta para voltearla y reforzar memoria activa.</p>
       <div class="flash" data-flash data-cards="[{&quot;q&quot;: &quot;¿Qué lenguajes se usan más en DevOps?&quot;, &quot;a&quot;: &quot;Python, Go y JavaScript. Elige uno y llévalo a fluidez básica.&quot;}, {&quot;q&quot;: &quot;¿Qué hay que aprender primero de un lenguaje?&quot;, &quot;a&quot;: &quot;Sintaxis, if/else, bucles, estructuras de datos y funciones. Luego archivos, errores y pruebas.&quot;}, {&quot;q&quot;: &quot;¿Para qué se usa un lenguaje en DevOps?&quot;, &quot;a&quot;: &quot;Para automatizar tareas de desarrollo y operaciones, no para pulsar botones a mano.&quot;}, {&quot;q&quot;: &quot;¿Qué es la idempotencia?&quot;, &quot;a&quot;: &quot;Ejecutar de nuevo no rompe ni duplica el estado deseado. Un script seguro se puede repetir.&quot;}, {&quot;q&quot;: &quot;¿Dónde deben vivir los secretos?&quot;, &quot;a&quot;: &quot;En un gestor de secretos o en variables de entorno. Nunca en el repositorio.&quot;}]">
         <div class="flash-inner">
           <div class="flash-face flash-front">
@@ -980,16 +855,23 @@ print(data[&quot;url&quot;])</code></pre><aside class="drill" data-drill="automa
         <button class="btn btn-ghost" type="button" data-rate="again">Otra vez</button>
         <button class="btn" type="button" data-rate="ok">La sé</button>
       </div>
-    </section>
+    </article>
 
-    <section id="recursos">
-      <h2>Recursos del roadmap</h2>
+    <article class="ws-consolidation-card" id="recursos">
+      <p class="n">Profundizar</p>
+      <h2>Recursos del capítulo</h2>
       <div class="resources"><a href="https://automatetheboringstuff.com/" rel="noopener" target="_blank">Automate the Boring Stuff<small>Python, gratis</small></a><a href="https://ehmatthes.github.io/pcc/" rel="noopener" target="_blank">Python Crash Course extras<small>Gratis</small></a><a href="https://eloquentjavascript.net/" rel="noopener" target="_blank">Eloquent JavaScript<small>Libro</small></a><a href="https://gobyexample.com/" rel="noopener" target="_blank">Go by Example<small>Gratis</small></a><a href="https://quii.gitbook.io/learn-go-with-tests" rel="noopener" target="_blank">Learn Go with Tests<small>Gratis</small></a></div>
-    </section>
+    </article>
+  </section>
 
-    <div class="week-nav"><a class="btn btn-ghost" href="semana-01.html">Semana anterior</a><a class="btn" href="semana-03.html">Siguiente semana</a></div>
-  </article>
+  <div class="week-nav"><a class="btn btn-ghost" href="semana-01.html">Capítulo anterior</a><a class="btn" href="semana-03.html">Capítulo 3 →</a></div>
 </div>
+<script type="application/json" id="chapter-data">{"schemaVersion": 1, "id": "02", "slug": "lenguaje", "labId": "code", "num": 2, "title": "Un lenguaje de programación", "shortTitle": "Código y Automatización", "hours": "10–16 h", "skills": ["Python", "Go", "JavaScript"], "goal": "Escribir automatización, no solo pulsar botones. Elige un lenguaje y llévalo a la fluidez básica.", "why": "DevOps sin código es un operador eterno. Con un lenguaje puedes convertir un ritual de 40 clics en un script revisable, testeable y versionado.", "rubric": {"correctness": "El script hace lo que promete el README.", "design": "Funciones cortas, una responsabilidad, errores manejados.", "style": "Nombres honestos, sin secretos, formato consistente."}, "glossary": {"Python": "Legible, enorme ecosistema, ideal para pegar APIs y archivos. Empieza aquí si no tienes preferencia.", "Go": "Binario único, excelente concurrencia, muy usado en Kubernetes y CLIs. Curva más estricta, pago después.", "JavaScript": "El lenguaje del navegador y de Node. Útil si ya vives en el ecosistema web o en GitHub Actions.", "Prueba pequeña": "Si no puedes explicar un if, un for y una función, aún no automatices producción.", "Qué lenguajes se usan más en DevOps": "Python, Go y JavaScript. Elige uno y llévalo a fluidez básica.", "Qué es la idempotencia": "Ejecutar de nuevo no rompe ni duplica el estado deseado. Un script seguro se puede repetir.", "Dónde deben vivir los secretos": "En un gestor de secretos o en variables de entorno. Nunca en el repositorio."}, "liveProject": {"systemName": "status-board-devops", "chapterTitle": "Hito 02 · Código y Automatización", "summary": "Evolución del sistema `status-board-devops` en el capítulo 02: Validar configuración, logs y reintentos idempotentes.", "defaultRepoName": "status-board-devops", "chapterId": "02-lenguaje", "labId": "code", "milestones": [{"id": "m-02-main", "label": "Validar configuración, logs y reintentos idempotentes", "source": "lab:02-lenguaje", "artifact": "healthcheck.py / app.log"}], "roadmapEvolution": [{"chapter": "01–03", "title": "Git, Código, Linux", "state": "active", "output": "Repo + Scripts + SO"}, {"chapter": "04–06", "title": "Red, Proxy, Docker", "state": "upcoming", "output": "TLS + Nginx + Contenedor"}, {"chapter": "07–09", "title": "K8s, IaC, CI/CD", "state": "upcoming", "output": "Clúster + Terraform + Pipeline"}, {"chapter": "10–13", "title": "Obs, Cloud, Sec", "state": "upcoming", "output": "Telemetría + VPC + DevSecOps"}]}, "lessons": [{"id": "02-modelo-mental", "title": "Modelo mental y analogía 3D", "duration": "3 min", "summary": "Escribir automatización, no solo pulsar botones. Elige un lenguaje y llévalo a la fluidez básica.", "stage": {"kind": "visual-analogy", "title": "Analogía 3D: La Cocina Automatizada", "subtitle": "Entiende entrada, proceso idempotente, reintento y secretos fuera de la receta.", "steps": [{"id": "input", "label": "1. Ingredientes (Entrada)", "actionLabel": "Leer inventario JSON", "zone": "mesa", "analogyText": "Un script no adivina: lee datos estructurados (`servidores.json`) para decidir qué procesar.", "gitTerm": "Entrada JSON / Variables de entorno"}, {"id": "retry", "label": "2. Reintento seguro", "actionLabel": "Reintentar sin duplicar", "zone": "bandeja", "analogyText": "Si el proveedor tarda, reintentas con espera progresiva (`backoff`) sin cobrar dos veces.", "gitTerm": "Idempotencia y backoff exponencial"}, {"id": "vault", "label": "3. Caja fuerte", "actionLabel": "Separar llaves de la receta", "zone": "boveda", "analogyText": "Nunca escribes la llave del local en el menú impreso; la lees de una caja fuerte al arrancar.", "gitTerm": "Variables de entorno (`env validate`)"}, {"id": "logs", "label": "4. Bitácora", "actionLabel": "Registrar eventos estructurados", "zone": "rama", "analogyText": "Cada paso deja registro claro (`INFO`, `WARN`, `ERROR`) para depurar sin adivinar.", "gitTerm": "Logging estructurado (`log INFO ...`)"}]}, "standard": {"blocks": [{"type": "p", "text": "DevOps sin código es un operador eterno. Con un lenguaje puedes convertir un ritual de 40 clics en un script revisable, testeable y versionado."}, {"type": "callout", "title": "Antes de memorizar comandos", "text": "Interactúa con los 4 pasos de la analogía a la derecha para construir el mapa mental sin jerga innecesaria."}, {"type": "ul", "items": ["**Python**: Legible, enorme ecosistema, ideal para pegar APIs y archivos. Empieza aquí si no tienes preferencia.", "**Go**: Binario único, excelente concurrencia, muy usado en Kubernetes y CLIs. Curva más estricta, pago después.", "**JavaScript**: El lenguaje del navegador y de Node. Útil si ya vives en el ecosistema web o en GitHub Actions.", "**Prueba pequeña**: Si no puedes explicar un if, un for y una función, aún no automatices producción."]}]}, "hacker": {"blocks": [{"type": "p", "text": "DevOps sin código es un operador eterno. Con un lenguaje puedes convertir un ritual de 40 clics en un script revisable, testeable y versionado."}, {"type": "callout", "title": "Criterios de ingeniería (Rúbrica)", "text": "Correctitud: El script hace lo que promete el README. · Diseño: Funciones cortas, una responsabilidad, errores manejados. · Estilo: Nombres honestos, sin secretos, formato consistente."}]}, "checkpoint": {"kind": "single-choice", "prompt": "¿Por qué un lenguaje en DevOps?", "options": ["Para diseñar logos", "Para automatizar y versionar operaciones", "Para reemplazar Linux", "Para evitar Git"], "answer": 1, "explain": "El código convierte ritos en sistemas."}}, {"id": "02-arquitectura", "title": "Arquitectura interactiva y fallos en cadena", "duration": "4 min", "summary": "Explora cada componente del sistema y simula qué pasa cuando un nodo falla.", "stage": {"kind": "arch-diagram", "title": "Flujo de un script de automatización seguro", "subtitle": "Inspecciona cada nodo y simula qué falla cuando se hardcodean secretos o faltan reintentos.", "nodes": [{"id": "env-vars", "label": "Env & Config", "sublabel": "PORT / API_URL", "x": 85, "y": 95, "command": "env set / validate", "normal": "Inyecta configuración y credenciales en tiempo de ejecución fuera del código fuente.", "failureTitle": "Secretos en el repositorio", "failure": "Un token hardcodeado termina clonado y expuesto en el historial Git.", "cascade": ["script-core", "http-retry"]}, {"id": "script-core", "label": "Lógica Pura", "sublabel": "Python / Go / JS", "x": 255, "y": 95, "command": "findDown(servers)", "normal": "Procesa entradas deterministas en funciones pequeñas, fáciles de probar automáticamente.", "failureTitle": "Script frágil sin validación", "failure": "Entradas nulas o vacías tumban el proceso con tracebacks crípticos.", "cascade": ["http-retry", "log-sink"]}, {"id": "http-retry", "label": "Reintentos", "sublabel": "Backoff 1s·2s·4s", "x": 425, "y": 95, "command": "retry <job>", "normal": "Absorbe fallos transitorios de red sin duplicar efectos gracias a la idempotencia.", "failureTitle": "Efectos duplicados en reintento", "failure": "Ejecutar dos veces crea registros duplicados o satura el servidor destino.", "cascade": ["log-sink"]}, {"id": "log-sink", "label": "Bitácora", "sublabel": "INFO / ERROR", "x": 585, "y": 95, "command": "log ERROR msg", "normal": "Emite eventos trazables con severidad y contexto para diagnóstico rápido.", "failureTitle": "Silencio o logs con secretos", "failure": "Sin logs no sabes qué falló; con contraseñas en logs creas una fuga secundaria.", "cascade": []}], "edges": [["env-vars", "script-core"], ["script-core", "http-retry"], ["http-retry", "log-sink"]]}, "standard": {"blocks": [{"type": "p", "text": "Haz clic sobre cada nodo del diagrama para entender su función normal y activa «Simular fallo aquí» para observar el impacto en cascada."}, {"type": "ul", "items": ["Instala el runtime (Python 3 recomendado).", "Escribe un script que imprima el día y liste archivos de un directorio.", "Añade un argumento de línea de comandos.", "Maneja un error (archivo que no existe) sin trazar un pánico ilegible."]}]}, "hacker": {"blocks": [{"type": "p", "text": "Analiza los puntos únicos de fallo y la propagación entre capas antes de entrar al simulador 3D."}, {"type": "ul", "items": ["**Idempotencia**: Haz que correr el script dos veces no duplique efectos. Eso es DevOps de verdad.", "**Tests**: Si elegiste Go, sigue 'Learn Go with Tests'. Si Python, añade pytest a una función pura."]}]}, "checkpoint": {"kind": "block-builder", "prompt": "Ordena los pasos para construir un script de automatización seguro y reproducible:", "blocks": [{"id": "b1", "code": "Leer configuración desde variables de entorno"}, {"id": "b2", "code": "Validar entradas y esquema antes de ejecutar"}, {"id": "b3", "code": "Ejecutar función idempotente con reintentos"}, {"id": "b4", "code": "Emitir log estructurado sin secretos"}], "distractors": [{"id": "d1", "code": "Guardar API_KEY dentro del archivo .py"}], "expectedOrder": ["b1", "b2", "b3", "b4"], "explain": "Configuración externa, validación temprana, ejecución idempotente y bitácora limpia."}}, {"id": "02-mision-3d", "title": "Misión 3D en vivo: Código y Automatización", "duration": "5 min", "summary": "Opera la consola real conectada a la escena 3D WebGL del capítulo y supera las 3 misiones.", "stage": {"kind": "mission-3d", "labId": "code", "sceneKind": "code", "title": "Escenario 3D · Código y Automatización", "subtitle": "Ejecuta comandos reales en el simulador; la escena 3D reacciona en vivo a cada cambio de estado.", "quickCommands": ["log INFO inicio", "retry sync-inventory", "env set PORT=8080", "env set API_URL=https://api.example.test", "env validate"]}, "standard": {"blocks": [{"type": "p", "text": "La escena 3D de la derecha refleja en tiempo real el estado del sistema. Usa la terminal con autocompletado (`Tab`) o los chips de comando rápido para completar las 3 misiones."}, {"type": "callout", "title": "Problem set recomendado", "text": "Inventario · Repetición · Contrato · Bitácora"}]}, "hacker": {"blocks": [{"type": "p", "text": "Modo Hacker activo: las pistas y los atajos de comando están ocultos. Resuelve las 3 misiones dentro del **SLA simulado de 5:00**."}, {"type": "callout", "title": "Exigencia de calidad", "text": "El script hace lo que promete el README. Funciones cortas, una responsabilidad, errores manejados."}]}, "checkpoint": {"kind": "single-choice", "prompt": "¿Cuál es una buena primera lengua según este temario?", "options": ["COBOL", "Python", "Malbolge", "Ensamblador del 6502"], "answer": 1, "explain": "Python prioriza lectura y velocidad de llegada."}}, {"id": "02-proyecto-vivo", "title": "Proyecto Integrador Vivo + Consolidación", "duration": "4 min", "summary": "Conecta este capítulo con la evolución del sistema vivo `status-board-devops`.", "stage": {"kind": "live-project", "title": "Proyecto Integrador Vivo · Hito 02", "subtitle": "Tu sistema continúa creciendo capítulo a capítulo sobre la base construida anteriormente."}, "standard": {"blocks": [{"type": "p", "text": "Al completar las misiones de **Código y Automatización**, tu sistema `status-board-devops` suma el artefacto: `healthcheck.py / app.log`."}, {"type": "ul", "items": ["**Inventario**: Escribe un script que lea un JSON de servidores ficticios y imprima cuáles están 'down'.", "**Repetición**: Convierte un proceso manual de 5 pasos (renombrar archivos, por ejemplo) en un script.", "**Contrato**: Tu script debe aceptar --help y no crashear con entrada vacía.", "**Bitácora**: Registra lo que hace el script en un archivo app.log."]}]}, "hacker": {"blocks": [{"type": "p", "text": "Verifica que tu hito `healthcheck.py / app.log` cumple los criterios de producción sin deuda técnica."}, {"type": "ul", "items": ["**Idempotencia**: Haz que correr el script dos veces no duplique efectos. Eso es DevOps de verdad.", "**Tests**: Si elegiste Go, sigue 'Learn Go with Tests'. Si Python, añade pytest a una función pura."]}]}, "checkpoint": {"kind": "single-choice", "prompt": "¿Qué debe vivir fuera del código?", "options": ["Los nombres de funciones", "Los secretos y contraseñas", "Los bucles", "Los comentarios"], "answer": 1, "explain": "Secretos en Git son incidentes esperando fecha."}}], "feynman": "Enseña qué es un script de automatización a una persona de negocio: entrada, proceso, salida, y por qué es mejor que un documento de 20 pasos.", "flash": [["¿Qué lenguajes se usan más en DevOps?", "Python, Go y JavaScript. Elige uno y llévalo a fluidez básica."], ["¿Qué hay que aprender primero de un lenguaje?", "Sintaxis, if/else, bucles, estructuras de datos y funciones. Luego archivos, errores y pruebas."], ["¿Para qué se usa un lenguaje en DevOps?", "Para automatizar tareas de desarrollo y operaciones, no para pulsar botones a mano."], ["¿Qué es la idempotencia?", "Ejecutar de nuevo no rompe ni duplica el estado deseado. Un script seguro se puede repetir."], ["¿Dónde deben vivir los secretos?", "En un gestor de secretos o en variables de entorno. Nunca en el repositorio."]], "resources": [["Automate the Boring Stuff", "https://automatetheboringstuff.com/", "Python, gratis"], ["Python Crash Course extras", "https://ehmatthes.github.io/pcc/", "Gratis"], ["Eloquent JavaScript", "https://eloquentjavascript.net/", "Libro"], ["Go by Example", "https://gobyexample.com/", "Gratis"], ["Learn Go with Tests", "https://quii.gitbook.io/learn-go-with-tests", "Gratis"]]}</script>
+<script type="module">
+  import { initChapterWorkspace } from "./assets/components/chapter-workspace.mjs";
+  const root = document.querySelector("[data-chapter-workspace]");
+  if (root) initChapterWorkspace(root);
+</script>
 </main>
   
   <footer class="site-footer">

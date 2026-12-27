@@ -118,6 +118,7 @@ const defaultState = () => ({
   mistakes: {},
   review: {},
   project: {},
+  chapters: {},
   certificate: null,
 });
 
@@ -379,6 +380,23 @@ function weekState(id) {
 }
 
 function percentFor(id, meta, s = loadState()) {
+  const ch = s.chapters?.[id];
+  if (ch && LAB_WEEK_IDS.has(id)) {
+    const cpDone = Object.values(ch.checkpoints || {}).filter(Boolean).length;
+    const totalCp = id === "01" ? 5 : 4;
+    const cpScore = Math.round((Math.min(totalCp, cpDone) / totalCp) * 45);
+    const lab = s.labs?.[LAB_ID_BY_WEEK[id]];
+    const completed = s.labMissions?.[LAB_CHAPTER_ID_BY_WEEK[id]];
+    const totalMissions = LAB_MISSION_COUNT_BY_WEEK[id] || 3;
+    const missionRatio = lab?.solved
+      ? 1
+      : Math.min(1, (Array.isArray(completed) ? completed.length : 0) / totalMissions);
+    if (id === "01") {
+      const troubleScore = ch.troubleshootSolved ? 20 : 0;
+      return Math.min(100, cpScore + Math.round(missionRatio * 35) + troubleScore);
+    }
+    return Math.min(100, cpScore + Math.round(missionRatio * 55));
+  }
   const w = s.weeks[id] || {};
   let score = 0;
   if (w.lecture) score += 25;
@@ -1127,6 +1145,7 @@ function normalizeProgressImport(envelope) {
     review: cleanProgressMap(imported.review, "Repaso"),
     mistakes: cleanProgressMap(imported.mistakes, "Errores"),
     project: isRecord(imported.project) ? imported.project : {},
+    chapters: cleanProgressMap(imported.chapters, "Capítulos"),
     certificate: certificate || null,
   };
   if (Object.values(state.weeks).some((week) =>

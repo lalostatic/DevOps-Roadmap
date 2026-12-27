@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
-  <title>Semana 1: Git · DevOps Roadmap</title>
+  <title>Capítulo 1: Git · DevOps Roadmap</title>
   <meta name="description" content="Un curso para aprender a construir, publicar y operar software con criterio. Piso bajo, techo alto: se puede empezar sin experiencia y terminar pensando como ingeniera o ingeniero de plataformas."/>
   <meta name="theme-color" content="#f6f7f9"/>
   <script>
@@ -20,7 +20,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes"/>
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
   <meta name="apple-mobile-web-app-title" content="DevOps Roadmap"/>
-  <meta property="og:title" content="Semana 1: Git · DevOps Roadmap"/>
+  <meta property="og:title" content="Capítulo 1: Git · DevOps Roadmap"/>
   <meta property="og:description" content="Un curso para aprender a construir, publicar y operar software con criterio. Piso bajo, techo alto: se puede empezar sin experiencia y terminar pensando como ingeniera o ingeniero de plataformas."/>
   <meta property="og:type" content="website"/>
   <meta property="og:image" content="assets/og.jpg"/>
@@ -32,9 +32,9 @@
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500&family=IBM+Plex+Mono:wght@400&family=Source+Sans+3:wght@400;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'"/>
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500&family=IBM+Plex+Mono:wght@400&family=Source+Sans+3:wght@400;600;700&display=swap"/></noscript>
   <link rel="stylesheet" href="assets/app.css?v=8"/>
-  
+  <link rel="stylesheet" href="assets/styles/workspace.css"/><link rel="stylesheet" href="assets/styles/game3d.css"/>
 </head>
-<body class="is-read">
+<body class="is-read is-workspace">
   <a class="skip" href="#contenido">Saltar al contenido</a>
   <header class="site-header">
     <div class="wrap">
@@ -776,198 +776,71 @@
 </div>
 
   <main id="contenido">
-<div class="read-progress" aria-hidden="true"><i data-read-bar></i></div>
-<div class="wrap week-layout" data-week="01" data-tasks="6">
-  <aside class="toc">
-    <p class="n">En esta semana</p>
-    <a href="#resumen">Resumen</a>
-    <a href="#conferencia">Conferencia</a>
-    <a class="toc-sub" href="#la-caja-negra">La caja negra</a><a class="toc-sub" href="#lo-que-debes-saber-hacer">Lo que debes saber hacer</a><a class="toc-sub" href="#comandos-que-si-vas-a-usar">Comandos que sí vas a usar</a><a class="toc-sub" href="#ramas-fusion-y-pull-requests">Ramas, fusión y pull requests</a><a class="toc-sub" href="#errores-comunes">Errores comunes</a>
-    <a href="#cortos">Cortos</a>
-    <a href="#recorrido">Recorrido</a>
-    <a href="#pset">Problem set</a>
-    <a href="#laboratorio">Laboratorio</a>
-    <a href="#refuerzo">Refuerzo</a>
-    <a href="#quiz">Recuerdo</a>
-    <a href="#feynman">Feynman</a>
-    <a href="#tarjetas">Tarjetas</a>
-    <a href="#recursos">Recursos</a>
-    <p class="n toc-k">Curso</p>
-    <a href="semana-01.html" class="is-active">01 Git</a><a href="semana-02.html">02 Un lenguaje de programación</a><a href="semana-03.html">03 Linux y scripting</a><a href="semana-04.html">04 Redes y seguridad</a><a href="semana-05.html">05 Administración de servidores</a><a href="semana-06.html">06 Contenedores</a><a href="semana-07.html">07 Orquestación de contenedores</a><a href="semana-08.html">08 Infraestructura como código</a><a href="semana-09.html">09 CI/CD</a><a href="semana-10.html">10 Monitoreo y observabilidad</a><a href="semana-11.html">11 Un proveedor cloud</a><a href="semana-12.html">12 Prácticas de ingeniería de software</a><a href="semana-13.html">B Bonus: DevSecOps</a>
-  </aside>
-  <article class="sheet">
-    <section class="page-head" id="resumen">
-      <p class="kicker">Semana 1 · 6–10 h</p>
-      <h1>Git</h1>
-      <p class="lede">Dejar de temerle al historial. Toda tu aplicación y tu infraestructura vivirán en un repositorio.</p>
-      <div class="chip-row"><span class="chip">Comandos base</span><span class="chip">Pull request</span><span class="chip">Ramas</span><span class="chip">Fusión</span></div>
-      <div class="progress-box">
-        <span class="tiny" data-week-pct>0% completado</span>
+<div class="workspace-wrap" data-chapter-workspace data-week="01">
+  <section class="ws-hero">
+    <div class="ws-hero-top">
+      <div>
+        <p class="kicker">Capítulo 01 · 6–10 h · Aprender haciendo</p>
+        <h1>Git: Controla el cambio antes de tocar producción</h1>
+        <p class="ws-hero-lede">Dejar de temerle al historial. Toda tu aplicación y tu infraestructura vivirán versionadas en un repositorio.</p>
       </div>
-      <div class="bar"><i data-week-bar></i></div>
-      <p class="why">En DevOps no hay magia fuera del repositorio. El código de la app, los pipelines, los manifiestos y Terraform son archivos. Si no controlas el cambio, no controlas la producción.</p>
-      <p class="session-note">Leer, practicar, volver a leer. Tu progreso se guarda localmente en este navegador; no hay cuentas ni servidor.</p>
-    </section>
-
-    <section id="conferencia">
-      <h2>Conferencia</h2>
-      <label class="tiny"><input type="checkbox" data-mark="lecture"/> Marcar conferencia como leída</label>
-      <div class="lecture"><h2 id="la-caja-negra">La caja negra</h2><p>Git no es GitHub. Git es un motor local de instantáneas. GitHub, GitLab y similares son plazas públicas donde esas instantáneas se revisan, se discuten y se despliegan. Primero entiende el motor; después la plaza.</p><p>Cada commit es una foto del proyecto en un instante, con un autor, un mensaje y un padre. Una rama es solo un puntero móvil a un commit. Fusionar es hacer que dos historias vuelvan a ser una.</p><div class="callout"><strong>Abstracción CS50</strong><span>Trata Git como una máquina de tiempo con nombres. clone copia el universo. branch crea una línea de tiempo paralela. merge las reconcilia. pull request es el ritual social para no fusionar a ciegas.</span></div><aside class="drill" data-drill="la-caja-negra">
-      <p class="n">Practica ahora</p>
-      <h3>La caja negra</h3>
-      <p>En una frase: ¿qué problema resuelve Git que una carpeta «final-final-v3.zip» no resuelve?</p>
-      <textarea data-drill-note rows="4" placeholder="Escribe aquí. Se guarda en este navegador."></textarea>
-      <p class="drill-actions"><button type="button" class="btn btn-ghost" data-hint-open aria-expanded="false">Me atoré</button></p>
-      <div class="hint-body" hidden>
-        <p class="n">Pista</p>
-        <p>Un commit es una foto del proyecto con autor, mensaje y padre. El zip no sabe de dónde vino ni cómo volver atrás sin romper a los demás.</p>
-      </div>
-    </aside><h2 id="lo-que-debes-saber-hacer">Lo que debes saber hacer</h2><ul><li>Clonar, ver el estado, agregar, confirmar y enviar cambios.</li><li>Crear ramas con propósito: una idea, una rama.</li><li>Abrir una solicitud de cambio (pull request) y responder revisión.</li><li>Fusionar, rebasear con cuidado y resolver conflictos sin pánico.</li><li>Entender que la infraestructura también es código versionado.</li></ul><h2 id="comandos-que-si-vas-a-usar">Comandos que sí vas a usar</h2><pre class="codeblock"><span class="code-lang">bash</span><code>git clone &lt;url&gt;
-git status
-git add .
-git commit -m &quot;Explica el porqué, no el qué&quot;
-git switch -c feature/dns-ttl
-git push -u origin HEAD
-git log --oneline --graph</code></pre><aside class="drill" data-drill="comandos-que-si-vas-a-usar">
-      <p class="n">Practica ahora</p>
-      <h3>Comandos que sí vas a usar</h3>
-      <p>Escribe, en orden, los comandos para clonar un repo, cambiar un archivo y publicar el commit.</p>
-      <textarea data-drill-note rows="4" placeholder="Escribe aquí. Se guarda en este navegador."></textarea>
-      <p class="drill-actions"><button type="button" class="btn btn-ghost" data-hint-open aria-expanded="false">Me atoré</button></p>
-      <div class="hint-body" hidden>
-        <p class="n">Pista</p>
-        <p>git clone → git status → git add → git commit -m &quot;…&quot; → git push. Si es rama nueva: git switch -c nombre antes del push.</p>
-      </div>
-    </aside><h2 id="ramas-fusion-y-pull-requests">Ramas, fusión y pull requests</h2><p>Una rama barata te permite experimentar. El pull request no es burocracia: es el momento en que otro cerebro lee tu cambio antes de que toque main. Ahí se discute correctitud, diseño y estilo — la misma rúbrica de este curso.</p><p>Fusionar (merge) conserva la historia de la rama. Rebasear reescribe para que parezca lineal. En equipos, prefiere merge o squash según la convención del repositorio; no improvises en main.</p><aside class="drill" data-drill="ramas-fusion-y-pull-requests">
-      <p class="n">Practica ahora</p>
-      <h3>Ramas, fusión y pull requests</h3>
-      <p>¿Cuándo harías merge y cuándo rebase? Una frase para cada uno.</p>
-      <textarea data-drill-note rows="4" placeholder="Escribe aquí. Se guarda en este navegador."></textarea>
-      <p class="drill-actions"><button type="button" class="btn btn-ghost" data-hint-open aria-expanded="false">Me atoré</button></p>
-      <div class="hint-body" hidden>
-        <p class="n">Pista</p>
-        <p>Merge conserva las dos historias. Rebase reescribe la tuya encima de main. Nunca hagas rebase de una rama que ya comparte el equipo.</p>
-      </div>
-    </aside><h2 id="errores-comunes">Errores comunes</h2><ul><li>Commits gigantes que mezclan formato, lógica y secretos.</li><li>Subir .env, llaves SSH o kubeconfig. Eso no se borra del historial con un commit nuevo.</li><li>Trabajar directo en main y luego pelear con todo el mundo.</li></ul></div>
-    </section>
-
-    <section id="cortos">
-      <h2>Cortos</h2>
-      <p class="muted">Un concepto por tarjeta. Léelos en voz alta si puedes.</p>
-      <label class="tiny"><input type="checkbox" data-mark="shorts"/> Ya repasé los cortos</label>
-      <div class="shorts"><article class="short"><h3>Commit</h3><p>Un commit es un objeto inmutable. Si cambias la historia, creas commits nuevos. Por eso force-push en ramas compartidas duele.</p></article><article class="short"><h3>Rama</h3><p>main, develop o trunk son convenciones, no magia. El servidor no sabe cuál es sagrada hasta que tú proteges la rama.</p></article><article class="short"><h3>Pull request</h3><p>Es una conversación con diff. El botón verde es un despliegue social: alguien apuesta a que esto no rompe producción.</p></article><article class="short"><h3>Conflicto</h3><p>Git te pide que elijas líneas. El conflicto no es un error de Git: es dos verdades sobre el mismo archivo.</p></article></div>
-      <aside class="drill" data-drill="shorts">
-      <p class="n">Practica ahora</p>
-      <h3>Después de los cortos</h3>
-      <p>Elige un corto y explícalo sin mirar el texto.</p>
-      <textarea data-drill-note rows="4" placeholder="Escribe aquí. Se guarda en este navegador."></textarea>
-      <p class="drill-actions"><button type="button" class="btn btn-ghost" data-hint-open aria-expanded="false">Me atoré</button></p>
-      <div class="hint-body" hidden>
-        <p class="n">Pista</p>
-        <p>Di en voz alta: commit, rama, pull request o conflicto. Si te trabas, vuelve a leer solo ese corto.</p>
-      </div>
-    </aside>
-    </section>
-
-    <section id="recorrido">
-      <h2>Recorrido</h2>
-      <p class="muted">Como el walkthrough de CS50: solo para arrancar, no para sustituir el problem set.</p>
-      <ol><li>Instala Git y configura user.name y user.email.</li><li>Crea un repositorio vacío y haz tres commits pequeños con mensajes claros.</li><li>Abre una rama, cambia un archivo, publícala y abre un pull request.</li><li>Fusiona el PR y observa el grafo con git log --graph.</li></ol>
-      <aside class="drill" data-drill="walk">
-      <p class="n">Practica ahora</p>
-      <h3>Después del recorrido</h3>
-      <p>Anota el primer comando que te falló y el mensaje de error.</p>
-      <textarea data-drill-note rows="4" placeholder="Escribe aquí. Se guarda en este navegador."></textarea>
-      <p class="drill-actions"><button type="button" class="btn btn-ghost" data-hint-open aria-expanded="false">Me atoré</button></p>
-      <div class="hint-body" hidden>
-        <p class="n">Pista</p>
-        <p>Lee el error de abajo hacia arriba. «command not found» = instala Git y abre otra terminal. «permission denied» no se arregla siempre con sudo.</p>
-      </div>
-    </aside>
-    </section>
-
-    <section id="pset">
-      <h2>Problem set</h2>
-      <p class="muted">Rúbrica: <strong>correctitud</strong> — El historial se puede leer de atrás hacia adelante. · <strong>diseño</strong> — Cada commit hace una sola cosa. · <strong>estilo</strong> — Mensajes en imperativo, sin ruido, sin secretos.</p>
-      <div class="tabs">
-        <button class="tab is-on" type="button" data-tab="std">Estándar</button>
-        <button class="tab" type="button" data-tab="hacker">Hacker</button>
-      </div>
-      <div data-pane="std"><div class="task">
-      <input type="checkbox" data-task="0"/>
-      <div class="task-body"><strong>Hello, Git</strong><p>Crea un repositorio local llamado bitacora. Documenta en README.md qué es DevOps en cinco líneas. Tres commits, no uno.</p><p class="drill-actions"><button type="button" class="btn btn-ghost" data-hint-open aria-expanded="false">Me atoré</button></p>
-        <div class="hint-body" hidden><p class="n">Pista</p><p>git init bitacora; crea README.md; tres commits pequeños con git add y git commit -m. git log --oneline debe mostrar tres líneas.</p></div></div>
-    </div><div class="task">
-      <input type="checkbox" data-task="1"/>
-      <div class="task-body"><strong>Línea de tiempo</strong><p>Crea la rama experimento, cambia el README, vuelve a main y fusiónala. Deja evidencia del grafo.</p><p class="drill-actions"><button type="button" class="btn btn-ghost" data-hint-open aria-expanded="false">Me atoré</button></p>
-        <div class="hint-body" hidden><p class="n">Pista</p><p>git switch -c experimento; edita; commit; git switch main; git merge experimento. Luego git log --oneline --graph.</p></div></div>
-    </div><div class="task">
-      <input type="checkbox" data-task="2"/>
-      <div class="task-body"><strong>La plaza</strong><p>Sube el repo a GitHub o GitLab. Abre un PR aunque seas la única persona. Revísalo en la interfaz.</p><p class="drill-actions"><button type="button" class="btn btn-ghost" data-hint-open aria-expanded="false">Me atoré</button></p>
-        <div class="hint-body" hidden><p class="n">Pista</p><p>Crea el repo vacío en GitHub/GitLab, git remote add origin URL, git push -u origin main. El PR puede ser de una rama tonta hacia main.</p></div></div>
-    </div><div class="task">
-      <input type="checkbox" data-task="3"/>
-      <div class="task-body"><strong>Higiene</strong><p>Añade un .gitignore para .env, __pycache__/, node_modules/ y *.pem. Confirma que git status queda limpio.</p><p class="drill-actions"><button type="button" class="btn btn-ghost" data-hint-open aria-expanded="false">Me atoré</button></p>
-        <div class="hint-body" hidden><p class="n">Pista</p><p>Crea .gitignore con esas líneas, git add .gitignore, commit. git status debe ignorar un .env de prueba.</p></div></div>
-    </div></div>
-      <div data-pane="hacker" hidden><div class="task">
-      <input type="checkbox" data-task="4"/>
-      <div class="task-body"><strong>Arqueología</strong><p>Usa git bisect o git blame en un repo público pequeño para encontrar el commit que introdujo una línea concreta.</p><p class="drill-actions"><button type="button" class="btn btn-ghost" data-hint-open aria-expanded="false">Me atoré</button></p>
-        <div class="hint-body" hidden><p class="n">Pista</p><p>Clona un repo pequeño, git blame archivo, o git bisect start y sigue las pistas de man git-bisect.</p></div></div>
-    </div><div class="task">
-      <input type="checkbox" data-task="5"/>
-      <div class="task-body"><strong>Historia peligrosa</strong><p>Aprende git revert frente a git reset. Escribe cuándo usar cada uno. Nunca hagas reset --hard en main compartida.</p><p class="drill-actions"><button type="button" class="btn btn-ghost" data-hint-open aria-expanded="false">Me atoré</button></p>
-        <div class="hint-body" hidden><p class="n">Pista</p><p>revert crea un commit nuevo que deshace; reset mueve el puntero (peligroso en main). Escríbelo en el README del lab.</p></div></div>
-    </div></div>
-    </section>
-
-
-    <section id="laboratorio" class="lab-section">
-      <h2>Laboratorio interactivo</h2>
-      <p class="muted">Simulación local en el navegador; no ejecuta comandos en tu sistema ni se conecta a servicios externos.</p>
-      <div class="interactive-lab" data-lab="git">
-        <div class="lab-launch">
-          <div><p class="n">Reto práctico</p><h3>Grafo de commits</h3><p>Reconstruye el historial con comandos Git y deja la rama principal con la corrección integrada.</p></div>
-          <button type="button" class="btn" data-lab-open>Abrir laboratorio</button>
+      <div class="ws-hero-top-actions">
+        <div class="ws-xp-row">
+          <span class="ws-xp-badge" data-ws-xp>Nv.1 · 0 XP</span>
+          <a class="btn btn-ghost ws-campus-link" href="index.html">← Campus 3D</a>
         </div>
-        <p class="lab-load-status tiny" data-lab-load-status role="status" aria-live="polite"></p>
+        <div class="ws-route-switch-box">
+          <div class="ws-route-switch" role="group" aria-label="Selector de ruta de aprendizaje">
+            <button type="button" class="ws-route-btn is-on" data-route-opt="standard" aria-pressed="true">Estándar</button>
+            <button type="button" class="ws-route-btn" data-route-opt="hacker" aria-pressed="false">Hacker</button>
+          </div>
+          <span class="ws-route-badge" data-ws-route-badge>Ruta Estándar · guías y glosario</span>
+        </div>
       </div>
-    </section>
-
-
-    <section id="refuerzo">
-      <h2>Refuerzo</h2>
-      <p class="muted">Un ejercicio extra, después de haber leído y practicado. Si te atas, abre la pista. No es un examen.</p>
-      <aside class="drill" data-drill="encore">
-      <p class="n">Ejercicio extra</p>
-      <h3>Bitácora de un día</h3>
-      <p>Repo `hoy` con tres commits: mañana, tarde y un arreglo. Mensajes en presente: «añade», «arregla».</p>
-      <textarea data-drill-note rows="4" placeholder="Escribe aquí. Se guarda en este navegador."></textarea>
-      <p class="drill-actions"><button type="button" class="btn btn-ghost" data-hint-open aria-expanded="false">Me atoré</button></p>
-      <div class="hint-body" hidden>
-        <p class="n">Pista</p>
-        <p>git init hoy &amp;&amp; cd hoy. Crea archivos de una línea. git add + git commit tres veces. git log --oneline.</p>
+    </div>
+    <div class="ws-hero-meta">
+      <div class="ws-hero-chips"><span class="chip">Instantáneas</span><span class="chip">Ramas</span><span class="chip">Pull Request</span><span class="chip">Higiene de secretos</span></div>
+      <div class="ws-progress-meta">
+        <div class="bar"><i data-ws-bar></i></div>
+        <span class="tiny" data-ws-pct>0% completado</span>
       </div>
+    </div>
+  </section>
+
+  <nav class="ws-stepper" data-ws-stepper aria-label="Micro-lecciones del capítulo"></nav>
+
+  <div class="ws-mobile-tabs" role="tablist" aria-label="Vista móvil">
+    <button type="button" role="tab" class="ws-mobile-tab is-on" data-ws-mobile-tab="guide" aria-selected="true">Guía</button>
+    <button type="button" role="tab" class="ws-mobile-tab" data-ws-mobile-tab="lab" aria-selected="false">Laboratorio</button>
+    <button type="button" role="tab" class="ws-mobile-tab" data-ws-mobile-tab="project" aria-selected="false">Proyecto Vivo</button>
+  </div>
+
+  <div class="ws-split">
+    <div class="ws-guide-col" data-ws-col="guide" data-mobile-active="true">
+      <article class="ws-guide-card" data-ws-lesson-pane aria-live="polite"></article>
+    </div>
+    <aside class="ws-stage-col" data-ws-col="stage" data-mobile-active="false" aria-label="Espacio de práctica interactiva">
+      <div class="ws-stage-switcher" role="tablist" aria-label="Panel derecho">
+        <button type="button" role="tab" class="tab is-on" data-ws-right-tab="stage" aria-selected="true">Laboratorio del paso</button>
+        <button type="button" role="tab" class="tab" data-ws-right-tab="project" aria-selected="false">Proyecto Vivo</button>
+      </div>
+      <div data-ws-stage-host></div>
     </aside>
-    </section>
+  </div>
 
-    <section id="quiz">
-      <h2>Recuerdo activo</h2>
-      <p class="muted">Cierra las notas. Elige. El error también enseña.</p>
-      <div class="quiz"><article class="q-card" data-answer="1"><h3>¿Qué es Git, en una frase?</h3><div class="choices"><button class="choice" type="button">Un hosting de código en la nube</button><button class="choice" type="button">Un sistema de control de versiones distribuido</button><button class="choice" type="button">Un pipeline de CI</button><button class="choice" type="button">Un servidor Linux</button></div><p class="explain" hidden>Git funciona en tu máquina. GitHub es un hosting. CI es otra capa.</p></article><article class="q-card" data-answer="1"><h3>Una rama es, sobre todo:</h3><div class="choices"><button class="choice" type="button">Una copia completa del disco</button><button class="choice" type="button">Un puntero a un commit</button><button class="choice" type="button">Un usuario del equipo</button><button class="choice" type="button">Un contenedor</button></div><p class="explain" hidden>Las ramas son baratas porque son nombres, no duplicados pesados.</p></article><article class="q-card" data-answer="1"><h3>¿Para qué sirve un pull request?</h3><div class="choices"><button class="choice" type="button">Compilar el kernel</button><button class="choice" type="button">Revisar y discutir un cambio antes de fusionarlo</button><button class="choice" type="button">Borrar el historial</button><button class="choice" type="button">Crear un clúster</button></div><p class="explain" hidden>El PR es revisión humana más automatización.</p></article><article class="q-card" data-answer="1"><h3>¿Dónde debe vivir la infraestructura como código?</h3><div class="choices"><button class="choice" type="button">En un wiki</button><button class="choice" type="button">En el mismo tipo de repositorio Git que la aplicación</button><button class="choice" type="button">Solo en la consola del cloud</button><button class="choice" type="button">En un USB</button></div><p class="explain" hidden>Si no está en Git, no es reproducible.</p></article></div>
-    </section>
-
-    <section id="feynman">
+  <section class="ws-consolidation" aria-label="Consolidación y repaso">
+    <article class="ws-consolidation-card" id="feynman">
+      <p class="n">Rúbrica · Cada commit hace una sola cosa.</p>
       <h2>Cerrar y enseñar</h2>
-      <p class="muted">Explícale Git a alguien que nunca ha programado: qué problema resuelve, qué es un commit y por qué no trabajamos todos sobre el mismo archivo a la vez.</p>
-      <p><button class="btn btn-ghost" type="button" data-hide-lecture>Cerrar y enseñar</button></p>
-      <div class="feynman"><textarea data-feynman placeholder="Escribe la explicación como si el otro no hubiera visto jamás un servidor."></textarea></div>
-    </section>
+      <p class="muted">Explícale Git a alguien que nunca ha programado: qué problema resuelve, qué es un commit y por qué no trabajamos todos directo sobre <code>main</code>.</p>
+      <div class="feynman"><textarea data-feynman placeholder="Explícalo con tus palabras sin mirar arriba."></textarea></div>
+    </article>
 
-    <section id="tarjetas">
+    <article class="ws-consolidation-card" id="tarjetas">
+      <p class="n">Leitner</p>
       <h2>Tarjetas espaciadas</h2>
-      <p class="muted">Toca la carta para voltearla. «Otra vez» la devuelve a la caja 1. «La sé» la aleja 1, 3, 7, 14 o 30 días.</p>
-      <div class="flash" data-flash data-cards="[{&quot;q&quot;: &quot;¿Git es lo mismo que GitHub?&quot;, &quot;a&quot;: &quot;No. Git es el motor local de versiones. GitHub o GitLab son plazas públicas para revisar y publicar esas versiones.&quot;}, {&quot;q&quot;: &quot;¿Qué es un commit?&quot;, &quot;a&quot;: &quot;Una instantánea inmutable del proyecto, con mensaje, autor y padre.&quot;}, {&quot;q&quot;: &quot;¿Qué es una rama en Git?&quot;, &quot;a&quot;: &quot;Un puntero móvil a un commit. Es un nombre, no una copia pesada del disco.&quot;}, {&quot;q&quot;: &quot;Nombra comandos base de Git&quot;, &quot;a&quot;: &quot;clone, status, add, commit, switch/branch, merge, push y pull.&quot;}, {&quot;q&quot;: &quot;¿Para qué sirve un pull request?&quot;, &quot;a&quot;: &quot;Para revisar correctitud, diseño y estilo antes de tocar la rama principal.&quot;}]">
+      <p class="muted">Toca la carta para voltearla y reforzar memoria activa.</p>
+      <div class="flash" data-flash data-cards="[{&quot;q&quot;: &quot;¿Git es lo mismo que GitHub?&quot;, &quot;a&quot;: &quot;No. Git es el motor local de versiones. GitHub o GitLab son plazas públicas para revisar y publicar esas versiones.&quot;}, {&quot;q&quot;: &quot;¿Qué es un commit?&quot;, &quot;a&quot;: &quot;Una instantánea inmutable del proyecto, con mensaje, autor y padre.&quot;}, {&quot;q&quot;: &quot;¿Qué es una rama en Git?&quot;, &quot;a&quot;: &quot;Un puntero móvil a un commit. Es un nombre, no una copia pesada del disco.&quot;}, {&quot;q&quot;: &quot;¿Qué diferencia hay entre Fast-Forward y Fusión de tres vías?&quot;, &quot;a&quot;: &quot;Fast-Forward solo avanza el puntero porque no hubo divergencia; tres vías crea un commit de merge con dos padres.&quot;}, {&quot;q&quot;: &quot;¿Basta con borrar un secreto en el siguiente commit?&quot;, &quot;a&quot;: &quot;No: el commit anterior sigue en el historial. Hay que revocar/rotar la credencial de inmediato.&quot;}]">
         <div class="flash-inner">
           <div class="flash-face flash-front">
             <p data-q></p>
@@ -982,16 +855,23 @@ git log --oneline --graph</code></pre><aside class="drill" data-drill="comandos-
         <button class="btn btn-ghost" type="button" data-rate="again">Otra vez</button>
         <button class="btn" type="button" data-rate="ok">La sé</button>
       </div>
-    </section>
+    </article>
 
-    <section id="recursos">
-      <h2>Recursos del roadmap</h2>
-      <div class="resources"><a href="https://www.atlassian.com/git" rel="noopener" target="_blank">Atlassian Git tutorials<small>Gratis</small></a><a href="https://learngitbranching.js.org/" rel="noopener" target="_blank">Learn Git Branching<small>Interactivo</small></a><a href="https://git-scm.com/book/en/v2" rel="noopener" target="_blank">Pro Git (libro)<small>Gratis</small></a><a href="https://www.codecademy.com/learn/learn-git" rel="noopener" target="_blank">Codecademy Learn Git<small>Curso</small></a><a href="https://gitimmersion.com/index.html" rel="noopener" target="_blank">Git Immersion<small>Gratis</small></a></div>
-    </section>
+    <article class="ws-consolidation-card" id="recursos">
+      <p class="n">Profundizar</p>
+      <h2>Recursos del capítulo</h2>
+      <div class="resources"><a href="https://learngitbranching.js.org/" rel="noopener" target="_blank">Learn Git Branching<small>Interactivo</small></a><a href="https://git-scm.com/book/es/v2" rel="noopener" target="_blank">Pro Git en español (libro)<small>Gratis</small></a><a href="https://www.atlassian.com/git" rel="noopener" target="_blank">Atlassian Git tutorials<small>Gratis</small></a><a href="https://gitimmersion.com/index.html" rel="noopener" target="_blank">Git Immersion<small>Gratis</small></a></div>
+    </article>
+  </section>
 
-    <div class="week-nav"><a class="btn btn-ghost" href="temario.html">Índice</a><a class="btn" href="semana-02.html">Siguiente semana</a></div>
-  </article>
+  <div class="week-nav"><a class="btn btn-ghost" href="temario.html">Índice</a><a class="btn" href="semana-02.html">Capítulo 2 →</a></div>
 </div>
+<script type="application/json" id="chapter-data">{"schemaVersion": 1, "id": "01", "slug": "git", "labId": "git", "num": 1, "title": "Git: Controla el cambio antes de tocar producción", "shortTitle": "Git", "hours": "6–10 h", "skills": ["Instantáneas", "Ramas", "Pull Request", "Higiene de secretos"], "goal": "Dejar de temerle al historial. Toda tu aplicación y tu infraestructura vivirán versionadas en un repositorio.", "why": "En DevOps no hay magia fuera del repositorio. El código de la app, los pipelines, los manifiestos y Terraform son archivos. Si no controlas el cambio, no controlas la producción.", "rubric": {"correctness": "El historial se puede leer de atrás hacia adelante.", "design": "Cada commit hace una sola cosa.", "style": "Mensajes en imperativo, sin ruido, sin secretos."}, "glossary": {"Commit": "Una instantánea inmutable del proyecto en un instante, con autor, mensaje y referencia a su commit padre.", "Working Tree": "Tu carpeta de trabajo local donde editas archivos antes de decidir qué entra en la próxima foto.", "Staging Area": "La bandeja de preparación (`git add`): filtra exactamente qué cambios formarán parte del próximo commit.", "Rama": "Un puntero móvil ligero hacia un commit concreto (no una copia pesada del disco).", "HEAD": "El indicador de dónde estás parado ahora mismo (normalmente apunta al nombre de tu rama actual).", "Pull Request": "Una conversación con diff y guardias automáticos (CI) antes de integrar una rama en `main`.", "Fast-Forward": "Fusión sin commit extra cuando la rama destino no tuvo cambios paralelos desde que abriste la rama."}, "liveProject": {"systemName": "status-board-devops", "chapterTitle": "Hito 1 · Fundación del Repositorio Vivo", "summary": "En este curso construirás paso a paso un tablero de estado real (`status-board-devops`). Hoy nace su repositorio Git limpio, protegido contra fugas de secretos.", "defaultRepoName": "status-board-devops", "milestones": [{"id": "m-repo", "label": "Inicializar historial limpio en rama principal", "source": "terminal:basics", "artifact": "README.md · commit inicial"}, {"id": "m-branch", "label": "Aislar primer cambio de configuración en rama dedicada", "source": "terminal:branches", "artifact": "app.conf en rama feature"}, {"id": "m-hygiene", "label": "Blindar .gitignore y política de PR contra secretos", "source": "troubleshoot:ch01-secret-leak", "artifact": ".gitignore + .github/pr-check.yml"}, {"id": "m-merge", "label": "Integrar rama con historial auditable en main", "source": "terminal:three-way", "artifact": "Merge commit con trazabilidad"}], "roadmapEvolution": [{"chapter": "01", "title": "Git", "state": "active", "output": "Repo versionado + .gitignore + PR policy"}, {"chapter": "02", "title": "Automatización", "state": "upcoming", "output": "Script healthcheck.py / .js testeado"}, {"chapter": "03–05", "title": "Linux, Red, Proxy", "state": "upcoming", "output": "Servicio detrás de Nginx + TLS"}, {"chapter": "06–08", "title": "Docker, K8s, IaC", "state": "upcoming", "output": "Contenedor non-root + manifiestos + Terraform"}, {"chapter": "09–13", "title": "CI/CD, Obs, Cloud, Sec", "state": "upcoming", "output": "Pipeline completo con métricas y auditoría"}]}, "lessons": [{"id": "01-modelo-mental", "title": "El modelo mental antes de los comandos", "duration": "3 min", "summary": "Entiende cómo viaja un archivo desde tu escritorio hasta una foto inmutable antes de memorizar sintaxis.", "stage": {"kind": "visual-analogy", "title": "Analogía interactiva: El Taller de Relojería", "subtitle": "Prueba mover archivos entre zonas antes de ver los nombres técnicos de Git.", "steps": [{"id": "edit", "label": "1. Editar en la mesa", "actionLabel": "Editar app.conf y notas.tmp", "zone": "mesa", "analogyText": "En tu mesa de trabajo cambias dos cosas: la configuración real (`app.conf`) y un borrador temporal (`notas.tmp`). Nada es permanente todavía.", "gitTerm": "Working Tree (`git status`)"}, {"id": "stage", "label": "2. Elegir en bandeja", "actionLabel": "Subir solo app.conf a la bandeja", "zone": "bandeja", "analogyText": "No metes basura de tu mesa a la caja de envío. Seleccionas únicamente `app.conf` para la siguiente entrega.", "gitTerm": "Staging Area (`git add app.conf`)"}, {"id": "commit", "label": "3. Sellar foto", "actionLabel": "Sellar cápsula con etiqueta", "zone": "boveda", "analogyText": "Cierras la caja con fecha, autor y el porqué del cambio. Esa cápsula nunca se sobreescribe: si mañana algo falla, puedes volver a esta foto exacta.", "gitTerm": "Commit inmutable (`git commit -m \"...\"`)"}, {"id": "branch", "label": "4. Línea paralela", "actionLabel": "Abrir línea paralela segura", "zone": "rama", "analogyText": "Colocas un marcador de color en otra mesa para experimentar un cambio arriesgado sin tocar la vitrina principal.", "gitTerm": "Rama (`git switch -c feat/puerto`)"}]}, "standard": {"blocks": [{"type": "p", "text": "Git no es GitHub. Git es un motor local de instantáneas en tu máquina; GitHub o GitLab son las plazas públicas donde esas instantáneas se revisan y se despliegan."}, {"type": "callout", "title": "Idea clave sin jerga", "text": "Imagina que tu proyecto pasa por tres mesas: donde rayas borradores ([[Working Tree]]), la bandeja donde escoges qué sí vale la pena guardar ([[Staging Area]]) y el álbum de fotos selladas ([[Commit]])."}, {"type": "p", "text": "Interactúa con las 4 acciones del taller a la derecha. Observa cómo `notas.tmp` queda fuera de la foto porque tú decides qué entra en la bandeja."}]}, "hacker": {"blocks": [{"type": "p", "text": "Git es un grafo acíclico dirigido (DAG) direccionado por contenido (SHA-1/SHA-256). Un [[Commit]] apunta a un árbol de blobs y a sus padres; una [[Rama]] es un archivo de 41 bytes con el hash de un commit."}, {"type": "callout", "title": "Implicación de seguridad en producción", "text": "Como cada objeto es inmutable, borrar un secreto (`.env`, llave privada) en un commit posterior NO lo elimina del grafo: el objeto sigue accesible en commits ancestros hasta reescribir historia y rotar la credencial."}]}, "checkpoint": {"kind": "single-choice", "prompt": "Editaste `app.conf` y creaste un archivo temporal `debug.log` en tu carpeta. ¿Por qué existe la bandeja intermedia (`Staging Area`) antes de tomar la foto?", "options": ["Para subir automáticamente todos los archivos al servidor remoto", "Para elegir exactamente qué cambios entran en el próximo commit sin incluir ruido", "Para comprimir el disco duro y ahorrar memoria RAM"], "answer": 1, "explain": "El Staging Area te deja construir commits atómicos y limpios: separas el cambio real del ruido local."}}, {"id": "02-arquitectura-git", "title": "Arquitectura viva del flujo Git y puntos de fallo", "duration": "4 min", "summary": "Explora cada eslabón desde tu máquina hasta el Pull Request y simula qué se rompe cuando falla un nodo.", "stage": {"kind": "arch-diagram", "title": "Mapa interactivo: Del cambio local a `main`", "subtitle": "Haz clic en un nodo para inspeccionarlo o activa «Simular fallo» para ver el impacto en cadena.", "nodes": [{"id": "working-tree", "label": "Working Tree", "sublabel": "Archivos locales", "x": 66, "y": 95, "command": "git status", "normal": "Contiene tus archivos editados en disco. Es el único lugar donde modificas código o Terraform antes de registrarlo.", "failureTitle": "Trabajo directo sobre main sin aislar", "failure": "Mezclas experimentos sin terminar con código estable. Si surge una emergencia en producción, no puedes desplegar un hotfix limpio sin revertir trabajo a medias.", "cascade": ["staging-area", "local-repo"]}, {"id": "staging-area", "label": "Staging Area", "sublabel": "git add", "x": 200, "y": 95, "command": "git add <archivo>", "normal": "Actúa como aduana de calidad: filtra qué cambios van juntos en un commit atómico con propósito único.", "failureTitle": "`git add .` ciego con secretos", "failure": "Empaquetas `.env`, llaves `.pem` o carpetas `node_modules/`. Quedan grabados en el snapshot local y viajan al remoto en el próximo push.", "cascade": ["local-repo", "remote-plaza", "ci-gate"]}, {"id": "local-repo", "label": "Historial Local", "sublabel": "Commits y Ramas", "x": 334, "y": 95, "command": "git commit -m", "normal": "Almacena instantáneas inmutables en tu máquina. Una rama (`feature/*`) permite avanzar sin contaminar `main`.", "failureTitle": "Commits gigantes o force-push destructivo", "failure": "Un commit de 40 archivos vuelve inútil `git bisect`. Un `git push --force` en rama compartida reescribe commits que tu equipo ya descargó.", "cascade": ["remote-plaza"]}, {"id": "remote-plaza", "label": "Plaza / PR", "sublabel": "GitHub / GitLab", "x": 468, "y": 95, "command": "Pull Request", "normal": "Espacio de revisión humana: muestra el diff exacto, habilita comentarios sobre diseño y exige aprobaciones antes de tocar `main`.", "failureTitle": "Fusión directa sin revisión (main sin proteger)", "failure": "Un cambio sin revisar ni aprobar llega directo a la rama principal, rompiendo la trazabilidad y saltándose los controles de equipo.", "cascade": ["ci-gate"]}, {"id": "ci-gate", "label": "Guardia CI", "sublabel": "Lint · Tests · Secretos", "x": 602, "y": 95, "command": "CI Checks", "normal": "Ejecuta pruebas automáticas, escáner de secretos y linters cada vez que actualizas la rama del PR.", "failureTitle": "Pipeline deshabilitado o en rojo ignorado", "failure": "Las pruebas rotas y las credenciales filtradas llegan a producción sin alerta temprana.", "cascade": []}], "edges": [["working-tree", "staging-area"], ["staging-area", "local-repo"], ["local-repo", "remote-plaza"], ["remote-plaza", "ci-gate"]]}, "standard": {"blocks": [{"type": "p", "text": "En DevOps, la regla de oro es separar **experimentación** de **integración**. Cada nodo del diagrama protege al siguiente."}, {"type": "ul", "items": ["[[HEAD]] señala en qué rama o commit estás trabajando.", "[[Pull Request]] no es burocracia: es el control de calidad antes de fusionar a `main`.", "Si haces `git add .` sin `.gitignore`, el daño se propaga hasta el remoto."]}, {"type": "callout", "title": "Prueba en el diagrama", "text": "Haz clic en «Staging Area» y pulsa «Simular fallo» para ver cómo un error de preparación contamina el historial y dispara el guardia de CI."}]}, "hacker": {"blocks": [{"type": "p", "text": "Audita la cadena de custodia de un cambio. Ningún control aislado basta: `.gitignore` evita añadir archivos no rastreados, un hook pre-commit valida en local, y el servidor remoto impone Branch Protection + Status Checks obligatorios."}, {"type": "callout", "title": "Reto de análisis", "text": "Simula el fallo en `Staging Area` y luego en `Plaza / PR`: identifica por qué un `.gitignore` local nunca sustituye a un escáner de secretos en CI."}]}, "checkpoint": {"kind": "block-builder", "prompt": "Ordena los bloques para publicar una mejora en una rama limpia sin tocar `main` directamente:", "blocks": [{"id": "b1", "code": "git switch -c feat/healthcheck"}, {"id": "b2", "code": "git add app.conf"}, {"id": "b3", "code": "git commit -m \"feat: define puerto de healthcheck\""}, {"id": "b4", "code": "git push -u origin HEAD"}], "distractors": [{"id": "d1", "code": "git push --force origin main"}], "expectedOrder": ["b1", "b2", "b3", "b4"], "explain": "Primero creas una rama aislada (`switch -c`), preparas solo el archivo necesario (`add`), confirmas con mensaje claro (`commit`) y empujas la rama para abrir PR."}}, {"id": "03-simulador-ramas", "title": "Laboratorio en vivo: Commits, ramas y fusión", "duration": "5 min", "summary": "Ejecuta comandos Git reales en el simulador con autocompletado (Tab) y observa mutar el grafo DAG en tiempo real.", "stage": {"kind": "terminal-sandbox", "title": "Simulador de Terminal Git + Grafo DAG", "subtitle": "Usa Tab para autocompletar, ↑/↓ para historial y haz clic en cualquier nodo del grafo para inspeccionar su snapshot."}, "standard": {"blocks": [{"type": "p", "text": "Una [[Rama]] no duplica archivos: solo crea un puntero móvil. Cuando fusionas (`merge`), Git elige automáticamente entre dos estrategias:"}, {"type": "ul", "items": ["[[Fast-Forward]]: Si `main` no avanzó desde que abriste la rama, Git solo mueve el puntero hacia adelante.", "Fusión de tres vías: Si ambas ramas tienen commits nuevos, Git busca el ancestro común y crea un commit con dos padres."]}, {"type": "callout", "title": "Meta en el simulador", "text": "Completa las 4 misiones progresivas en la terminal derecha (usa los botones rápidos o `Tab` si necesitas velocidad)."}]}, "hacker": {"blocks": [{"type": "p", "text": "Modo Hacker activo: las pistas y los atajos de comando están ocultos. Cada misión corre bajo un **SLA simulado de 5:00** y presupuesto estricto de acciones."}, {"type": "callout", "title": "Criterio de eficiencia", "text": "Evita comandos redundantes (`git status`/`git log` repetidos innecesariamente). Completa las 4 misiones antes de que expire el SLA."}]}, "checkpoint": {"kind": "single-choice", "prompt": "Tienes un commit nuevo en `main` y un commit nuevo en `hotfix`, ambos partiendo de `c1`. ¿Qué ocurre al ejecutar `git merge hotfix` desde `main`?", "options": ["Git mueve `main` con Fast-Forward sin crear commit adicional", "Git crea un nuevo commit de fusión con dos padres (`main` y `hotfix`) preservando ambas historias", "Git borra los commits de `main` y los reemplaza por los de `hotfix`"], "answer": 1, "explain": "Al haber divergencia desde `c1`, no es posible hacer Fast-Forward; Git realiza una fusión de tres vías con dos padres."}}, {"id": "04-rompe-y-arregla", "title": "Rompe y Arregla: Fuga de secretos y pipeline en rojo", "duration": "4 min", "summary": "Diagnostica un incidente real en los logs del pipeline, corrige `.gitignore` y la política de PR, y pásalo a verde.", "stage": {"kind": "troubleshoot-lab", "scenarioId": "ch01-secret-leak", "title": "Incidente #01: Pipeline CI en rojo tras push a `feat/api-key`", "subtitle": "Inspecciona los logs, corrige los archivos del repositorio y vuelve a ejecutar la verificación.", "logs": [{"level": "INFO", "ts": "09:14:01", "msg": "Runner initialized · checking branch feat/api-key (commit a83f91c)"}, {"level": "WARN", "ts": "09:14:02", "msg": "Untracked noise detected: __pycache__/app.cpython-312.pyc not covered by .gitignore"}, {"level": "ERROR", "ts": "09:14:03", "msg": "SecretScanner FAIL: AWS_SECRET_ACCESS_KEY leaked in .env (tracked in commit)"}, {"level": "ERROR", "ts": "09:14:04", "msg": "IgnorePolicy FAIL: .gitignore must exclude .env, *.pem and __pycache__/"}, {"level": "ERROR", "ts": "09:14:05", "msg": "PRGate FAIL: target_branch='prod-legacy' is invalid (expected 'main') and allow_secrets=true is forbidden"}], "files": [{"name": ".gitignore", "language": "gitignore", "initial": "# Reglas incompletas\n*.log\n.DS_Store\n", "hint": "Agrega líneas para ignorar `.env`, `*.pem`, `__pycache__/` y `node_modules/` (en modo Hacker también `*.key`)."}, {"name": ".github/pr-check.yml", "language": "yaml", "initial": "pr_policy:\n  target_branch: prod-legacy\n  require_review: false\n  allow_secrets: true\n", "hint": "Cambia `target_branch: main`, `require_review: true` y `allow_secrets: false`."}], "hints": ["Filtra los logs por ERROR: verás dos problemas concretos, uno en `.gitignore` y otro en `.github/pr-check.yml`.", "En `.gitignore`, añade `.env`, `*.pem` y `__pycache__/`. En `.github/pr-check.yml`, exige revisión humana y prohíbe secretos.", "Asegura exactamente: `target_branch: main`, `require_review: true` y `allow_secrets: false`."]}, "standard": {"blocks": [{"type": "p", "text": "Uno de los errores más caros en DevOps es subir `.env` o llaves `.pem` al repositorio. Cuando eso pasa, el pipeline de CI debe detener el cambio antes de que llegue a `main`."}, {"type": "callout", "title": "Cómo abordar el incidente", "text": "1) Filtra los logs en la pestaña derecha por `ERROR`. 2) Corrige `.gitignore` para bloquear secretos y artefactos. 3) Endurece `.github/pr-check.yml` y pulsa «Ejecutar Pipeline CI»."}]}, "hacker": {"blocks": [{"type": "p", "text": "El build de integración acaba de fallar con `EXIT 1`. El equipo anterior dejó permisividad de secretos y reglas incompletas."}, {"type": "callout", "title": "Requisitos de endurecimiento (sin pistas)", "text": "Además de `.env`, `*.pem` y `__pycache__/`, tu `.gitignore` debe cubrir archivos `*.key` y `node_modules/`, y la política de PR debe bloquear secretos con revisión obligatoria hacia `main`."}]}, "checkpoint": {"kind": "single-choice", "prompt": "Alguien empujó por error una API key dentro de `.env` a una rama pública en GitHub. Ya la agregaste a `.gitignore` y la quitaste del último commit. ¿Qué falta obligatoriamente?", "options": ["Nada, al borrarla en el último commit nadie puede verla", "Rotar/revocar esa API key de inmediato y limpiar el historial si aplica, porque sigue en commits anteriores", "Renombrar la rama a `private`"], "answer": 1, "explain": "Todo secreto que tocó un repositorio compartido se considera comprometido: primero se revoca/rota, luego se sanea el historial."}}, {"id": "05-proyecto-vivo", "title": "Tu Proyecto Integrador Vivo + Síntesis Feynman", "duration": "4 min", "summary": "Conecta lo aprendido con el repositorio base del curso (`status-board-devops`) y consolida en memoria activa.", "stage": {"kind": "live-project", "title": "Proyecto Integrador Vivo · Evolución del Sistema", "subtitle": "Cada capítulo suma una capa real sobre el mismo sistema hasta desplegarlo en la nube."}, "standard": {"blocks": [{"type": "p", "text": "Este curso no termina con preguntas sueltas: desde hoy construyes **status-board-devops**, un servicio pequeño, observable y reproducible que evolucionará contigo hasta el capítulo 13."}, {"type": "ul", "items": ["En el **Capítulo 1** nace su repositorio Git limpio con ramas y `.gitignore`.", "En el **Capítulo 2** le añadirás su primer script de verificación automática.", "Revisa el panel derecho para verificar tus hitos de hoy y nombrar tu repositorio."]}]}, "hacker": {"blocks": [{"type": "p", "text": "Tu artefacto del Capítulo 1 define la base de auditoría para todo el sistema: historial lineal o merge commits limpios, cero secretos rastreados y política de PR activa."}, {"type": "callout", "title": "Criterio de aceptación del hito", "text": "Completa los 4 hitos del Proyecto Vivo en el panel derecho antes de pasar al Capítulo 2 (Automatización)."}]}, "checkpoint": {"kind": "single-choice", "prompt": "Según la rúbrica del curso (Correctitud, Diseño, Estilo), ¿qué define a un buen repositorio base para DevOps?", "options": ["Un único commit inicial llamado `final` con todo mezclado", "Historial legible donde cada commit hace una sola cosa, mensajes en imperativo y cero secretos", "Guardar contraseñas en un archivo `secrets.txt` cifrado con Base64"], "answer": 1, "explain": "Un historial atómico y limpio permite auditar, hacer rollback con seguridad y revisar cambios rápido."}}], "feynman": "Explícale Git a alguien que nunca ha programado: qué problema resuelve, qué es un commit y por qué no trabajamos todos directo sobre `main`.", "flash": [["¿Git es lo mismo que GitHub?", "No. Git es el motor local de versiones. GitHub o GitLab son plazas públicas para revisar y publicar esas versiones."], ["¿Qué es un commit?", "Una instantánea inmutable del proyecto, con mensaje, autor y padre."], ["¿Qué es una rama en Git?", "Un puntero móvil a un commit. Es un nombre, no una copia pesada del disco."], ["¿Qué diferencia hay entre Fast-Forward y Fusión de tres vías?", "Fast-Forward solo avanza el puntero porque no hubo divergencia; tres vías crea un commit de merge con dos padres."], ["¿Basta con borrar un secreto en el siguiente commit?", "No: el commit anterior sigue en el historial. Hay que revocar/rotar la credencial de inmediato."]], "resources": [["Learn Git Branching", "https://learngitbranching.js.org/", "Interactivo"], ["Pro Git en español (libro)", "https://git-scm.com/book/es/v2", "Gratis"], ["Atlassian Git tutorials", "https://www.atlassian.com/git", "Gratis"], ["Git Immersion", "https://gitimmersion.com/index.html", "Gratis"]]}</script>
+<script type="module">
+  import { initChapterWorkspace } from "./assets/components/chapter-workspace.mjs";
+  const root = document.querySelector("[data-chapter-workspace]");
+  if (root) initChapterWorkspace(root);
+</script>
 </main>
   
   <footer class="site-footer">

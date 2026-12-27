@@ -1,0 +1,477 @@
+{
+  "schemaVersion": 1,
+  "id": "01",
+  "slug": "git",
+  "labId": "git",
+  "num": 1,
+  "title": "Git: Controla el cambio antes de tocar producción",
+  "shortTitle": "Git",
+  "hours": "6–10 h",
+  "skills": ["Instantáneas", "Ramas", "Pull Request", "Higiene de secretos"],
+  "goal": "Dejar de temerle al historial. Toda tu aplicación y tu infraestructura vivirán versionadas en un repositorio.",
+  "why": "En DevOps no hay magia fuera del repositorio. El código de la app, los pipelines, los manifiestos y Terraform son archivos. Si no controlas el cambio, no controlas la producción.",
+  "rubric": {
+    "correctness": "El historial se puede leer de atrás hacia adelante.",
+    "design": "Cada commit hace una sola cosa.",
+    "style": "Mensajes en imperativo, sin ruido, sin secretos."
+  },
+  "glossary": {
+    "Commit": "Una instantánea inmutable del proyecto en un instante, con autor, mensaje y referencia a su commit padre.",
+    "Working Tree": "Tu carpeta de trabajo local donde editas archivos antes de decidir qué entra en la próxima foto.",
+    "Staging Area": "La bandeja de preparación (`git add`): filtra exactamente qué cambios formarán parte del próximo commit.",
+    "Rama": "Un puntero móvil ligero hacia un commit concreto (no una copia pesada del disco).",
+    "HEAD": "El indicador de dónde estás parado ahora mismo (normalmente apunta al nombre de tu rama actual).",
+    "Pull Request": "Una conversación con diff y guardias automáticos (CI) antes de integrar una rama en `main`.",
+    "Fast-Forward": "Fusión sin commit extra cuando la rama destino no tuvo cambios paralelos desde que abriste la rama."
+  },
+  "liveProject": {
+    "systemName": "status-board-devops",
+    "chapterTitle": "Hito 1 · Fundación del Repositorio Vivo",
+    "summary": "En este curso construirás paso a paso un tablero de estado real (`status-board-devops`). Hoy nace su repositorio Git limpio, protegido contra fugas de secretos.",
+    "defaultRepoName": "status-board-devops",
+    "milestones": [
+      {
+        "id": "m-repo",
+        "label": "Inicializar historial limpio en rama principal",
+        "source": "terminal:basics",
+        "artifact": "README.md · commit inicial"
+      },
+      {
+        "id": "m-branch",
+        "label": "Aislar primer cambio de configuración en rama dedicada",
+        "source": "terminal:branches",
+        "artifact": "app.conf en rama feature"
+      },
+      {
+        "id": "m-hygiene",
+        "label": "Blindar .gitignore y política de PR contra secretos",
+        "source": "troubleshoot:ch01-secret-leak",
+        "artifact": ".gitignore + .github/pr-check.yml"
+      },
+      {
+        "id": "m-merge",
+        "label": "Integrar rama con historial auditable en main",
+        "source": "terminal:three-way",
+        "artifact": "Merge commit con trazabilidad"
+      }
+    ],
+    "roadmapEvolution": [
+      { "chapter": "01", "title": "Git", "state": "active", "output": "Repo versionado + .gitignore + PR policy" },
+      { "chapter": "02", "title": "Automatización", "state": "upcoming", "output": "Script healthcheck.py / .js testeado" },
+      { "chapter": "03–05", "title": "Linux, Red, Proxy", "state": "upcoming", "output": "Servicio detrás de Nginx + TLS" },
+      { "chapter": "06–08", "title": "Docker, K8s, IaC", "state": "upcoming", "output": "Contenedor non-root + manifiestos + Terraform" },
+      { "chapter": "09–13", "title": "CI/CD, Obs, Cloud, Sec", "state": "upcoming", "output": "Pipeline completo con métricas y auditoría" }
+    ]
+  },
+  "lessons": [
+    {
+      "id": "01-modelo-mental",
+      "title": "El modelo mental antes de los comandos",
+      "duration": "3 min",
+      "summary": "Entiende cómo viaja un archivo desde tu escritorio hasta una foto inmutable antes de memorizar sintaxis.",
+      "stage": {
+        "kind": "visual-analogy",
+        "title": "Analogía interactiva: El Taller de Relojería",
+        "subtitle": "Prueba mover archivos entre zonas antes de ver los nombres técnicos de Git.",
+        "steps": [
+          {
+            "id": "edit",
+            "label": "1. Editar en la mesa",
+            "actionLabel": "Editar app.conf y notas.tmp",
+            "zone": "mesa",
+            "analogyText": "En tu mesa de trabajo cambias dos cosas: la configuración real (`app.conf`) y un borrador temporal (`notas.tmp`). Nada es permanente todavía.",
+            "gitTerm": "Working Tree (`git status`)"
+          },
+          {
+            "id": "stage",
+            "label": "2. Elegir en bandeja",
+            "actionLabel": "Subir solo app.conf a la bandeja",
+            "zone": "bandeja",
+            "analogyText": "No metes basura de tu mesa a la caja de envío. Seleccionas únicamente `app.conf` para la siguiente entrega.",
+            "gitTerm": "Staging Area (`git add app.conf`)"
+          },
+          {
+            "id": "commit",
+            "label": "3. Sellar foto",
+            "actionLabel": "Sellar cápsula con etiqueta",
+            "zone": "boveda",
+            "analogyText": "Cierras la caja con fecha, autor y el porqué del cambio. Esa cápsula nunca se sobreescribe: si mañana algo falla, puedes volver a esta foto exacta.",
+            "gitTerm": "Commit inmutable (`git commit -m \"...\"`)"
+          },
+          {
+            "id": "branch",
+            "label": "4. Línea paralela",
+            "actionLabel": "Abrir línea paralela segura",
+            "zone": "rama",
+            "analogyText": "Colocas un marcador de color en otra mesa para experimentar un cambio arriesgado sin tocar la vitrina principal.",
+            "gitTerm": "Rama (`git switch -c feat/puerto`)"
+          }
+        ]
+      },
+      "standard": {
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Git no es GitHub. Git es un motor local de instantáneas en tu máquina; GitHub o GitLab son las plazas públicas donde esas instantáneas se revisan y se despliegan."
+          },
+          {
+            "type": "callout",
+            "title": "Idea clave sin jerga",
+            "text": "Imagina que tu proyecto pasa por tres mesas: donde rayas borradores ([[Working Tree]]), la bandeja donde escoges qué sí vale la pena guardar ([[Staging Area]]) y el álbum de fotos selladas ([[Commit]])."
+          },
+          {
+            "type": "p",
+            "text": "Interactúa con las 4 acciones del taller a la derecha. Observa cómo `notas.tmp` queda fuera de la foto porque tú decides qué entra en la bandeja."
+          }
+        ]
+      },
+      "hacker": {
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Git es un grafo acíclico dirigido (DAG) direccionado por contenido (SHA-1/SHA-256). Un [[Commit]] apunta a un árbol de blobs y a sus padres; una [[Rama]] es un archivo de 41 bytes con el hash de un commit."
+          },
+          {
+            "type": "callout",
+            "title": "Implicación de seguridad en producción",
+            "text": "Como cada objeto es inmutable, borrar un secreto (`.env`, llave privada) en un commit posterior NO lo elimina del grafo: el objeto sigue accesible en commits ancestros hasta reescribir historia y rotar la credencial."
+          }
+        ]
+      },
+      "checkpoint": {
+        "kind": "single-choice",
+        "prompt": "Editaste `app.conf` y creaste un archivo temporal `debug.log` en tu carpeta. ¿Por qué existe la bandeja intermedia (`Staging Area`) antes de tomar la foto?",
+        "options": [
+          "Para subir automáticamente todos los archivos al servidor remoto",
+          "Para elegir exactamente qué cambios entran en el próximo commit sin incluir ruido",
+          "Para comprimir el disco duro y ahorrar memoria RAM"
+        ],
+        "answer": 1,
+        "explain": "El Staging Area te deja construir commits atómicos y limpios: separas el cambio real del ruido local."
+      }
+    },
+    {
+      "id": "02-arquitectura-git",
+      "title": "Arquitectura viva del flujo Git y puntos de fallo",
+      "duration": "4 min",
+      "summary": "Explora cada eslabón desde tu máquina hasta el Pull Request y simula qué se rompe cuando falla un nodo.",
+      "stage": {
+        "kind": "arch-diagram",
+        "title": "Mapa interactivo: Del cambio local a `main`",
+        "subtitle": "Haz clic en un nodo para inspeccionarlo o activa «Simular fallo» para ver el impacto en cadena.",
+        "nodes": [
+          {
+            "id": "working-tree",
+            "label": "Working Tree",
+            "sublabel": "Archivos locales",
+            "x": 66,
+            "y": 95,
+            "command": "git status",
+            "normal": "Contiene tus archivos editados en disco. Es el único lugar donde modificas código o Terraform antes de registrarlo.",
+            "failureTitle": "Trabajo directo sobre main sin aislar",
+            "failure": "Mezclas experimentos sin terminar con código estable. Si surge una emergencia en producción, no puedes desplegar un hotfix limpio sin revertir trabajo a medias.",
+            "cascade": ["staging-area", "local-repo"]
+          },
+          {
+            "id": "staging-area",
+            "label": "Staging Area",
+            "sublabel": "git add",
+            "x": 200,
+            "y": 95,
+            "command": "git add <archivo>",
+            "normal": "Actúa como aduana de calidad: filtra qué cambios van juntos en un commit atómico con propósito único.",
+            "failureTitle": "`git add .` ciego con secretos",
+            "failure": "Empaquetas `.env`, llaves `.pem` o carpetas `node_modules/`. Quedan grabados en el snapshot local y viajan al remoto en el próximo push.",
+            "cascade": ["local-repo", "remote-plaza", "ci-gate"]
+          },
+          {
+            "id": "local-repo",
+            "label": "Historial Local",
+            "sublabel": "Commits y Ramas",
+            "x": 334,
+            "y": 95,
+            "command": "git commit -m",
+            "normal": "Almacena instantáneas inmutables en tu máquina. Una rama (`feature/*`) permite avanzar sin contaminar `main`.",
+            "failureTitle": "Commits gigantes o force-push destructivo",
+            "failure": "Un commit de 40 archivos vuelve inútil `git bisect`. Un `git push --force` en rama compartida reescribe commits que tu equipo ya descargó.",
+            "cascade": ["remote-plaza"]
+          },
+          {
+            "id": "remote-plaza",
+            "label": "Plaza / PR",
+            "sublabel": "GitHub / GitLab",
+            "x": 468,
+            "y": 95,
+            "command": "Pull Request",
+            "normal": "Espacio de revisión humana: muestra el diff exacto, habilita comentarios sobre diseño y exige aprobaciones antes de tocar `main`.",
+            "failureTitle": "Fusión directa sin revisión (main sin proteger)",
+            "failure": "Un cambio sin revisar ni aprobar llega directo a la rama principal, rompiendo la trazabilidad y saltándose los controles de equipo.",
+            "cascade": ["ci-gate"]
+          },
+          {
+            "id": "ci-gate",
+            "label": "Guardia CI",
+            "sublabel": "Lint · Tests · Secretos",
+            "x": 602,
+            "y": 95,
+            "command": "CI Checks",
+            "normal": "Ejecuta pruebas automáticas, escáner de secretos y linters cada vez que actualizas la rama del PR.",
+            "failureTitle": "Pipeline deshabilitado o en rojo ignorado",
+            "failure": "Las pruebas rotas y las credenciales filtradas llegan a producción sin alerta temprana.",
+            "cascade": []
+          }
+        ],
+        "edges": [
+          ["working-tree", "staging-area"],
+          ["staging-area", "local-repo"],
+          ["local-repo", "remote-plaza"],
+          ["remote-plaza", "ci-gate"]
+        ]
+      },
+      "standard": {
+        "blocks": [
+          {
+            "type": "p",
+            "text": "En DevOps, la regla de oro es separar **experimentación** de **integración**. Cada nodo del diagrama protege al siguiente."
+          },
+          {
+            "type": "ul",
+            "items": [
+              "[[HEAD]] señala en qué rama o commit estás trabajando.",
+              "[[Pull Request]] no es burocracia: es el control de calidad antes de fusionar a `main`.",
+              "Si haces `git add .` sin `.gitignore`, el daño se propaga hasta el remoto."
+            ]
+          },
+          {
+            "type": "callout",
+            "title": "Prueba en el diagrama",
+            "text": "Haz clic en «Staging Area» y pulsa «Simular fallo» para ver cómo un error de preparación contamina el historial y dispara el guardia de CI."
+          }
+        ]
+      },
+      "hacker": {
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Audita la cadena de custodia de un cambio. Ningún control aislado basta: `.gitignore` evita añadir archivos no rastreados, un hook pre-commit valida en local, y el servidor remoto impone Branch Protection + Status Checks obligatorios."
+          },
+          {
+            "type": "callout",
+            "title": "Reto de análisis",
+            "text": "Simula el fallo en `Staging Area` y luego en `Plaza / PR`: identifica por qué un `.gitignore` local nunca sustituye a un escáner de secretos en CI."
+          }
+        ]
+      },
+      "checkpoint": {
+        "kind": "block-builder",
+        "prompt": "Ordena los bloques para publicar una mejora en una rama limpia sin tocar `main` directamente:",
+        "blocks": [
+          { "id": "b1", "code": "git switch -c feat/healthcheck" },
+          { "id": "b2", "code": "git add app.conf" },
+          { "id": "b3", "code": "git commit -m \"feat: define puerto de healthcheck\"" },
+          { "id": "b4", "code": "git push -u origin HEAD" }
+        ],
+        "distractors": [
+          { "id": "d1", "code": "git push --force origin main" }
+        ],
+        "expectedOrder": ["b1", "b2", "b3", "b4"],
+        "explain": "Primero creas una rama aislada (`switch -c`), preparas solo el archivo necesario (`add`), confirmas con mensaje claro (`commit`) y empujas la rama para abrir PR."
+      }
+    },
+    {
+      "id": "03-simulador-ramas",
+      "title": "Laboratorio en vivo: Commits, ramas y fusión",
+      "duration": "5 min",
+      "summary": "Ejecuta comandos Git reales en el simulador con autocompletado (Tab) y observa mutar el grafo DAG en tiempo real.",
+      "stage": {
+        "kind": "terminal-sandbox",
+        "title": "Simulador de Terminal Git + Grafo DAG",
+        "subtitle": "Usa Tab para autocompletar, ↑/↓ para historial y haz clic en cualquier nodo del grafo para inspeccionar su snapshot."
+      },
+      "standard": {
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Una [[Rama]] no duplica archivos: solo crea un puntero móvil. Cuando fusionas (`merge`), Git elige automáticamente entre dos estrategias:"
+          },
+          {
+            "type": "ul",
+            "items": [
+              "[[Fast-Forward]]: Si `main` no avanzó desde que abriste la rama, Git solo mueve el puntero hacia adelante.",
+              "Fusión de tres vías: Si ambas ramas tienen commits nuevos, Git busca el ancestro común y crea un commit con dos padres."
+            ]
+          },
+          {
+            "type": "callout",
+            "title": "Meta en el simulador",
+            "text": "Completa las 4 misiones progresivas en la terminal derecha (usa los botones rápidos o `Tab` si necesitas velocidad)."
+          }
+        ]
+      },
+      "hacker": {
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Modo Hacker activo: las pistas y los atajos de comando están ocultos. Cada misión corre bajo un **SLA simulado de 5:00** y presupuesto estricto de acciones."
+          },
+          {
+            "type": "callout",
+            "title": "Criterio de eficiencia",
+            "text": "Evita comandos redundantes (`git status`/`git log` repetidos innecesariamente). Completa las 4 misiones antes de que expire el SLA."
+          }
+        ]
+      },
+      "checkpoint": {
+        "kind": "single-choice",
+        "prompt": "Tienes un commit nuevo en `main` y un commit nuevo en `hotfix`, ambos partiendo de `c1`. ¿Qué ocurre al ejecutar `git merge hotfix` desde `main`?",
+        "options": [
+          "Git mueve `main` con Fast-Forward sin crear commit adicional",
+          "Git crea un nuevo commit de fusión con dos padres (`main` y `hotfix`) preservando ambas historias",
+          "Git borra los commits de `main` y los reemplaza por los de `hotfix`"
+        ],
+        "answer": 1,
+        "explain": "Al haber divergencia desde `c1`, no es posible hacer Fast-Forward; Git realiza una fusión de tres vías con dos padres."
+      }
+    },
+    {
+      "id": "04-rompe-y-arregla",
+      "title": "Rompe y Arregla: Fuga de secretos y pipeline en rojo",
+      "duration": "4 min",
+      "summary": "Diagnostica un incidente real en los logs del pipeline, corrige `.gitignore` y la política de PR, y pásalo a verde.",
+      "stage": {
+        "kind": "troubleshoot-lab",
+        "scenarioId": "ch01-secret-leak",
+        "title": "Incidente #01: Pipeline CI en rojo tras push a `feat/api-key`",
+        "subtitle": "Inspecciona los logs, corrige los archivos del repositorio y vuelve a ejecutar la verificación.",
+        "logs": [
+          { "level": "INFO", "ts": "09:14:01", "msg": "Runner initialized · checking branch feat/api-key (commit a83f91c)" },
+          { "level": "WARN", "ts": "09:14:02", "msg": "Untracked noise detected: __pycache__/app.cpython-312.pyc not covered by .gitignore" },
+          { "level": "ERROR", "ts": "09:14:03", "msg": "SecretScanner FAIL: AWS_SECRET_ACCESS_KEY leaked in .env (tracked in commit)" },
+          { "level": "ERROR", "ts": "09:14:04", "msg": "IgnorePolicy FAIL: .gitignore must exclude .env, *.pem and __pycache__/" },
+          { "level": "ERROR", "ts": "09:14:05", "msg": "PRGate FAIL: target_branch='prod-legacy' is invalid (expected 'main') and allow_secrets=true is forbidden" }
+        ],
+        "files": [
+          {
+            "name": ".gitignore",
+            "language": "gitignore",
+            "initial": "# Reglas incompletas\n*.log\n.DS_Store\n",
+            "hint": "Agrega líneas para ignorar `.env`, `*.pem`, `__pycache__/` y `node_modules/` (en modo Hacker también `*.key`)."
+          },
+          {
+            "name": ".github/pr-check.yml",
+            "language": "yaml",
+            "initial": "pr_policy:\n  target_branch: prod-legacy\n  require_review: false\n  allow_secrets: true\n",
+            "hint": "Cambia `target_branch: main`, `require_review: true` y `allow_secrets: false`."
+          }
+        ],
+        "hints": [
+          "Filtra los logs por ERROR: verás dos problemas concretos, uno en `.gitignore` y otro en `.github/pr-check.yml`.",
+          "En `.gitignore`, añade `.env`, `*.pem` y `__pycache__/`. En `.github/pr-check.yml`, exige revisión humana y prohíbe secretos.",
+          "Asegura exactamente: `target_branch: main`, `require_review: true` y `allow_secrets: false`."
+        ]
+      },
+      "standard": {
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Uno de los errores más caros en DevOps es subir `.env` o llaves `.pem` al repositorio. Cuando eso pasa, el pipeline de CI debe detener el cambio antes de que llegue a `main`."
+          },
+          {
+            "type": "callout",
+            "title": "Cómo abordar el incidente",
+            "text": "1) Filtra los logs en la pestaña derecha por `ERROR`. 2) Corrige `.gitignore` para bloquear secretos y artefactos. 3) Endurece `.github/pr-check.yml` y pulsa «Ejecutar Pipeline CI»."
+          }
+        ]
+      },
+      "hacker": {
+        "blocks": [
+          {
+            "type": "p",
+            "text": "El build de integración acaba de fallar con `EXIT 1`. El equipo anterior dejó permisividad de secretos y reglas incompletas."
+          },
+          {
+            "type": "callout",
+            "title": "Requisitos de endurecimiento (sin pistas)",
+            "text": "Además de `.env`, `*.pem` y `__pycache__/`, tu `.gitignore` debe cubrir archivos `*.key` y `node_modules/`, y la política de PR debe bloquear secretos con revisión obligatoria hacia `main`."
+          }
+        ]
+      },
+      "checkpoint": {
+        "kind": "single-choice",
+        "prompt": "Alguien empujó por error una API key dentro de `.env` a una rama pública en GitHub. Ya la agregaste a `.gitignore` y la quitaste del último commit. ¿Qué falta obligatoriamente?",
+        "options": [
+          "Nada, al borrarla en el último commit nadie puede verla",
+          "Rotar/revocar esa API key de inmediato y limpiar el historial si aplica, porque sigue en commits anteriores",
+          "Renombrar la rama a `private`"
+        ],
+        "answer": 1,
+        "explain": "Todo secreto que tocó un repositorio compartido se considera comprometido: primero se revoca/rota, luego se sanea el historial."
+      }
+    },
+    {
+      "id": "05-proyecto-vivo",
+      "title": "Tu Proyecto Integrador Vivo + Síntesis Feynman",
+      "duration": "4 min",
+      "summary": "Conecta lo aprendido con el repositorio base del curso (`status-board-devops`) y consolida en memoria activa.",
+      "stage": {
+        "kind": "live-project",
+        "title": "Proyecto Integrador Vivo · Evolución del Sistema",
+        "subtitle": "Cada capítulo suma una capa real sobre el mismo sistema hasta desplegarlo en la nube."
+      },
+      "standard": {
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Este curso no termina con preguntas sueltas: desde hoy construyes **status-board-devops**, un servicio pequeño, observable y reproducible que evolucionará contigo hasta el capítulo 13."
+          },
+          {
+            "type": "ul",
+            "items": [
+              "En el **Capítulo 1** nace su repositorio Git limpio con ramas y `.gitignore`.",
+              "En el **Capítulo 2** le añadirás su primer script de verificación automática.",
+              "Revisa el panel derecho para verificar tus hitos de hoy y nombrar tu repositorio."
+            ]
+          }
+        ]
+      },
+      "hacker": {
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Tu artefacto del Capítulo 1 define la base de auditoría para todo el sistema: historial lineal o merge commits limpios, cero secretos rastreados y política de PR activa."
+          },
+          {
+            "type": "callout",
+            "title": "Criterio de aceptación del hito",
+            "text": "Completa los 4 hitos del Proyecto Vivo en el panel derecho antes de pasar al Capítulo 2 (Automatización)."
+          }
+        ]
+      },
+      "checkpoint": {
+        "kind": "single-choice",
+        "prompt": "Según la rúbrica del curso (Correctitud, Diseño, Estilo), ¿qué define a un buen repositorio base para DevOps?",
+        "options": [
+          "Un único commit inicial llamado `final` con todo mezclado",
+          "Historial legible donde cada commit hace una sola cosa, mensajes en imperativo y cero secretos",
+          "Guardar contraseñas en un archivo `secrets.txt` cifrado con Base64"
+        ],
+        "answer": 1,
+        "explain": "Un historial atómico y limpio permite auditar, hacer rollback con seguridad y revisar cambios rápido."
+      }
+    }
+  ],
+  "feynman": "Explícale Git a alguien que nunca ha programado: qué problema resuelve, qué es un commit y por qué no trabajamos todos directo sobre `main`.",
+  "flash": [
+    ["¿Git es lo mismo que GitHub?", "No. Git es el motor local de versiones. GitHub o GitLab son plazas públicas para revisar y publicar esas versiones."],
+    ["¿Qué es un commit?", "Una instantánea inmutable del proyecto, con mensaje, autor y padre."],
+    ["¿Qué es una rama en Git?", "Un puntero móvil a un commit. Es un nombre, no una copia pesada del disco."],
+    ["¿Qué diferencia hay entre Fast-Forward y Fusión de tres vías?", "Fast-Forward solo avanza el puntero porque no hubo divergencia; tres vías crea un commit de merge con dos padres."],
+    ["¿Basta con borrar un secreto en el siguiente commit?", "No: el commit anterior sigue en el historial. Hay que revocar/rotar la credencial de inmediato."]
+  ],
+  "resources": [
+    ["Learn Git Branching", "https://learngitbranching.js.org/", "Interactivo"],
+    ["Pro Git en español (libro)", "https://git-scm.com/book/es/v2", "Gratis"],
+    ["Atlassian Git tutorials", "https://www.atlassian.com/git", "Gratis"],
+    ["Git Immersion", "https://gitimmersion.com/index.html", "Gratis"]
+  ]
+}

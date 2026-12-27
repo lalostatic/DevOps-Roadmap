@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
-  <title>Semana 6: Contenedores · DevOps Roadmap</title>
+  <title>Capítulo 6: Contenedores Docker · DevOps Roadmap</title>
   <meta name="description" content="Un curso para aprender a construir, publicar y operar software con criterio. Piso bajo, techo alto: se puede empezar sin experiencia y terminar pensando como ingeniera o ingeniero de plataformas."/>
   <meta name="theme-color" content="#f6f7f9"/>
   <script>
@@ -20,7 +20,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes"/>
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
   <meta name="apple-mobile-web-app-title" content="DevOps Roadmap"/>
-  <meta property="og:title" content="Semana 6: Contenedores · DevOps Roadmap"/>
+  <meta property="og:title" content="Capítulo 6: Contenedores Docker · DevOps Roadmap"/>
   <meta property="og:description" content="Un curso para aprender a construir, publicar y operar software con criterio. Piso bajo, techo alto: se puede empezar sin experiencia y terminar pensando como ingeniera o ingeniero de plataformas."/>
   <meta property="og:type" content="website"/>
   <meta property="og:image" content="assets/og.jpg"/>
@@ -32,9 +32,9 @@
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500&family=IBM+Plex+Mono:wght@400&family=Source+Sans+3:wght@400;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'"/>
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500&family=IBM+Plex+Mono:wght@400&family=Source+Sans+3:wght@400;600;700&display=swap"/></noscript>
   <link rel="stylesheet" href="assets/app.css?v=8"/>
-  
+  <link rel="stylesheet" href="assets/styles/workspace.css"/><link rel="stylesheet" href="assets/styles/game3d.css"/>
 </head>
-<body class="is-read">
+<body class="is-read is-workspace">
   <a class="skip" href="#contenido">Saltar al contenido</a>
   <header class="site-header">
     <div class="wrap">
@@ -776,186 +776,70 @@
 </div>
 
   <main id="contenido">
-<div class="read-progress" aria-hidden="true"><i data-read-bar></i></div>
-<div class="wrap week-layout" data-week="06" data-tasks="6">
-  <aside class="toc">
-    <p class="n">En esta semana</p>
-    <a href="#resumen">Resumen</a>
-    <a href="#conferencia">Conferencia</a>
-    <a class="toc-sub" href="#que-es-un-contenedor">Qué es un contenedor</a><a class="toc-sub" href="#lo-que-debes-practicar">Lo que debes practicar</a>
-    <a href="#cortos">Cortos</a>
-    <a href="#recorrido">Recorrido</a>
-    <a href="#pset">Problem set</a>
-    <a href="#laboratorio">Laboratorio</a>
-    <a href="#refuerzo">Refuerzo</a>
-    <a href="#quiz">Recuerdo</a>
-    <a href="#feynman">Feynman</a>
-    <a href="#tarjetas">Tarjetas</a>
-    <a href="#recursos">Recursos</a>
-    <p class="n toc-k">Curso</p>
-    <a href="semana-01.html">01 Git</a><a href="semana-02.html">02 Un lenguaje de programación</a><a href="semana-03.html">03 Linux y scripting</a><a href="semana-04.html">04 Redes y seguridad</a><a href="semana-05.html">05 Administración de servidores</a><a href="semana-06.html" class="is-active">06 Contenedores</a><a href="semana-07.html">07 Orquestación de contenedores</a><a href="semana-08.html">08 Infraestructura como código</a><a href="semana-09.html">09 CI/CD</a><a href="semana-10.html">10 Monitoreo y observabilidad</a><a href="semana-11.html">11 Un proveedor cloud</a><a href="semana-12.html">12 Prácticas de ingeniería de software</a><a href="semana-13.html">B Bonus: DevSecOps</a>
-  </aside>
-  <article class="sheet">
-    <section class="page-head" id="resumen">
-      <p class="kicker">Semana 6 · 10–14 h</p>
-      <h1>Contenedores</h1>
-      <p class="lede">Empaquetar una app para que corra igual en tu laptop y en un servidor.</p>
-      <div class="chip-row"><span class="chip">Correr contenedores</span><span class="chip">Dockerfiles</span><span class="chip">Red</span><span class="chip">Docker Compose</span></div>
-      <div class="progress-box">
-        <span class="tiny" data-week-pct>0% completado</span>
+<div class="workspace-wrap" data-chapter-workspace data-week="06">
+  <section class="ws-hero">
+    <div class="ws-hero-top">
+      <div>
+        <p class="kicker">Capítulo 06 · 10–14 h · Aprender haciendo</p>
+        <h1>Contenedores</h1>
+        <p class="ws-hero-lede">Empaquetar una app para que corra igual en tu laptop y en un servidor.</p>
       </div>
-      <div class="bar"><i data-week-bar></i></div>
-      <p class="why">El clásico &#x27;en mi máquina funciona&#x27; se acaba cuando el artefacto incluye el runtime, las libs y la configuración mínima. Docker es, hoy, el empaque estándar.</p>
-      <p class="session-note">Leer, practicar, volver a leer. Tu progreso se guarda localmente en este navegador; no hay cuentas ni servidor.</p>
-    </section>
-
-    <section id="conferencia">
-      <h2>Conferencia</h2>
-      <label class="tiny"><input type="checkbox" data-mark="lecture"/> Marcar conferencia como leída</label>
-      <div class="lecture"><h2 id="que-es-un-contenedor">Qué es un contenedor</h2><p>Un contenedor es una unidad estándar de software que empaca código y dependencias para que la aplicación corra igual de un entorno a otro. No es una VM: comparte el kernel del anfitrión y aísla procesos, sistemas de archivos y red.</p><p>Una imagen es la receta inmutable. Un contenedor es la instancia en ejecución. El Dockerfile describe cómo se construye la imagen.</p><aside class="drill" data-drill="que-es-un-contenedor">
-      <p class="n">Practica ahora</p>
-      <h3>Qué es un contenedor</h3>
-      <p>¿En qué se parece un contenedor a un proceso y en qué no a una VM?</p>
-      <textarea data-drill-note rows="4" placeholder="Escribe aquí. Se guarda en este navegador."></textarea>
-      <p class="drill-actions"><button type="button" class="btn btn-ghost" data-hint-open aria-expanded="false">Me atoré</button></p>
-      <div class="hint-body" hidden>
-        <p class="n">Pista</p>
-        <p>Comparte el kernel (como un proceso). Aísla archivos y red (como una VM chica). No arranca otro sistema operativo completo.</p>
-      </div>
-    </aside><h2 id="lo-que-debes-practicar">Lo que debes practicar</h2><ul><li>Correr contenedores, ver logs y entrar con exec.</li><li>Escribir Dockerfiles pequeños y reproducibles.</li><li>Volúmenes para persistir datos.</li><li>Redes: cómo dos contenedores se hablan por nombre.</li><li>Docker Compose para más de un contenedor.</li></ul><pre class="codeblock"><span class="code-lang">dockerfile</span><code>FROM python:3.12-slim
-WORKDIR /app
-COPY requirements.txt .
-RUN pip install --no-cache-dir -r requirements.txt
-COPY . .
-CMD [&quot;python&quot;, &quot;app.py&quot;]</code></pre><div class="callout"><strong>Capa sobre capa</strong><span>Cada instrucción del Dockerfile es una capa. El orden importa: copia lo que cambia poco primero para no invalidar la caché.</span></div><aside class="drill" data-drill="lo-que-debes-practicar">
-      <p class="n">Practica ahora</p>
-      <h3>Lo que debes practicar</h3>
-      <p>Escribe un Dockerfile de 6 líneas para una app que solo imprime hola.</p>
-      <textarea data-drill-note rows="4" placeholder="Escribe aquí. Se guarda en este navegador."></textarea>
-      <p class="drill-actions"><button type="button" class="btn btn-ghost" data-hint-open aria-expanded="false">Me atoré</button></p>
-      <div class="hint-body" hidden>
-        <p class="n">Pista</p>
-        <p>FROM, WORKDIR, COPY, RUN si hace falta, USER no root si puedes, CMD. .dockerignore con .git.</p>
-      </div>
-    </aside></div>
-    </section>
-
-    <section id="cortos">
-      <h2>Cortos</h2>
-      <p class="muted">Un concepto por tarjeta. Léelos en voz alta si puedes.</p>
-      <label class="tiny"><input type="checkbox" data-mark="shorts"/> Ya repasé los cortos</label>
-      <div class="shorts"><article class="short"><h3>Imagen vs contenedor</h3><p>La imagen es la clase; el contenedor es el objeto. Puedes lanzar muchos de una.</p></article><article class="short"><h3>Volumen</h3><p>Sin volumen, el disco del contenedor se esfuma al borrarlo. Las bases de datos necesitan memoria persistente.</p></article><article class="short"><h3>Red bridge</h3><p>Compose crea una red. servicio-a puede resolver servicio-b por DNS interno.</p></article><article class="short"><h3>Usuario no root</h3><p>Correr como root dentro del contenedor es un atajo que se paga en incidentes.</p></article></div>
-      <aside class="drill" data-drill="shorts">
-      <p class="n">Practica ahora</p>
-      <h3>Después de los cortos</h3>
-      <p>Imagen vs contenedor, en una analogía de cocina.</p>
-      <textarea data-drill-note rows="4" placeholder="Escribe aquí. Se guarda en este navegador."></textarea>
-      <p class="drill-actions"><button type="button" class="btn btn-ghost" data-hint-open aria-expanded="false">Me atoré</button></p>
-      <div class="hint-body" hidden>
-        <p class="n">Pista</p>
-        <p>Imagen = receta congelada. Contenedor = el plato sirviéndose. Varios platos de la misma receta.</p>
-      </div>
-    </aside>
-    </section>
-
-    <section id="recorrido">
-      <h2>Recorrido</h2>
-      <p class="muted">Como el walkthrough de CS50: solo para arrancar, no para sustituir el problem set.</p>
-      <ol><li>Instala Docker Engine o Docker Desktop.</li><li>Corre nginx:alpine y ábrelo en un puerto local.</li><li>Escribe un Dockerfile para un script de la semana 2.</li><li>Crea un compose con app + un redis o postgres de laboratorio.</li></ol>
-      <aside class="drill" data-drill="walk">
-      <p class="n">Practica ahora</p>
-      <h3>Después del recorrido</h3>
-      <p>Pega el error de tu primer docker build y qué línea del Dockerfile lo causó.</p>
-      <textarea data-drill-note rows="4" placeholder="Escribe aquí. Se guarda en este navegador."></textarea>
-      <p class="drill-actions"><button type="button" class="btn btn-ghost" data-hint-open aria-expanded="false">Me atoré</button></p>
-      <div class="hint-body" hidden>
-        <p class="n">Pista</p>
-        <p>«file not found» suele ser COPY + contexto. El Dockerfile ve el directorio desde donde corres build, no magia.</p>
-      </div>
-    </aside>
-    </section>
-
-    <section id="pset">
-      <h2>Problem set</h2>
-      <p class="muted">Rúbrica: <strong>correctitud</strong> — docker compose up --build funciona en una máquina limpia. · <strong>diseño</strong> — Capas ordenadas, .dockerignore, un proceso por contenedor. · <strong>estilo</strong> — Nombres de servicio claros, sin latest en producción si puedes fijar tags.</p>
-      <div class="tabs">
-        <button class="tab is-on" type="button" data-tab="std">Estándar</button>
-        <button class="tab" type="button" data-tab="hacker">Hacker</button>
-      </div>
-      <div data-pane="std"><div class="task">
-      <input type="checkbox" data-task="0"/>
-      <div class="task-body"><strong>Empaque</strong><p>Dockeriza una app mínima. El contenedor debe arrancar con un solo comando.</p><p class="drill-actions"><button type="button" class="btn btn-ghost" data-hint-open aria-expanded="false">Me atoré</button></p>
-        <div class="hint-body" hidden><p class="n">Pista</p><p>Dockerfile + docker compose up --build. Un puerto publicado. README con el comando único.</p></div></div>
-    </div><div class="task">
-      <input type="checkbox" data-task="1"/>
-      <div class="task-body"><strong>Persistencia</strong><p>Añade un volumen y demuestra que los datos sobreviven a docker compose down / up.</p><p class="drill-actions"><button type="button" class="btn btn-ghost" data-hint-open aria-expanded="false">Me atoré</button></p>
-        <div class="hint-body" hidden><p class="n">Pista</p><p>volumes: - data:/ruta. Escribe un archivo dentro, down, up, el archivo sigue.</p></div></div>
-    </div><div class="task">
-      <input type="checkbox" data-task="2"/>
-      <div class="task-body"><strong>Red</strong><p>Dos servicios en Compose; uno llama al otro por el nombre del servicio.</p><p class="drill-actions"><button type="button" class="btn btn-ghost" data-hint-open aria-expanded="false">Me atoré</button></p>
-        <div class="hint-body" hidden><p class="n">Pista</p><p>services: api y web. web hace GET a http://api:puerto. El nombre del servicio es el DNS interno.</p></div></div>
-    </div><div class="task">
-      <input type="checkbox" data-task="3"/>
-      <div class="task-body"><strong>Higiene</strong><p>.dockerignore para no copiar .git ni secretos. Imagen &lt; 200MB si puedes.</p><p class="drill-actions"><button type="button" class="btn btn-ghost" data-hint-open aria-expanded="false">Me atoré</button></p>
-        <div class="hint-body" hidden><p class="n">Pista</p><p>.dockerignore: .git, .env, node_modules. docker images; el tamaño importa.</p></div></div>
-    </div></div>
-      <div data-pane="hacker" hidden><div class="task">
-      <input type="checkbox" data-task="4"/>
-      <div class="task-body"><strong>Multi-stage</strong><p>Compila en una etapa y copia el binario/artefacto a una imagen slim.</p><p class="drill-actions"><button type="button" class="btn btn-ghost" data-hint-open aria-expanded="false">Me atoré</button></p>
-        <div class="hint-body" hidden><p class="n">Pista</p><p>FROM golang AS build … y FROM scratch o distroless con el binario. Dos FROM.</p></div></div>
-    </div><div class="task">
-      <input type="checkbox" data-task="5"/>
-      <div class="task-body"><strong>No root</strong><p>USER no privilegiado y filesystem de solo lectura donde se pueda.</p><p class="drill-actions"><button type="button" class="btn btn-ghost" data-hint-open aria-expanded="false">Me atoré</button></p>
-        <div class="hint-body" hidden><p class="n">Pista</p><p>USER 65532 o un user creado. read_only: true en compose si la app lo aguanta.</p></div></div>
-    </div></div>
-    </section>
-
-
-    <section id="laboratorio" class="lab-section">
-      <h2>Laboratorio interactivo</h2>
-      <p class="muted">Simulación local en el navegador; no ejecuta comandos en tu sistema ni se conecta a servicios externos.</p>
-      <div class="interactive-lab" data-lab="containers">
-        <div class="lab-launch">
-          <div><p class="n">Reto práctico</p><h3>Dockerfile saludable</h3><p>Reduce capas, fija la imagen base y ejecuta el servicio como usuario no root.</p></div>
-          <button type="button" class="btn" data-lab-open>Abrir laboratorio</button>
+      <div class="ws-hero-top-actions">
+        <div class="ws-xp-row">
+          <span class="ws-xp-badge" data-ws-xp>Nv.1 · 0 XP</span>
+          <a class="btn btn-ghost ws-campus-link" href="index.html">← Campus 3D</a>
         </div>
-        <p class="lab-load-status tiny" data-lab-load-status role="status" aria-live="polite"></p>
+        <div class="ws-route-switch-box">
+          <div class="ws-route-switch" role="group" aria-label="Selector de ruta de aprendizaje">
+            <button type="button" class="ws-route-btn is-on" data-route-opt="standard" aria-pressed="true">Estándar</button>
+            <button type="button" class="ws-route-btn" data-route-opt="hacker" aria-pressed="false">Hacker</button>
+          </div>
+          <span class="ws-route-badge" data-ws-route-badge>Ruta Estándar · guías y glosario</span>
+        </div>
       </div>
-    </section>
-
-
-    <section id="refuerzo">
-      <h2>Refuerzo</h2>
-      <p class="muted">Un ejercicio extra, después de haber leído y practicado. Si te atas, abre la pista. No es un examen.</p>
-      <aside class="drill" data-drill="encore">
-      <p class="n">Ejercicio extra</p>
-      <h3>Hola en una caja</h3>
-      <p>Contenedor que responde «hola» en un puerto. Un comando para arrancar, uno para parar.</p>
-      <textarea data-drill-note rows="4" placeholder="Escribe aquí. Se guarda en este navegador."></textarea>
-      <p class="drill-actions"><button type="button" class="btn btn-ghost" data-hint-open aria-expanded="false">Me atoré</button></p>
-      <div class="hint-body" hidden>
-        <p class="n">Pista</p>
-        <p>Si no tienes app: nginx:alpine y un index.html copiado. docker run --rm -p 8080:80 imagen.</p>
+    </div>
+    <div class="ws-hero-meta">
+      <div class="ws-hero-chips"><span class="chip">Correr contenedores</span><span class="chip">Dockerfiles</span><span class="chip">Red</span><span class="chip">Docker Compose</span></div>
+      <div class="ws-progress-meta">
+        <div class="bar"><i data-ws-bar></i></div>
+        <span class="tiny" data-ws-pct>0% completado</span>
       </div>
+    </div>
+  </section>
+
+  <nav class="ws-stepper" data-ws-stepper aria-label="Micro-lecciones del capítulo"></nav>
+
+  <div class="ws-mobile-tabs" role="tablist" aria-label="Vista móvil">
+    <button type="button" role="tab" class="ws-mobile-tab is-on" data-ws-mobile-tab="guide" aria-selected="true">Guía</button>
+    <button type="button" role="tab" class="ws-mobile-tab" data-ws-mobile-tab="lab" aria-selected="false">Laboratorio</button>
+    <button type="button" role="tab" class="ws-mobile-tab" data-ws-mobile-tab="project" aria-selected="false">Proyecto Vivo</button>
+  </div>
+
+  <div class="ws-split">
+    <div class="ws-guide-col" data-ws-col="guide" data-mobile-active="true">
+      <article class="ws-guide-card" data-ws-lesson-pane aria-live="polite"></article>
+    </div>
+    <aside class="ws-stage-col" data-ws-col="stage" data-mobile-active="false" aria-label="Espacio de práctica interactiva">
+      <div class="ws-stage-switcher" role="tablist" aria-label="Panel derecho">
+        <button type="button" role="tab" class="tab is-on" data-ws-right-tab="stage" aria-selected="true">Laboratorio del paso</button>
+        <button type="button" role="tab" class="tab" data-ws-right-tab="project" aria-selected="false">Proyecto Vivo</button>
+      </div>
+      <div data-ws-stage-host></div>
     </aside>
-    </section>
+  </div>
 
-    <section id="quiz">
-      <h2>Recuerdo activo</h2>
-      <p class="muted">Cierra las notas. Elige. El error también enseña.</p>
-      <div class="quiz"><article class="q-card" data-answer="1"><h3>Un contenedor empaca:</h3><div class="choices"><button class="choice" type="button">Solo el código fuente</button><button class="choice" type="button">Código y dependencias para correr igual en distintos entornos</button><button class="choice" type="button">Un hipervisor completo</button><button class="choice" type="button">Únicamente el kernel</button></div><p class="explain" hidden>Esa es la definición del temario.</p></article><article class="q-card" data-answer="1"><h3>Docker es:</h3><div class="choices"><button class="choice" type="button">Un proveedor cloud</button><button class="choice" type="button">La tecnología de contenedores más popular hoy</button><button class="choice" type="button">Un lenguaje</button><button class="choice" type="button">Un firewall</button></div><p class="explain" hidden>De facto el estándar de empaque.</p></article><article class="q-card" data-answer="1"><h3>Compose sirve para:</h3><div class="choices"><button class="choice" type="button">Orquestar clústeres de 500 nodos</button><button class="choice" type="button">Definir y correr varios contenedores juntos</button><button class="choice" type="button">Reemplazar Git</button><button class="choice" type="button">Compilar el kernel</button></div><p class="explain" hidden>El laboratorio local de microservicios.</p></article><article class="q-card" data-answer="1"><h3>Una imagen es:</h3><div class="choices"><button class="choice" type="button">Un proceso en ejecución</button><button class="choice" type="button">Un paquete inmutable y arrancable</button><button class="choice" type="button">Una IP pública</button><button class="choice" type="button">Un pull request</button></div><p class="explain" hidden>El contenedor es lo que corre.</p></article></div>
-    </section>
-
-    <section id="feynman">
+  <section class="ws-consolidation" aria-label="Consolidación y repaso">
+    <article class="ws-consolidation-card" id="feynman">
+      <p class="n">Rúbrica · Capas ordenadas, .dockerignore, un proceso por contenedor.</p>
       <h2>Cerrar y enseñar</h2>
       <p class="muted">Usa la analogía del tupper: la receta (Dockerfile), el tupper cerrado (imagen) y el tupper en la mesa (contenedor).</p>
-      <p><button class="btn btn-ghost" type="button" data-hide-lecture>Cerrar y enseñar</button></p>
-      <div class="feynman"><textarea data-feynman placeholder="Escribe la explicación como si el otro no hubiera visto jamás un servidor."></textarea></div>
-    </section>
+      <div class="feynman"><textarea data-feynman placeholder="Explícalo con tus palabras sin mirar arriba."></textarea></div>
+    </article>
 
-    <section id="tarjetas">
+    <article class="ws-consolidation-card" id="tarjetas">
+      <p class="n">Leitner</p>
       <h2>Tarjetas espaciadas</h2>
-      <p class="muted">Toca la carta para voltearla. «Otra vez» la devuelve a la caja 1. «La sé» la aleja 1, 3, 7, 14 o 30 días.</p>
+      <p class="muted">Toca la carta para voltearla y reforzar memoria activa.</p>
       <div class="flash" data-flash data-cards="[{&quot;q&quot;: &quot;¿Qué es un contenedor?&quot;, &quot;a&quot;: &quot;Una unidad que empaca código y dependencias para correr igual en tu laptop y en un servidor.&quot;}, {&quot;q&quot;: &quot;¿Cuál es la herramienta dominante de contenedores?&quot;, &quot;a&quot;: &quot;Docker. La idea —aislar procesos con un sistema de archivos propio— es más grande que la marca.&quot;}, {&quot;q&quot;: &quot;¿Qué incluye una imagen de contenedor?&quot;, &quot;a&quot;: &quot;Código, runtime, herramientas, librerías y ajustes. Es la receta; el contenedor es el plato.&quot;}, {&quot;q&quot;: &quot;¿Qué es Docker Compose?&quot;, &quot;a&quot;: &quot;Varios contenedores definidos juntos en un YAML: red, volúmenes y orden de arranque.&quot;}, {&quot;q&quot;: &quot;¿Para qué sirve un volumen en Docker?&quot;, &quot;a&quot;: &quot;Para persistir datos fuera del ciclo de vida del contenedor. Si el contenedor muere, el volumen sigue.&quot;}]">
         <div class="flash-inner">
           <div class="flash-face flash-front">
@@ -971,16 +855,23 @@ CMD [&quot;python&quot;, &quot;app.py&quot;]</code></pre><div class="callout"><s
         <button class="btn btn-ghost" type="button" data-rate="again">Otra vez</button>
         <button class="btn" type="button" data-rate="ok">La sé</button>
       </div>
-    </section>
+    </article>
 
-    <section id="recursos">
-      <h2>Recursos del roadmap</h2>
+    <article class="ws-consolidation-card" id="recursos">
+      <p class="n">Profundizar</p>
+      <h2>Recursos del capítulo</h2>
       <div class="resources"><a href="https://cloud.google.com/learn/what-are-containers" rel="noopener" target="_blank">What are containers? (Google)<small>Gratis</small></a><a href="https://iximiuz.com/en/posts/container-learning-path/" rel="noopener" target="_blank">Container learning path<small>Gratis</small></a><a href="https://www.youtube.com/watch?v=3c-iBn73dDE" rel="noopener" target="_blank">Docker tutorial (YouTube)<small>Video</small></a></div>
-    </section>
+    </article>
+  </section>
 
-    <div class="week-nav"><a class="btn btn-ghost" href="semana-05.html">Semana anterior</a><a class="btn" href="semana-07.html">Siguiente semana</a></div>
-  </article>
+  <div class="week-nav"><a class="btn btn-ghost" href="semana-05.html">Capítulo anterior</a><a class="btn" href="semana-07.html">Capítulo 7 →</a></div>
 </div>
+<script type="application/json" id="chapter-data">{"schemaVersion": 1, "id": "06", "slug": "contenedores", "labId": "containers", "num": 6, "title": "Contenedores", "shortTitle": "Contenedores Docker", "hours": "10–14 h", "skills": ["Correr contenedores", "Dockerfiles", "Red", "Docker Compose"], "goal": "Empaquetar una app para que corra igual en tu laptop y en un servidor.", "why": "El clásico 'en mi máquina funciona' se acaba cuando el artefacto incluye el runtime, las libs y la configuración mínima. Docker es, hoy, el empaque estándar.", "rubric": {"correctness": "docker compose up --build funciona en una máquina limpia.", "design": "Capas ordenadas, .dockerignore, un proceso por contenedor.", "style": "Nombres de servicio claros, sin latest en producción si puedes fijar tags."}, "glossary": {"Imagen vs contenedor": "La imagen es la clase; el contenedor es el objeto. Puedes lanzar muchos de una.", "Volumen": "Sin volumen, el disco del contenedor se esfuma al borrarlo. Las bases de datos necesitan memoria persistente.", "Red bridge": "Compose crea una red. servicio-a puede resolver servicio-b por DNS interno.", "Usuario no root": "Correr como root dentro del contenedor es un atajo que se paga en incidentes.", "Qué es un contenedor": "Una unidad que empaca código y dependencias para correr igual en tu laptop y en un servidor.", "Qué es Docker Compose": "Varios contenedores definidos juntos en un YAML: red, volúmenes y orden de arranque.", "Para qué sirve un volumen en Docker": "Para persistir datos fuera del ciclo de vida del contenedor. Si el contenedor muere, el volumen sigue."}, "liveProject": {"systemName": "status-board-devops", "chapterTitle": "Hito 06 · Contenedores Docker", "summary": "Evolución del sistema `status-board-devops` en el capítulo 06: Empaquetar app en contenedor Docker no-root y red privada.", "defaultRepoName": "status-board-devops", "chapterId": "06-contenedores", "labId": "containers", "milestones": [{"id": "m-06-main", "label": "Empaquetar app en contenedor Docker no-root y red privada", "source": "lab:06-contenedores", "artifact": "Dockerfile seguro + imagen api:1.0"}], "roadmapEvolution": [{"chapter": "01–03", "title": "Git, Código, Linux", "state": "done", "output": "Repo + Scripts + SO"}, {"chapter": "04–06", "title": "Red, Proxy, Docker", "state": "active", "output": "TLS + Nginx + Contenedor"}, {"chapter": "07–09", "title": "K8s, IaC, CI/CD", "state": "upcoming", "output": "Clúster + Terraform + Pipeline"}, {"chapter": "10–13", "title": "Obs, Cloud, Sec", "state": "upcoming", "output": "Telemetría + VPC + DevSecOps"}]}, "lessons": [{"id": "06-modelo-mental", "title": "Modelo mental y analogía 3D", "duration": "3 min", "summary": "Empaquetar una app para que corra igual en tu laptop y en un servidor.", "stage": {"kind": "visual-analogy", "title": "Analogía 3D: El Contenedor Marítimo", "subtitle": "Diferencia Dockerfile (plano), Imagen (caja sellada), Contenedor (proceso) y Volumen.", "steps": [{"id": "recipe", "label": "1. El Plano (Dockerfile)", "actionLabel": "Fijar base ligera y usuario no-root", "zone": "mesa", "analogyText": "No usas `:latest` ni metes al administrador (`root`) dentro de cada caja de carga.", "gitTerm": "Dockerfile (`FROM ...-alpine`, `USER`)"}, {"id": "image", "label": "2. Caja Sellada (Imagen)", "actionLabel": "Construir imagen por capas", "zone": "bandeja", "analogyText": "Empaquetas código y dependencias en capas ordenadas: si el código cambia, reutilizas dependencias.", "gitTerm": "`docker build -t api:1.0 .`"}, {"id": "run", "label": "3. Carga en Puerto (Contenedor)", "actionLabel": "Arrancar en red bridge", "zone": "boveda", "analogyText": "Dos contenedores hablan por su nombre dentro de una red privada sin exponerse de más.", "gitTerm": "`docker run` + `docker network`"}, {"id": "vol", "label": "4. Almacén Persistente", "actionLabel": "Separar datos del contenedor", "zone": "rama", "analogyText": "Si reemplazas la caja, los datos importantes viven fuera en un almacén independiente.", "gitTerm": "Volúmenes y `.dockerignore`"}]}, "standard": {"blocks": [{"type": "p", "text": "El clásico 'en mi máquina funciona' se acaba cuando el artefacto incluye el runtime, las libs y la configuración mínima. Docker es, hoy, el empaque estándar."}, {"type": "callout", "title": "Antes de memorizar comandos", "text": "Interactúa con los 4 pasos de la analogía a la derecha para construir el mapa mental sin jerga innecesaria."}, {"type": "ul", "items": ["**Imagen vs contenedor**: La imagen es la clase; el contenedor es el objeto. Puedes lanzar muchos de una.", "**Volumen**: Sin volumen, el disco del contenedor se esfuma al borrarlo. Las bases de datos necesitan memoria persistente.", "**Red bridge**: Compose crea una red. servicio-a puede resolver servicio-b por DNS interno.", "**Usuario no root**: Correr como root dentro del contenedor es un atajo que se paga en incidentes."]}]}, "hacker": {"blocks": [{"type": "p", "text": "El clásico 'en mi máquina funciona' se acaba cuando el artefacto incluye el runtime, las libs y la configuración mínima. Docker es, hoy, el empaque estándar."}, {"type": "callout", "title": "Criterios de ingeniería (Rúbrica)", "text": "Correctitud: docker compose up --build funciona en una máquina limpia. · Diseño: Capas ordenadas, .dockerignore, un proceso por contenedor. · Estilo: Nombres de servicio claros, sin latest en producción si puedes fijar tags."}]}, "checkpoint": {"kind": "single-choice", "prompt": "Un contenedor empaca:", "options": ["Solo el código fuente", "Código y dependencias para correr igual en distintos entornos", "Un hipervisor completo", "Únicamente el kernel"], "answer": 1, "explain": "Esa es la definición del temario."}}, {"id": "06-arquitectura", "title": "Arquitectura interactiva y fallos en cadena", "duration": "4 min", "summary": "Explora cada componente del sistema y simula qué pasa cuando un nodo falla.", "stage": {"kind": "arch-diagram", "title": "Cadena de empaque Docker segura", "subtitle": "Explora cada bloque y simula qué pasa al usar `latest`, correr como `root` o perder volúmenes.", "nodes": [{"id": "dockerfile", "label": "Dockerfile", "sublabel": "alpine + USER", "x": 85, "y": 95, "command": "dockerfile set", "normal": "Fija versión base ligera, usa `COPY --chown` y ejecuta con usuario sin privilegios.", "failureTitle": "FROM node:latest + root", "failure": "Builds irreproducibles y escape de privilegios si comprometen la app.", "cascade": ["image", "runtime"]}, {"id": "image", "label": "Imagen OCI", "sublabel": "Capas inmutables", "x": 255, "y": 95, "command": "docker build -t ... .", "normal": "Artefacto inmutable con digest SHA-256 listo para correr idéntico en cualquier host.", "failureTitle": "Sin .dockerignore (.env dentro)", "failure": "Empaquetas `.git` y secretos dentro de la imagen distribuible.", "cascade": ["runtime"]}, {"id": "network", "label": "Red Bridge", "sublabel": "DNS interno", "x": 425, "y": 95, "command": "docker network create", "normal": "Permite que `api` y `db` resuelvan sus nombres sin exponer puertos al host.", "failureTitle": "Contenedores aislados en red default", "failure": "Los servicios no se ven por nombre y fallan al comunicarse.", "cascade": ["runtime"]}, {"id": "runtime", "label": "Contenedor", "sublabel": "Logs & Health", "x": 585, "y": 95, "command": "docker run / logs", "normal": "Proceso aislado compartiendo el kernel del host con logs en stdout.", "failureTitle": "Sin volumen persistente", "failure": "Al recrear el contenedor se borran los datos de la aplicación.", "cascade": []}], "edges": [["dockerfile", "image"], ["image", "runtime"], ["network", "runtime"]]}, "standard": {"blocks": [{"type": "p", "text": "Haz clic sobre cada nodo del diagrama para entender su función normal y activa «Simular fallo aquí» para observar el impacto en cascada."}, {"type": "ul", "items": ["Instala Docker Engine o Docker Desktop.", "Corre nginx:alpine y ábrelo en un puerto local.", "Escribe un Dockerfile para un script de la semana 2.", "Crea un compose con app + un redis o postgres de laboratorio."]}]}, "hacker": {"blocks": [{"type": "p", "text": "Analiza los puntos únicos de fallo y la propagación entre capas antes de entrar al simulador 3D."}, {"type": "ul", "items": ["**Multi-stage**: Compila en una etapa y copia el binario/artefacto a una imagen slim.", "**No root**: USER no privilegiado y filesystem de solo lectura donde se pueda."]}]}, "checkpoint": {"kind": "block-builder", "prompt": "Ordena un Dockerfile optimizado y seguro para aprovechar caché y mínimo privilegio:", "blocks": [{"id": "b1", "code": "FROM node:20-alpine"}, {"id": "b2", "code": "COPY --chown=node:node package*.json ./ && RUN npm ci"}, {"id": "b3", "code": "COPY --chown=node:node . ."}, {"id": "b4", "code": "USER node && CMD [\"node\", \"server.js\"]"}], "distractors": [{"id": "d1", "code": "USER root && FROM node:latest"}], "expectedOrder": ["b1", "b2", "b3", "b4"], "explain": "Base versionada ligera → dependencias cacheadas → código con dueño no-root → ejecución como `node`."}}, {"id": "06-mision-3d", "title": "Misión 3D en vivo: Contenedores Docker", "duration": "5 min", "summary": "Opera la consola real conectada a la escena 3D WebGL del capítulo y supera las 3 misiones.", "stage": {"kind": "mission-3d", "labId": "containers", "sceneKind": "containers", "title": "Escenario 3D · Contenedores Docker", "subtitle": "Ejecuta comandos reales en el simulador; la escena 3D reacciona en vivo a cada cambio de estado.", "quickCommands": ["docker build -t api:1.0 .", "docker ps", "docker network create app-net", "docker logs api"], "editorPreset": {"type": "dockerfile", "label": "Dockerfile", "template": "FROM node:20-alpine\nWORKDIR /app\nCOPY --chown=node:node package.json .\nRUN npm install --omit=dev\nCOPY --chown=node:node . .\nUSER node\nEXPOSE 3000\nCMD [\"node\", \"server.js\"]\n"}}, "standard": {"blocks": [{"type": "p", "text": "La escena 3D de la derecha refleja en tiempo real el estado del sistema. Usa la terminal con autocompletado (`Tab`) o los chips de comando rápido para completar las 3 misiones."}, {"type": "callout", "title": "Problem set recomendado", "text": "Empaque · Persistencia · Red · Higiene"}]}, "hacker": {"blocks": [{"type": "p", "text": "Modo Hacker activo: las pistas y los atajos de comando están ocultos. Resuelve las 3 misiones dentro del **SLA simulado de 5:00**."}, {"type": "callout", "title": "Exigencia de calidad", "text": "docker compose up --build funciona en una máquina limpia. Capas ordenadas, .dockerignore, un proceso por contenedor."}]}, "checkpoint": {"kind": "single-choice", "prompt": "Docker es:", "options": ["Un proveedor cloud", "La tecnología de contenedores más popular hoy", "Un lenguaje", "Un firewall"], "answer": 1, "explain": "De facto el estándar de empaque."}}, {"id": "06-proyecto-vivo", "title": "Proyecto Integrador Vivo + Consolidación", "duration": "4 min", "summary": "Conecta este capítulo con la evolución del sistema vivo `status-board-devops`.", "stage": {"kind": "live-project", "title": "Proyecto Integrador Vivo · Hito 06", "subtitle": "Tu sistema continúa creciendo capítulo a capítulo sobre la base construida anteriormente."}, "standard": {"blocks": [{"type": "p", "text": "Al completar las misiones de **Contenedores Docker**, tu sistema `status-board-devops` suma el artefacto: `Dockerfile seguro + imagen api:1.0`."}, {"type": "ul", "items": ["**Empaque**: Dockeriza una app mínima. El contenedor debe arrancar con un solo comando.", "**Persistencia**: Añade un volumen y demuestra que los datos sobreviven a docker compose down / up.", "**Red**: Dos servicios en Compose; uno llama al otro por el nombre del servicio.", "**Higiene**: .dockerignore para no copiar .git ni secretos. Imagen < 200MB si puedes."]}]}, "hacker": {"blocks": [{"type": "p", "text": "Verifica que tu hito `Dockerfile seguro + imagen api:1.0` cumple los criterios de producción sin deuda técnica."}, {"type": "ul", "items": ["**Multi-stage**: Compila en una etapa y copia el binario/artefacto a una imagen slim.", "**No root**: USER no privilegiado y filesystem de solo lectura donde se pueda."]}]}, "checkpoint": {"kind": "single-choice", "prompt": "Compose sirve para:", "options": ["Orquestar clústeres de 500 nodos", "Definir y correr varios contenedores juntos", "Reemplazar Git", "Compilar el kernel"], "answer": 1, "explain": "El laboratorio local de microservicios."}}], "feynman": "Usa la analogía del tupper: la receta (Dockerfile), el tupper cerrado (imagen) y el tupper en la mesa (contenedor).", "flash": [["¿Qué es un contenedor?", "Una unidad que empaca código y dependencias para correr igual en tu laptop y en un servidor."], ["¿Cuál es la herramienta dominante de contenedores?", "Docker. La idea —aislar procesos con un sistema de archivos propio— es más grande que la marca."], ["¿Qué incluye una imagen de contenedor?", "Código, runtime, herramientas, librerías y ajustes. Es la receta; el contenedor es el plato."], ["¿Qué es Docker Compose?", "Varios contenedores definidos juntos en un YAML: red, volúmenes y orden de arranque."], ["¿Para qué sirve un volumen en Docker?", "Para persistir datos fuera del ciclo de vida del contenedor. Si el contenedor muere, el volumen sigue."]], "resources": [["What are containers? (Google)", "https://cloud.google.com/learn/what-are-containers", "Gratis"], ["Container learning path", "https://iximiuz.com/en/posts/container-learning-path/", "Gratis"], ["Docker tutorial (YouTube)", "https://www.youtube.com/watch?v=3c-iBn73dDE", "Video"]]}</script>
+<script type="module">
+  import { initChapterWorkspace } from "./assets/components/chapter-workspace.mjs";
+  const root = document.querySelector("[data-chapter-workspace]");
+  if (root) initChapterWorkspace(root);
+</script>
 </main>
   
   <footer class="site-footer">

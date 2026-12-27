@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
-  <title>Semana 11: Un proveedor cloud · DevOps Roadmap</title>
+  <title>Capítulo 11: Cloud · DevOps Roadmap</title>
   <meta name="description" content="Un curso para aprender a construir, publicar y operar software con criterio. Piso bajo, techo alto: se puede empezar sin experiencia y terminar pensando como ingeniera o ingeniero de plataformas."/>
   <meta name="theme-color" content="#f6f7f9"/>
   <script>
@@ -20,7 +20,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes"/>
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
   <meta name="apple-mobile-web-app-title" content="DevOps Roadmap"/>
-  <meta property="og:title" content="Semana 11: Un proveedor cloud · DevOps Roadmap"/>
+  <meta property="og:title" content="Capítulo 11: Cloud · DevOps Roadmap"/>
   <meta property="og:description" content="Un curso para aprender a construir, publicar y operar software con criterio. Piso bajo, techo alto: se puede empezar sin experiencia y terminar pensando como ingeniera o ingeniero de plataformas."/>
   <meta property="og:type" content="website"/>
   <meta property="og:image" content="assets/og.jpg"/>
@@ -32,9 +32,9 @@
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500&family=IBM+Plex+Mono:wght@400&family=Source+Sans+3:wght@400;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'"/>
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500&family=IBM+Plex+Mono:wght@400&family=Source+Sans+3:wght@400;600;700&display=swap"/></noscript>
   <link rel="stylesheet" href="assets/app.css?v=8"/>
-  
+  <link rel="stylesheet" href="assets/styles/workspace.css"/><link rel="stylesheet" href="assets/styles/game3d.css"/>
 </head>
-<body class="is-read">
+<body class="is-read is-workspace">
   <a class="skip" href="#contenido">Saltar al contenido</a>
   <header class="site-header">
     <div class="wrap">
@@ -776,181 +776,70 @@
 </div>
 
   <main id="contenido">
-<div class="read-progress" aria-hidden="true"><i data-read-bar></i></div>
-<div class="wrap week-layout" data-week="11" data-tasks="6">
-  <aside class="toc">
-    <p class="n">En esta semana</p>
-    <a href="#resumen">Resumen</a>
-    <a href="#conferencia">Conferencia</a>
-    <a class="toc-sub" href="#elige-uno-y-baja-a-tierra">Elige uno y baja a tierra</a><a class="toc-sub" href="#lo-que-debes-practicar">Lo que debes practicar</a>
-    <a href="#cortos">Cortos</a>
-    <a href="#recorrido">Recorrido</a>
-    <a href="#pset">Problem set</a>
-    <a href="#laboratorio">Laboratorio</a>
-    <a href="#refuerzo">Refuerzo</a>
-    <a href="#quiz">Recuerdo</a>
-    <a href="#feynman">Feynman</a>
-    <a href="#tarjetas">Tarjetas</a>
-    <a href="#recursos">Recursos</a>
-    <p class="n toc-k">Curso</p>
-    <a href="semana-01.html">01 Git</a><a href="semana-02.html">02 Un lenguaje de programación</a><a href="semana-03.html">03 Linux y scripting</a><a href="semana-04.html">04 Redes y seguridad</a><a href="semana-05.html">05 Administración de servidores</a><a href="semana-06.html">06 Contenedores</a><a href="semana-07.html">07 Orquestación de contenedores</a><a href="semana-08.html">08 Infraestructura como código</a><a href="semana-09.html">09 CI/CD</a><a href="semana-10.html">10 Monitoreo y observabilidad</a><a href="semana-11.html" class="is-active">11 Un proveedor cloud</a><a href="semana-12.html">12 Prácticas de ingeniería de software</a><a href="semana-13.html">B Bonus: DevSecOps</a>
-  </aside>
-  <article class="sheet">
-    <section class="page-head" id="resumen">
-      <p class="kicker">Semana 11 · 12–20 h</p>
-      <h1>Un proveedor cloud</h1>
-      <p class="lede">Pensar en APIs de infraestructura, no en un único servidor bajo el escritorio.</p>
-      <div class="chip-row"><span class="chip">IaaS, PaaS, SaaS</span><span class="chip">Disponibilidad</span><span class="chip">Administración</span><span class="chip">Diseño e implementación</span></div>
-      <div class="progress-box">
-        <span class="tiny" data-week-pct>0% completado</span>
+<div class="workspace-wrap" data-chapter-workspace data-week="11">
+  <section class="ws-hero">
+    <div class="ws-hero-top">
+      <div>
+        <p class="kicker">Capítulo 11 · 12–20 h · Aprender haciendo</p>
+        <h1>Un proveedor cloud</h1>
+        <p class="ws-hero-lede">Pensar en APIs de infraestructura, no en un único servidor bajo el escritorio.</p>
       </div>
-      <div class="bar"><i data-week-bar></i></div>
-      <p class="why">Los proveedores exponen APIs para crear recursos con fronteras de seguridad y de cobro. La nube corre en centros de datos, pero se siente como una plataforma. Saber provisionar, configurar y asegurar es el corazón del DevOps moderno — y de su complejidad.</p>
-      <p class="session-note">Leer, practicar, volver a leer. Tu progreso se guarda localmente en este navegador; no hay cuentas ni servidor.</p>
-    </section>
-
-    <section id="conferencia">
-      <h2>Conferencia</h2>
-      <label class="tiny"><input type="checkbox" data-mark="lecture"/> Marcar conferencia como leída</label>
-      <div class="lecture"><h2 id="elige-uno-y-baja-a-tierra">Elige uno y baja a tierra</h2><p>AWS, Azure y Google Cloud dominan el mercado. Elige el que te abra más puertas en tu región o empleo objetivo. Los conceptos viajan: identidad, red, cómputo, almacenamiento, observabilidad, IAM.</p><p>IaaS: alquilas VMs y discos. PaaS: te dan la plataforma (app service, Cloud Run, Elastic Beanstalk). SaaS: usas el software. DevOps vive sobre todo entre IaaS y PaaS.</p><aside class="drill" data-drill="elige-uno-y-baja-a-tierra">
-      <p class="n">Practica ahora</p>
-      <h3>Elige uno y baja a tierra</h3>
-      <p>Elige AWS, Azure o GCP y escribe el equivalente de: identidad, red, máquina.</p>
-      <textarea data-drill-note rows="4" placeholder="Escribe aquí. Se guarda en este navegador."></textarea>
-      <p class="drill-actions"><button type="button" class="btn btn-ghost" data-hint-open aria-expanded="false">Me atoré</button></p>
-      <div class="hint-body" hidden>
-        <p class="n">Pista</p>
-        <p>AWS: IAM, VPC, EC2. Azure: Entra ID, VNet, VM. GCP: IAM, VPC, GCE. El mapa se parece; los nombres no.</p>
-      </div>
-    </aside><h2 id="lo-que-debes-practicar">Lo que debes practicar</h2><ul><li>Usuarios, roles, políticas. Nunca uses la cuenta root para el día a día.</li><li>VPC/VNet, subnets públicas/privadas, NAT, security groups.</li><li>Máquinas virtuales, discos, snapshots.</li><li>Disponibilidad: zonas, regiones, backups, RPO/RTO en lenguaje humano.</li></ul><div class="callout"><strong>La nube no perdona el olvido</strong><span>Todo recurso tiene precio. Un laboratorio sin destroy es una factura. Etiqueta, presupuesto, alarma de costo.</span></div><aside class="drill" data-drill="lo-que-debes-practicar">
-      <p class="n">Practica ahora</p>
-      <h3>Lo que debes practicar</h3>
-      <p>Nombra tres cosas que apagarías hoy para no llevarte una factura sorpresa.</p>
-      <textarea data-drill-note rows="4" placeholder="Escribe aquí. Se guarda en este navegador."></textarea>
-      <p class="drill-actions"><button type="button" class="btn btn-ghost" data-hint-open aria-expanded="false">Me atoré</button></p>
-      <div class="hint-body" hidden>
-        <p class="n">Pista</p>
-        <p>VMs, IPs elásticas, load balancers, clusters. El lab no es prod. Budget alert el día 1.</p>
-      </div>
-    </aside></div>
-    </section>
-
-    <section id="cortos">
-      <h2>Cortos</h2>
-      <p class="muted">Un concepto por tarjeta. Léelos en voz alta si puedes.</p>
-      <label class="tiny"><input type="checkbox" data-mark="shorts"/> Ya repasé los cortos</label>
-      <div class="shorts"><article class="short"><h3>IAM</h3><p>Quién puede qué sobre cuál recurso. El error más caro es una llave de admin en un repo.</p></article><article class="short"><h3>Región y zona</h3><p>La región es un geografía; la zona es un edificio (casi). Multi-AZ no es multi-región.</p></article><article class="short"><h3>Security group</h3><p>Firewall de instancias. Egress también importa.</p></article><article class="short"><h3>Cuenta y organización</h3><p>Separa prod de sandbox. El blast radius es un diseño, no un accidente.</p></article></div>
-      <aside class="drill" data-drill="shorts">
-      <p class="n">Practica ahora</p>
-      <h3>Después de los cortos</h3>
-      <p>IaaS vs PaaS vs SaaS con el ejemplo de «quiero una web».</p>
-      <textarea data-drill-note rows="4" placeholder="Escribe aquí. Se guarda en este navegador."></textarea>
-      <p class="drill-actions"><button type="button" class="btn btn-ghost" data-hint-open aria-expanded="false">Me atoré</button></p>
-      <div class="hint-body" hidden>
-        <p class="n">Pista</p>
-        <p>IaaS: tú la VM. PaaS: tú el código, ellos el runtime. SaaS: usas el producto (el correo, el board).</p>
-      </div>
-    </aside>
-    </section>
-
-    <section id="recorrido">
-      <h2>Recorrido</h2>
-      <p class="muted">Como el walkthrough de CS50: solo para arrancar, no para sustituir el problem set.</p>
-      <ol><li>Crea una cuenta de laboratorio (free tier) y activa MFA.</li><li>Crea un usuario/rol de trabajo, no uses root.</li><li>Levanta una VM mínima, entra por SSH, apágala.</li><li>Mira la factura. Configura una alerta de costo.</li></ol>
-      <aside class="drill" data-drill="walk">
-      <p class="n">Practica ahora</p>
-      <h3>Después del recorrido</h3>
-      <p>Escribe los 5 pasos para destruir tu lab. Si no puedes, el lab es una mascota.</p>
-      <textarea data-drill-note rows="4" placeholder="Escribe aquí. Se guarda en este navegador."></textarea>
-      <p class="drill-actions"><button type="button" class="btn btn-ghost" data-hint-open aria-expanded="false">Me atoré</button></p>
-      <div class="hint-body" hidden>
-        <p class="n">Pista</p>
-        <p>1. snapshot si hace falta. 2. borrar VM. 3. disco. 4. IP. 5. VPC. terraform destroy si llegaste con IaC.</p>
-      </div>
-    </aside>
-    </section>
-
-    <section id="pset">
-      <h2>Problem set</h2>
-      <p class="muted">Rúbrica: <strong>correctitud</strong> — El lab se puede crear y destruir con instrucciones claras. · <strong>diseño</strong> — IAM mínimo, red justificada, sin 0.0.0.0/0 en SSH si puedes evitarlo. · <strong>estilo</strong> — Etiquetas y alerta de costo.</p>
-      <div class="tabs">
-        <button class="tab is-on" type="button" data-tab="std">Estándar</button>
-        <button class="tab" type="button" data-tab="hacker">Hacker</button>
-      </div>
-      <div data-pane="std"><div class="task">
-      <input type="checkbox" data-task="0"/>
-      <div class="task-body"><strong>Identidad</strong><p>Diagrama de cuentas/roles de tu lab. Root con MFA. Usuario de diario sin admin global.</p><p class="drill-actions"><button type="button" class="btn btn-ghost" data-hint-open aria-expanded="false">Me atoré</button></p>
-        <div class="hint-body" hidden><p class="n">Pista</p><p>Caja: root/global admin con MFA. Usuario diario. Un rol de lab. Dibujo en texto.</p></div></div>
-    </div><div class="task">
-      <input type="checkbox" data-task="1"/>
-      <div class="task-body"><strong>Red</strong><p>Una VPC con subnet pública y otra privada. Explica el flujo.</p><p class="drill-actions"><button type="button" class="btn btn-ghost" data-hint-open aria-expanded="false">Me atoré</button></p>
-        <div class="hint-body" hidden><p class="n">Pista</p><p>Pública: el balanceador o un bastion. Privada: la app. Una flecha de tráfico.</p></div></div>
-    </div><div class="task">
-      <input type="checkbox" data-task="2"/>
-      <div class="task-body"><strong>Cómputo</strong><p>Una VM o un servicio PaaS sirviendo &#x27;hola&#x27;. Se puede destruir con una guía de 5 pasos.</p><p class="drill-actions"><button type="button" class="btn btn-ghost" data-hint-open aria-expanded="false">Me atoré</button></p>
-        <div class="hint-body" hidden><p class="n">Pista</p><p>Una VM o App Service/Cloud Run. 5 pasos de destroy en el README.</p></div></div>
-    </div><div class="task">
-      <input type="checkbox" data-task="3"/>
-      <div class="task-body"><strong>Costo</strong><p>Lista lo que dejaste encendido y cuánto estima el proveedor.</p><p class="drill-actions"><button type="button" class="btn btn-ghost" data-hint-open aria-expanded="false">Me atoré</button></p>
-        <div class="hint-body" hidden><p class="n">Pista</p><p>Pega el estimador o la consola de costos. Cero «no sé».</p></div></div>
-    </div></div>
-      <div data-pane="hacker" hidden><div class="task">
-      <input type="checkbox" data-task="4"/>
-      <div class="task-body"><strong>IaC en la nube</strong><p>El laboratorio de la semana 8 ahora crea la VM/red en el proveedor real.</p><p class="drill-actions"><button type="button" class="btn btn-ghost" data-hint-open aria-expanded="false">Me atoré</button></p>
-        <div class="hint-body" hidden><p class="n">Pista</p><p>El .tf de la semana 8 ahora tiene un provider real. plan en el README, apply con presupuesto.</p></div></div>
-    </div><div class="task">
-      <input type="checkbox" data-task="5"/>
-      <div class="task-body"><strong>Alta disponibilidad</strong><p>Dos zonas, un balanceador. Mata una instancia y observa.</p><p class="drill-actions"><button type="button" class="btn btn-ghost" data-hint-open aria-expanded="false">Me atoré</button></p>
-        <div class="hint-body" hidden><p class="n">Pista</p><p>Dos zonas, un LB. Para una instancia: el health check debe fallar y el tráfico irse.</p></div></div>
-    </div></div>
-    </section>
-
-
-    <section id="laboratorio" class="lab-section">
-      <h2>Laboratorio interactivo</h2>
-      <p class="muted">Simulación local en el navegador; no ejecuta comandos en tu sistema ni se conecta a servicios externos.</p>
-      <div class="interactive-lab" data-lab="cloud">
-        <div class="lab-launch">
-          <div><p class="n">Reto práctico</p><h3>Incidente Cloud</h3><p>Detecta drift de red e IAM y aplica una configuración segura simulada.</p></div>
-          <button type="button" class="btn" data-lab-open>Abrir laboratorio</button>
+      <div class="ws-hero-top-actions">
+        <div class="ws-xp-row">
+          <span class="ws-xp-badge" data-ws-xp>Nv.1 · 0 XP</span>
+          <a class="btn btn-ghost ws-campus-link" href="index.html">← Campus 3D</a>
         </div>
-        <p class="lab-load-status tiny" data-lab-load-status role="status" aria-live="polite"></p>
+        <div class="ws-route-switch-box">
+          <div class="ws-route-switch" role="group" aria-label="Selector de ruta de aprendizaje">
+            <button type="button" class="ws-route-btn is-on" data-route-opt="standard" aria-pressed="true">Estándar</button>
+            <button type="button" class="ws-route-btn" data-route-opt="hacker" aria-pressed="false">Hacker</button>
+          </div>
+          <span class="ws-route-badge" data-ws-route-badge>Ruta Estándar · guías y glosario</span>
+        </div>
       </div>
-    </section>
-
-
-    <section id="refuerzo">
-      <h2>Refuerzo</h2>
-      <p class="muted">Un ejercicio extra, después de haber leído y practicado. Si te atas, abre la pista. No es un examen.</p>
-      <aside class="drill" data-drill="encore">
-      <p class="n">Ejercicio extra</p>
-      <h3>Cuenta de lab</h3>
-      <p>Activa MFA en la cuenta raíz/global y crea un usuario de diario. Escríbelo en tres líneas.</p>
-      <textarea data-drill-note rows="4" placeholder="Escribe aquí. Se guarda en este navegador."></textarea>
-      <p class="drill-actions"><button type="button" class="btn btn-ghost" data-hint-open aria-expanded="false">Me atoré</button></p>
-      <div class="hint-body" hidden>
-        <p class="n">Pista</p>
-        <p>No uses la raíz para practicar. Si el proveedor insiste en tarjeta, pon un presupuesto de 1 USD y una alarma.</p>
+    </div>
+    <div class="ws-hero-meta">
+      <div class="ws-hero-chips"><span class="chip">IaaS, PaaS, SaaS</span><span class="chip">Disponibilidad</span><span class="chip">Administración</span><span class="chip">Diseño e implementación</span></div>
+      <div class="ws-progress-meta">
+        <div class="bar"><i data-ws-bar></i></div>
+        <span class="tiny" data-ws-pct>0% completado</span>
       </div>
+    </div>
+  </section>
+
+  <nav class="ws-stepper" data-ws-stepper aria-label="Micro-lecciones del capítulo"></nav>
+
+  <div class="ws-mobile-tabs" role="tablist" aria-label="Vista móvil">
+    <button type="button" role="tab" class="ws-mobile-tab is-on" data-ws-mobile-tab="guide" aria-selected="true">Guía</button>
+    <button type="button" role="tab" class="ws-mobile-tab" data-ws-mobile-tab="lab" aria-selected="false">Laboratorio</button>
+    <button type="button" role="tab" class="ws-mobile-tab" data-ws-mobile-tab="project" aria-selected="false">Proyecto Vivo</button>
+  </div>
+
+  <div class="ws-split">
+    <div class="ws-guide-col" data-ws-col="guide" data-mobile-active="true">
+      <article class="ws-guide-card" data-ws-lesson-pane aria-live="polite"></article>
+    </div>
+    <aside class="ws-stage-col" data-ws-col="stage" data-mobile-active="false" aria-label="Espacio de práctica interactiva">
+      <div class="ws-stage-switcher" role="tablist" aria-label="Panel derecho">
+        <button type="button" role="tab" class="tab is-on" data-ws-right-tab="stage" aria-selected="true">Laboratorio del paso</button>
+        <button type="button" role="tab" class="tab" data-ws-right-tab="project" aria-selected="false">Proyecto Vivo</button>
+      </div>
+      <div data-ws-stage-host></div>
     </aside>
-    </section>
+  </div>
 
-    <section id="quiz">
-      <h2>Recuerdo activo</h2>
-      <p class="muted">Cierra las notas. Elige. El error también enseña.</p>
-      <div class="quiz"><article class="q-card" data-answer="1"><h3>Un cloud provider ofrece:</h3><div class="choices"><button class="choice" type="button">Solo laptops</button><button class="choice" type="button">APIs que abstraen infraestructura con límites de seguridad y facturación</button><button class="choice" type="button">Únicamente DNS doméstico</button><button class="choice" type="button">Compiladores de C</button></div><p class="explain" hidden>Plataforma con cobro y frontera.</p></article><article class="q-card" data-answer="0"><h3>Los más citados en el temario:</h3><div class="choices"><button class="choice" type="button">AWS, Azure y Google Cloud</button><button class="choice" type="button">Solo Heroku</button><button class="choice" type="button">Solo Raspberry Pi</button><button class="choice" type="button">Solo Dropbox</button></div><p class="explain" hidden>Los tres grandes.</p></article><article class="q-card" data-answer="1"><h3>Debes saber gestionar:</h3><div class="choices"><button class="choice" type="button">Solo CSS</button><button class="choice" type="button">Usuarios, redes, servidores virtuales</button><button class="choice" type="button">Solo Jira</button><button class="choice" type="button">Solo Figma</button></div><p class="explain" hidden>IAM, red, cómputo.</p></article><article class="q-card" data-answer="1"><h3>IaaS vs PaaS:</h3><div class="choices"><button class="choice" type="button">IaaS es software de oficina</button><button class="choice" type="button">IaaS alquila infraestructura; PaaS ofrece plataforma para correr apps</button><button class="choice" type="button">No hay diferencia</button><button class="choice" type="button">PaaS es un firewall</button></div><p class="explain" hidden>Quién parchea el SO marca la diferencia.</p></article></div>
-    </section>
-
-    <section id="feynman">
+  <section class="ws-consolidation" aria-label="Consolidación y repaso">
+    <article class="ws-consolidation-card" id="feynman">
+      <p class="n">Rúbrica · IAM mínimo, red justificada, sin 0.0.0.0/0 en SSH si puedes evitarlo.</p>
       <h2>Cerrar y enseñar</h2>
       <p class="muted">Explica la nube como un hotel: IaaS es alquilar la cocina, PaaS es pedir el menú, SaaS es sentarte a comer.</p>
-      <p><button class="btn btn-ghost" type="button" data-hide-lecture>Cerrar y enseñar</button></p>
-      <div class="feynman"><textarea data-feynman placeholder="Escribe la explicación como si el otro no hubiera visto jamás un servidor."></textarea></div>
-    </section>
+      <div class="feynman"><textarea data-feynman placeholder="Explícalo con tus palabras sin mirar arriba."></textarea></div>
+    </article>
 
-    <section id="tarjetas">
+    <article class="ws-consolidation-card" id="tarjetas">
+      <p class="n">Leitner</p>
       <h2>Tarjetas espaciadas</h2>
-      <p class="muted">Toca la carta para voltearla. «Otra vez» la devuelve a la caja 1. «La sé» la aleja 1, 3, 7, 14 o 30 días.</p>
+      <p class="muted">Toca la carta para voltearla y reforzar memoria activa.</p>
       <div class="flash" data-flash data-cards="[{&quot;q&quot;: &quot;¿Cuáles son las nubes más comunes?&quot;, &quot;a&quot;: &quot;AWS, Azure y Google Cloud. Aprende una de verdad; las demás se parecen.&quot;}, {&quot;q&quot;: &quot;¿Qué significan IaaS, PaaS y SaaS?&quot;, &quot;a&quot;: &quot;Infraestructura, plataforma y software como servicio. Tú operas menos a medida que subes.&quot;}, {&quot;q&quot;: &quot;¿Qué debes practicar en un proveedor cloud?&quot;, &quot;a&quot;: &quot;IAM, redes, máquinas virtuales y disponibilidad. Luego apaga el laboratorio.&quot;}, {&quot;q&quot;: &quot;¿Qué es una región cloud?&quot;, &quot;a&quot;: &quot;Un conjunto de zonas en una geografía. Multi-zona aguanta un fallo de edificio; multi-región, un fallo de país.&quot;}, {&quot;q&quot;: &quot;¿Cuál es la regla de oro del laboratorio cloud?&quot;, &quot;a&quot;: &quot;MFA, no uses la cuenta raíz a diario, y apaga lo que no estés usando.&quot;}]">
         <div class="flash-inner">
           <div class="flash-face flash-front">
@@ -966,16 +855,23 @@
         <button class="btn btn-ghost" type="button" data-rate="again">Otra vez</button>
         <button class="btn" type="button" data-rate="ok">La sé</button>
       </div>
-    </section>
+    </article>
 
-    <section id="recursos">
-      <h2>Recursos del roadmap</h2>
+    <article class="ws-consolidation-card" id="recursos">
+      <p class="n">Profundizar</p>
+      <h2>Recursos del capítulo</h2>
       <div class="resources"><a href="https://learn.microsoft.com/en-us/certifications/exams/az-900" rel="noopener" target="_blank">AZ-900 (Microsoft)<small>Certificación intro</small></a><a href="https://www.udemy.com/course/aws-certified-cloud-practitioner-new" rel="noopener" target="_blank">AWS Cloud Practitioner (Udemy)<small>Curso</small></a><a href="https://acloudguru.com/learning-paths/aws-developer" rel="noopener" target="_blank">A Cloud Guru AWS path<small>Path</small></a></div>
-    </section>
+    </article>
+  </section>
 
-    <div class="week-nav"><a class="btn btn-ghost" href="semana-10.html">Semana anterior</a><a class="btn" href="semana-12.html">Siguiente semana</a></div>
-  </article>
+  <div class="week-nav"><a class="btn btn-ghost" href="semana-10.html">Capítulo anterior</a><a class="btn" href="semana-12.html">Capítulo 12 →</a></div>
 </div>
+<script type="application/json" id="chapter-data">{"schemaVersion": 1, "id": "11", "slug": "cloud", "labId": "cloud", "num": 11, "title": "Un proveedor cloud", "shortTitle": "Cloud", "hours": "12–20 h", "skills": ["IaaS, PaaS, SaaS", "Disponibilidad", "Administración", "Diseño e implementación"], "goal": "Pensar en APIs de infraestructura, no en un único servidor bajo el escritorio.", "why": "Los proveedores exponen APIs para crear recursos con fronteras de seguridad y de cobro. La nube corre en centros de datos, pero se siente como una plataforma. Saber provisionar, configurar y asegurar es el corazón del DevOps moderno — y de su complejidad.", "rubric": {"correctness": "El lab se puede crear y destruir con instrucciones claras.", "design": "IAM mínimo, red justificada, sin 0.0.0.0/0 en SSH si puedes evitarlo.", "style": "Etiquetas y alerta de costo."}, "glossary": {"IAM": "Quién puede qué sobre cuál recurso. El error más caro es una llave de admin en un repo.", "Región y zona": "La región es un geografía; la zona es un edificio (casi). Multi-AZ no es multi-región.", "Security group": "Firewall de instancias. Egress también importa.", "Cuenta y organización": "Separa prod de sandbox. El blast radius es un diseño, no un accidente.", "Cuáles son las nubes más comunes": "AWS, Azure y Google Cloud. Aprende una de verdad; las demás se parecen.", "Qué significan IaaS, PaaS y SaaS": "Infraestructura, plataforma y software como servicio. Tú operas menos a medida que subes.", "Qué es una región cloud": "Un conjunto de zonas en una geografía. Multi-zona aguanta un fallo de edificio; multi-región, un fallo de país."}, "liveProject": {"systemName": "status-board-devops", "chapterTitle": "Hito 11 · Cloud", "summary": "Evolución del sistema `status-board-devops` en el capítulo 11: Diseñar topología Cloud segura, multi-AZ y optimizada en costo.", "defaultRepoName": "status-board-devops", "chapterId": "11-cloud", "labId": "cloud", "milestones": [{"id": "m-11-main", "label": "Diseñar topología Cloud segura, multi-AZ y optimizada en costo", "source": "lab:11-cloud", "artifact": "Arquitectura VPC + IAM"}], "roadmapEvolution": [{"chapter": "01–03", "title": "Git, Código, Linux", "state": "done", "output": "Repo + Scripts + SO"}, {"chapter": "04–06", "title": "Red, Proxy, Docker", "state": "done", "output": "TLS + Nginx + Contenedor"}, {"chapter": "07–09", "title": "K8s, IaC, CI/CD", "state": "done", "output": "Clúster + Terraform + Pipeline"}, {"chapter": "10–13", "title": "Obs, Cloud, Sec", "state": "active", "output": "Telemetría + VPC + DevSecOps"}]}, "lessons": [{"id": "11-modelo-mental", "title": "Modelo mental y analogía 3D", "duration": "3 min", "summary": "Pensar en APIs de infraestructura, no en un único servidor bajo el escritorio.", "stage": {"kind": "visual-analogy", "title": "Analogía 3D: El Campus Nube Multi-Zona", "subtitle": "Separa red pública de privada, otorga mínimo privilegio IAM y cuida el presupuesto.", "steps": [{"id": "net", "label": "1. Zona Privada vs Pública", "actionLabel": "Conectar subnets por gateway", "zone": "mesa", "analogyText": "Solo la recepción da a la calle (subnet pública); las bases de datos duermen atrás (privada).", "gitTerm": "VPC (`topology connect`)"}, {"id": "iam", "label": "2. Credencial mínima (IAM)", "actionLabel": "Revocar permisos excesivos", "zone": "bandeja", "analogyText": "El jardinero no recibe llaves de la bóveda del banco; cada rol solo tiene lo indispensable.", "gitTerm": "IAM (`iam revoke` / `grant`)"}, {"id": "sla", "label": "3. Redundancia multi-zona", "actionLabel": "Asegurar SLA con 2 zonas", "zone": "boveda", "analogyText": "Si falla la luz en un edificio, el edificio vecino asume el tráfico sin caer el servicio.", "gitTerm": "Multi-AZ (`sla set`)"}, {"id": "cost", "label": "4. Apagar luces ociosas", "actionLabel": "Optimizar costo sin romper SLA", "zone": "rama", "analogyText": "Redimensionas máquinas sobredimensionadas y destruyes labs olvidados.", "gitTerm": "FinOps (`cost optimize`)"}]}, "standard": {"blocks": [{"type": "p", "text": "Los proveedores exponen APIs para crear recursos con fronteras de seguridad y de cobro. La nube corre en centros de datos, pero se siente como una plataforma. Saber provisionar, configurar y asegurar es el corazón del DevOps moderno — y de su complejidad."}, {"type": "callout", "title": "Antes de memorizar comandos", "text": "Interactúa con los 4 pasos de la analogía a la derecha para construir el mapa mental sin jerga innecesaria."}, {"type": "ul", "items": ["**IAM**: Quién puede qué sobre cuál recurso. El error más caro es una llave de admin en un repo.", "**Región y zona**: La región es un geografía; la zona es un edificio (casi). Multi-AZ no es multi-región.", "**Security group**: Firewall de instancias. Egress también importa.", "**Cuenta y organización**: Separa prod de sandbox. El blast radius es un diseño, no un accidente."]}]}, "hacker": {"blocks": [{"type": "p", "text": "Los proveedores exponen APIs para crear recursos con fronteras de seguridad y de cobro. La nube corre en centros de datos, pero se siente como una plataforma. Saber provisionar, configurar y asegurar es el corazón del DevOps moderno — y de su complejidad."}, {"type": "callout", "title": "Criterios de ingeniería (Rúbrica)", "text": "Correctitud: El lab se puede crear y destruir con instrucciones claras. · Diseño: IAM mínimo, red justificada, sin 0.0.0.0/0 en SSH si puedes evitarlo. · Estilo: Etiquetas y alerta de costo."}]}, "checkpoint": {"kind": "single-choice", "prompt": "Un cloud provider ofrece:", "options": ["Solo laptops", "APIs que abstraen infraestructura con límites de seguridad y facturación", "Únicamente DNS doméstico", "Compiladores de C"], "answer": 1, "explain": "Plataforma con cobro y frontera."}}, {"id": "11-arquitectura", "title": "Arquitectura interactiva y fallos en cadena", "duration": "4 min", "summary": "Explora cada componente del sistema y simula qué pasa cuando un nodo falla.", "stage": {"kind": "arch-diagram", "title": "Arquitectura Cloud Segura: Red + IAM + SLA + Costo", "subtitle": "Haz clic en cada pilar cloud y simula qué ocurre al usar cuenta root o exponer subnets.", "nodes": [{"id": "iam", "label": "Identidad IAM", "sublabel": "Least privilege", "x": 85, "y": 95, "command": "iam grant / revoke", "normal": "Controla quién hace qué sobre cada recurso con MFA y roles acotados.", "failureTitle": "Política `*:*` en producción", "failure": "Una sola llave filtrada permite borrar toda la cuenta y datos.", "cascade": ["vpc", "compute"]}, {"id": "vpc", "label": "Red VPC", "sublabel": "Public / Private", "x": 255, "y": 95, "command": "topology connect ...", "normal": "Aísla cargas internas en subnets privadas detrás de balanceadores.", "failureTitle": "Base de datos en subnet pública", "failure": "Exposición directa a internet y escaneos automáticos.", "cascade": ["compute"]}, {"id": "compute", "label": "Multi-AZ", "sublabel": "IaaS / PaaS SLA", "x": 425, "y": 95, "command": "sla set 99.9 2", "normal": "Distribuye instancias en al menos 2 zonas de disponibilidad.", "failureTitle": "Zona única (Single Point of Failure)", "failure": "Cualquier fallo de centro de datos tumba toda la plataforma.", "cascade": ["finops"]}, {"id": "finops", "label": "Costo / FinOps", "sublabel": "Presupuesto + Tags", "x": 585, "y": 95, "command": "cost optimize ...", "normal": "Ajusta capacidad al uso real y activa alertas de gasto.", "failureTitle": "Labs encendidos sin destroy", "failure": "Facturas sorpresa a fin de mes por recursos huérfanos.", "cascade": []}], "edges": [["iam", "vpc"], ["vpc", "compute"], ["compute", "finops"]]}, "standard": {"blocks": [{"type": "p", "text": "Haz clic sobre cada nodo del diagrama para entender su función normal y activa «Simular fallo aquí» para observar el impacto en cascada."}, {"type": "ul", "items": ["Crea una cuenta de laboratorio (free tier) y activa MFA.", "Crea un usuario/rol de trabajo, no uses root.", "Levanta una VM mínima, entra por SSH, apágala.", "Mira la factura. Configura una alerta de costo."]}]}, "hacker": {"blocks": [{"type": "p", "text": "Analiza los puntos únicos de fallo y la propagación entre capas antes de entrar al simulador 3D."}, {"type": "ul", "items": ["**IaC en la nube**: El laboratorio de la semana 8 ahora crea la VM/red en el proveedor real.", "**Alta disponibilidad**: Dos zonas, un balanceador. Mata una instancia y observa."]}]}, "checkpoint": {"kind": "block-builder", "prompt": "Ordena los pasos para desplegar una carga cloud con seguridad y disponibilidad:", "blocks": [{"id": "b1", "code": "Revocar permisos excesivos y aplicar IAM mínimo"}, {"id": "b2", "code": "Conectar subnet privada con gateway controlado"}, {"id": "b3", "code": "Configurar redundancia multi-zona (2+ AZs)"}, {"id": "b4", "code": "Optimizar tamaño de instancias y alertas de costo"}], "distractors": [{"id": "d1", "code": "Operar a diario con cuenta root sin MFA"}], "expectedOrder": ["b1", "b2", "b3", "b4"], "explain": "Identidad segura → segmentación de red → alta disponibilidad → control de costos."}}, {"id": "11-mision-3d", "title": "Misión 3D en vivo: Cloud", "duration": "5 min", "summary": "Opera la consola real conectada a la escena 3D WebGL del capítulo y supera las 3 misiones.", "stage": {"kind": "mission-3d", "labId": "cloud", "sceneKind": "cloud", "title": "Escenario 3D · Cloud", "subtitle": "Ejecuta comandos reales en el simulador; la escena 3D reacciona en vivo a cada cambio de estado.", "quickCommands": ["topology connect public-subnet private-subnet", "iam revoke dev admin", "iam grant deploy read-only", "sla set 99.9 2", "cost optimize web-tier"]}, "standard": {"blocks": [{"type": "p", "text": "La escena 3D de la derecha refleja en tiempo real el estado del sistema. Usa la terminal con autocompletado (`Tab`) o los chips de comando rápido para completar las 3 misiones."}, {"type": "callout", "title": "Problem set recomendado", "text": "Identidad · Red · Cómputo · Costo"}]}, "hacker": {"blocks": [{"type": "p", "text": "Modo Hacker activo: las pistas y los atajos de comando están ocultos. Resuelve las 3 misiones dentro del **SLA simulado de 5:00**."}, {"type": "callout", "title": "Exigencia de calidad", "text": "El lab se puede crear y destruir con instrucciones claras. IAM mínimo, red justificada, sin 0.0.0.0/0 en SSH si puedes evitarlo."}]}, "checkpoint": {"kind": "single-choice", "prompt": "Los más citados en el temario:", "options": ["AWS, Azure y Google Cloud", "Solo Heroku", "Solo Raspberry Pi", "Solo Dropbox"], "answer": 0, "explain": "Los tres grandes."}}, {"id": "11-proyecto-vivo", "title": "Proyecto Integrador Vivo + Consolidación", "duration": "4 min", "summary": "Conecta este capítulo con la evolución del sistema vivo `status-board-devops`.", "stage": {"kind": "live-project", "title": "Proyecto Integrador Vivo · Hito 11", "subtitle": "Tu sistema continúa creciendo capítulo a capítulo sobre la base construida anteriormente."}, "standard": {"blocks": [{"type": "p", "text": "Al completar las misiones de **Cloud**, tu sistema `status-board-devops` suma el artefacto: `Arquitectura VPC + IAM`."}, {"type": "ul", "items": ["**Identidad**: Diagrama de cuentas/roles de tu lab. Root con MFA. Usuario de diario sin admin global.", "**Red**: Una VPC con subnet pública y otra privada. Explica el flujo.", "**Cómputo**: Una VM o un servicio PaaS sirviendo 'hola'. Se puede destruir con una guía de 5 pasos.", "**Costo**: Lista lo que dejaste encendido y cuánto estima el proveedor."]}]}, "hacker": {"blocks": [{"type": "p", "text": "Verifica que tu hito `Arquitectura VPC + IAM` cumple los criterios de producción sin deuda técnica."}, {"type": "ul", "items": ["**IaC en la nube**: El laboratorio de la semana 8 ahora crea la VM/red en el proveedor real.", "**Alta disponibilidad**: Dos zonas, un balanceador. Mata una instancia y observa."]}]}, "checkpoint": {"kind": "single-choice", "prompt": "Debes saber gestionar:", "options": ["Solo CSS", "Usuarios, redes, servidores virtuales", "Solo Jira", "Solo Figma"], "answer": 1, "explain": "IAM, red, cómputo."}}], "feynman": "Explica la nube como un hotel: IaaS es alquilar la cocina, PaaS es pedir el menú, SaaS es sentarte a comer.", "flash": [["¿Cuáles son las nubes más comunes?", "AWS, Azure y Google Cloud. Aprende una de verdad; las demás se parecen."], ["¿Qué significan IaaS, PaaS y SaaS?", "Infraestructura, plataforma y software como servicio. Tú operas menos a medida que subes."], ["¿Qué debes practicar en un proveedor cloud?", "IAM, redes, máquinas virtuales y disponibilidad. Luego apaga el laboratorio."], ["¿Qué es una región cloud?", "Un conjunto de zonas en una geografía. Multi-zona aguanta un fallo de edificio; multi-región, un fallo de país."], ["¿Cuál es la regla de oro del laboratorio cloud?", "MFA, no uses la cuenta raíz a diario, y apaga lo que no estés usando."]], "resources": [["AZ-900 (Microsoft)", "https://learn.microsoft.com/en-us/certifications/exams/az-900", "Certificación intro"], ["AWS Cloud Practitioner (Udemy)", "https://www.udemy.com/course/aws-certified-cloud-practitioner-new", "Curso"], ["A Cloud Guru AWS path", "https://acloudguru.com/learning-paths/aws-developer", "Path"]]}</script>
+<script type="module">
+  import { initChapterWorkspace } from "./assets/components/chapter-workspace.mjs";
+  const root = document.querySelector("[data-chapter-workspace]");
+  if (root) initChapterWorkspace(root);
+</script>
 </main>
   
   <footer class="site-footer">
