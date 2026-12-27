@@ -20,10 +20,11 @@
     "style": "Nombres consistentes; state no se sube al git público."
   },
   "glossary": {
+    "Drift": "Alguien cambió algo a mano en la consola. El próximo plan lo va a pelear.",
+    "State": "Archivo mapa donde Terraform recuerda qué recursos creó y cómo se conectan.",
     "Declarativo": "Dices el qué, no el cómo. El motor calcula el diff.",
     "Estado": "El archivo de state es el mapa. Cuídalo como una base de datos.",
     "Módulos": "No copies 400 líneas. Empaqueta patrones reutilizables.",
-    "Drift": "Alguien cambió algo a mano en la consola. El próximo plan lo va a pelear.",
     "Qué es infraestructura como código": "Definir servidores, redes y políticas en archivos versionados, no en clics de consola.",
     "Qué es un service mesh": "Una capa entre servicios para mTLS, tráfico y telemetría, sin reescribir cada app."
   },
@@ -72,11 +73,12 @@
   "lessons": [
     {
       "id": "08-modelo-mental",
-      "title": "Modelo mental y analogía 3D",
+      "title": "Modelo mental y analogía animada",
       "duration": "3 min",
       "summary": "Crear y destruir entornos con un comando, no con una checklist de la wiki.",
       "stage": {
         "kind": "visual-analogy",
+        "visualTheme": "iac",
         "title": "Analogía 3D: Planos de Arquitectura vs Obra",
         "subtitle": "Entiende código declarativo, archivo de estado (state), drift y destrucción limpia.",
         "steps": [
@@ -117,13 +119,13 @@
       "standard": {
         "blocks": [
           {
-            "type": "p",
-            "text": "IaC (YAML, JSON, HCL) convierte el centro de datos en un repositorio. Acelera y reduce el riesgo: el entorno 'dorado' se puede volver a nacer mañana."
+            "type": "callout",
+            "title": "De un vistazo",
+            "text": "En vez de armar servidores haciendo cientos de clics que luego olvidas, escribes un plano con Terraform como si fuera un instructivo LEGO: miras la vista previa antes de construir (`plan`), aplicas en orden (`apply`) y detectas cualquier cambio manual (`drift`)."
           },
           {
-            "type": "callout",
-            "title": "Antes de memorizar comandos",
-            "text": "Interactúa con los 4 pasos de la analogía a la derecha para construir el mapa mental sin jerga innecesaria."
+            "type": "p",
+            "text": "IaC (YAML, JSON, HCL) convierte el centro de datos en un repositorio. Acelera y reduce el riesgo: el entorno 'dorado' se puede volver a nacer mañana."
           },
           {
             "type": "ul",
@@ -152,6 +154,7 @@
       "checkpoint": {
         "kind": "single-choice",
         "prompt": "IaC significa, sobre todo:",
+        "hint": "Guardar infraestructura como código permite versionarla, revisarla y recrearla sin errores manuales.",
         "options": [
           "Dibujar servidores en Figma",
           "Definir infraestructura en código (YAML, JSON, HCL…)",
@@ -248,7 +251,7 @@
         "blocks": [
           {
             "type": "p",
-            "text": "Haz clic sobre cada nodo del diagrama para entender su función normal y activa «Simular fallo aquí» para observar el impacto en cascada."
+            "text": "Observa los datos viajando en tiempo real entre las cajas del diagrama. Haz clic en cualquiera y pulsa «Simular fallo aquí» para comprobar cómo se corta o propaga el flujo."
           },
           {
             "type": "ul",
@@ -278,6 +281,7 @@
       },
       "checkpoint": {
         "kind": "block-builder",
+        "hint": "Ordena y valida el código → revisa el plan completo → aplica → destruye solo lo necesario.",
         "prompt": "Ordena el flujo seguro de Terraform antes de tocar infraestructura real:",
         "blocks": [
           {
@@ -316,18 +320,40 @@
       "id": "08-mision-3d",
       "title": "Misión 3D en vivo: Infraestructura como Código",
       "duration": "5 min",
-      "summary": "Opera la consola real conectada a la escena 3D WebGL del capítulo y supera las 3 misiones.",
+      "summary": "Opera la consola conectada a la escena 3D WebGL del capítulo y observa cómo cobra vida con cada acción.",
       "stage": {
         "kind": "mission-3d",
         "labId": "iac",
         "sceneKind": "iac",
         "title": "Escenario 3D · Infraestructura como Código",
-        "subtitle": "Ejecuta comandos reales en el simulador; la escena 3D reacciona en vivo a cada cambio de estado.",
+        "subtitle": "Escribe comandos reales, usa chips rápidos o prueba un paso guiado con Bit para ver mutar el mundo 3D al instante.",
         "quickCommands": [
           "terraform fmt",
           "terraform validate",
           "terraform plan",
           "terraform apply"
+        ],
+        "guidedSteps": [
+          {
+            "label": "Dar formato al plano HCL",
+            "cmd": "terraform fmt",
+            "why": "Ordena automáticamente la lectura del código."
+          },
+          {
+            "label": "Validar reglas del plano",
+            "cmd": "terraform validate",
+            "why": "Comprueba sintaxis y referencias antes de construir."
+          },
+          {
+            "label": "Simular cambios previos",
+            "cmd": "terraform plan",
+            "why": "Muestra exactamente qué se creará, cambiará o borrará sin tocar nada."
+          },
+          {
+            "label": "Aplicar plan verificado",
+            "cmd": "terraform apply",
+            "why": "Construye o sincroniza la infraestructura aprobada."
+          }
         ],
         "editorPreset": {
           "type": "config",
@@ -339,11 +365,11 @@
         "blocks": [
           {
             "type": "p",
-            "text": "La escena 3D de la derecha refleja en tiempo real el estado del sistema. Usa la terminal con autocompletado (`Tab`) o los chips de comando rápido para completar las 3 misiones."
+            "text": "La escena 3D de la derecha refleja en vivo todo lo que haces. Puedes escribir comandos con `Tab`, tocar los chips rápidos o usar **«Paso guiado con Bit»** para probar paso a paso."
           },
           {
             "type": "callout",
-            "title": "Problem set recomendado",
+            "title": "Objetivos de práctica",
             "text": "Plan primero · Idempotente · Variables · Destroy"
           }
         ]
@@ -364,6 +390,7 @@
       "checkpoint": {
         "kind": "single-choice",
         "prompt": "Terraform es popular para:",
+        "hint": "`Drift` ocurre cuando la realidad cambia a mano y deja de coincidir con el código.",
         "options": [
           "Edición de video",
           "Aprovisionar infraestructura",
@@ -419,6 +446,7 @@
       "checkpoint": {
         "kind": "single-choice",
         "prompt": "Debes saber hacer:",
+        "hint": "Revisar `terraform plan` evita destruir bases de datos o redes por descuido.",
         "options": [
           "Solo monitoreo",
           "Provisioning y configuration management",

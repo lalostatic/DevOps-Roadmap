@@ -21,6 +21,8 @@
     "style": "Los secretos de lab no son reales; los reales no están en el repo."
   },
   "glossary": {
+    "SAST": "Análisis automático que inspecciona el código fuente sin ejecutarlo para hallar vulnerabilidades.",
+    "DAST": "Prueba de seguridad que interactúa con la aplicación ya encendida buscando debilidades.",
     "Secretos": "Vault, SOPS, secrets del CI, managers de la nube. Nunca el chat.",
     "SBOM": "Lista de ingredientes del artefacto. Útil cuando sale el próximo CVE.",
     "Imagen": "Escanea (Trivy, Grype). No corras latest ciego.",
@@ -76,11 +78,12 @@
   "lessons": [
     {
       "id": "13-modelo-mental",
-      "title": "Modelo mental y analogía 3D",
+      "title": "Modelo mental y analogía animada",
       "duration": "3 min",
       "summary": "Meter la seguridad en el tubo, no al final como un veto sorpresa.",
       "stage": {
         "kind": "visual-analogy",
+        "visualTheme": "devsecops",
         "title": "Analogía 3D: La Aduana de Seguridad Continua",
         "subtitle": "Integra controles tempranos (Shift-Left) sin paralizar al equipo.",
         "steps": [
@@ -121,13 +124,13 @@
       "standard": {
         "blocks": [
           {
-            "type": "p",
-            "text": "El bonus del roadmap original: integrar seguridad en DevOps. Automatizar análisis de código y de apps en ejecución, cuidar secretos y fijar políticas."
+            "type": "callout",
+            "title": "De un vistazo",
+            "text": "DevSecOps integra la seguridad desde el primer trazo en lugar de dejarla para el final: detecta secretos antes del commit, revisa el código quieto (SAST), prueba la app viva (DAST) y exige firmas y mínimo privilegio al desplegar."
           },
           {
-            "type": "callout",
-            "title": "Antes de memorizar comandos",
-            "text": "Interactúa con los 4 pasos de la analogía a la derecha para construir el mapa mental sin jerga innecesaria."
+            "type": "p",
+            "text": "El bonus del roadmap original: integrar seguridad en DevOps. Automatizar análisis de código y de apps en ejecución, cuidar secretos y fijar políticas."
           },
           {
             "type": "ul",
@@ -156,6 +159,7 @@
       "checkpoint": {
         "kind": "single-choice",
         "prompt": "DevSecOps busca:",
+        "hint": "Mover la seguridad hacia la izquierda significa verificarla desde el inicio del desarrollo.",
         "options": [
           "Dejar la seguridad para el último martes del año",
           "Integrar seguridad en el flujo DevOps",
@@ -252,7 +256,7 @@
         "blocks": [
           {
             "type": "p",
-            "text": "Haz clic sobre cada nodo del diagrama para entender su función normal y activa «Simular fallo aquí» para observar el impacto en cascada."
+            "text": "Observa los datos viajando en tiempo real entre las cajas del diagrama. Haz clic en cualquiera y pulsa «Simular fallo aquí» para comprobar cómo se corta o propaga el flujo."
           },
           {
             "type": "ul",
@@ -282,6 +286,7 @@
       },
       "checkpoint": {
         "kind": "block-builder",
+        "hint": "Quita secretos → corrige análisis estático (SAST) → valida en vivo (DAST) → aprueba políticas.",
         "prompt": "Ordena la auditoría DevSecOps antes de liberar una versión a producción:",
         "blocks": [
           {
@@ -320,30 +325,57 @@
       "id": "13-mision-3d",
       "title": "Misión 3D en vivo: DevSecOps",
       "duration": "5 min",
-      "summary": "Opera la consola real conectada a la escena 3D WebGL del capítulo y supera las 3 misiones.",
+      "summary": "Opera la consola conectada a la escena 3D WebGL del capítulo y observa cómo cobra vida con cada acción.",
       "stage": {
         "kind": "mission-3d",
         "labId": "devsecops",
         "sceneKind": "devsecops",
         "title": "Escenario 3D · DevSecOps",
-        "subtitle": "Ejecuta comandos reales en el simulador; la escena 3D reacciona en vivo a cada cambio de estado.",
+        "subtitle": "Escribe comandos reales, usa chips rápidos o prueba un paso guiado con Bit para ver mutar el mundo 3D al instante.",
         "quickCommands": [
           "secret scan",
           "secret remove API_KEY",
           "sast scan",
           "dast scan",
           "policy check"
+        ],
+        "guidedSteps": [
+          {
+            "label": "Escanear secretos expuestos",
+            "cmd": "secret scan",
+            "why": "Detecta llaves o tokens olvidados en el repositorio."
+          },
+          {
+            "label": "Eliminar secreto encontrado",
+            "cmd": "secret remove API_KEY",
+            "why": "Limpia la credencial expuesta antes de publicar."
+          },
+          {
+            "label": "Analizar código estático (SAST)",
+            "cmd": "sast scan",
+            "why": "Revisa vulnerabilidades dentro del código fuente."
+          },
+          {
+            "label": "Probar app en ejecución (DAST)",
+            "cmd": "dast scan",
+            "why": "Verifica seguridad del servicio ya encendido."
+          },
+          {
+            "label": "Validar compuerta de políticas",
+            "cmd": "policy check",
+            "why": "Confirma firma verificada y ejecución sin privilegios root."
+          }
         ]
       },
       "standard": {
         "blocks": [
           {
             "type": "p",
-            "text": "La escena 3D de la derecha refleja en tiempo real el estado del sistema. Usa la terminal con autocompletado (`Tab`) o los chips de comando rápido para completar las 3 misiones."
+            "text": "La escena 3D de la derecha refleja en vivo todo lo que haces. Puedes escribir comandos con `Tab`, tocar los chips rápidos o usar **«Paso guiado con Bit»** para probar paso a paso."
           },
           {
             "type": "callout",
-            "title": "Problem set recomendado",
+            "title": "Objetivos de práctica",
             "text": "Secretos · CVE · Amenaza corta · Política"
           }
         ]
@@ -364,6 +396,7 @@
       "checkpoint": {
         "kind": "single-choice",
         "prompt": "SAST es:",
+        "hint": "SAST inspecciona código en reposo; DAST prueba la aplicación cuando está corriendo.",
         "options": [
           "Atacar la app en ejecución",
           "Analizar código en reposo",
@@ -419,6 +452,7 @@
       "checkpoint": {
         "kind": "single-choice",
         "prompt": "Un secreto en Git es:",
+        "hint": "Siempre rota/cambia una clave filtrada además de retirarla del código.",
         "options": [
           "Buena documentación",
           "Un incidente en potencia, aunque lo borres después",

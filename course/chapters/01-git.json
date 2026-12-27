@@ -16,13 +16,13 @@
     "style": "Mensajes en imperativo, sin ruido, sin secretos."
   },
   "glossary": {
-    "Commit": "Una instantánea inmutable del proyecto en un instante, con autor, mensaje y referencia a su commit padre.",
-    "Working Tree": "Tu carpeta de trabajo local donde editas archivos antes de decidir qué entra en la próxima foto.",
-    "Staging Area": "La bandeja de preparación (`git add`): filtra exactamente qué cambios formarán parte del próximo commit.",
-    "Rama": "Un puntero móvil ligero hacia un commit concreto (no una copia pesada del disco).",
-    "HEAD": "El indicador de dónde estás parado ahora mismo (normalmente apunta al nombre de tu rama actual).",
-    "Pull Request": "Una conversación con diff y guardias automáticos (CI) antes de integrar una rama en `main`.",
-    "Fast-Forward": "Fusión sin commit extra cuando la rama destino no tuvo cambios paralelos desde que abriste la rama."
+    "Commit": "Una foto sellada e inmutable del proyecto en un momento exacto: guarda qué cambió, quién lo hizo y cuál foto iba antes.",
+    "Working Tree": "Tu escritorio o carpeta de trabajo actual donde editas archivos antes de decidir qué entra en la próxima foto.",
+    "Staging Area": "La mochila o bandeja de envío (`git add`): filtra exactamente qué cambios limpios irán en tu próximo commit.",
+    "Rama": "Un marcador ligero hacia un commit concreto para probar cambios sin dañar la línea principal (no duplica todo el disco).",
+    "HEAD": "El indicador de dónde estás parado ahora mismo (normalmente señala el nombre de tu rama actual).",
+    "Pull Request": "Un espacio de revisión entre pares con diff y guardias automáticos (CI) antes de integrar una rama en `main`.",
+    "Fast-Forward": "Fusión rápida sin commit extra cuando la rama destino no avanzó en paralelo desde que abriste tu rama."
   },
   "liveProject": {
     "systemName": "status-board-devops",
@@ -71,15 +71,16 @@
       "summary": "Entiende cómo viaja un archivo desde tu escritorio hasta una foto inmutable antes de memorizar sintaxis.",
       "stage": {
         "kind": "visual-analogy",
-        "title": "Analogía interactiva: El Taller de Relojería",
-        "subtitle": "Prueba mover archivos entre zonas antes de ver los nombres técnicos de Git.",
+        "visualTheme": "git",
+        "title": "Analogía interactiva: La Mesa, la Bandeja y la Bóveda",
+        "subtitle": "Prueba mover archivos entre zonas con la animación en vivo antes de memorizar comandos Git.",
         "steps": [
           {
             "id": "edit",
             "label": "1. Editar en la mesa",
             "actionLabel": "Editar app.conf y notas.tmp",
             "zone": "mesa",
-            "analogyText": "En tu mesa de trabajo cambias dos cosas: la configuración real (`app.conf`) y un borrador temporal (`notas.tmp`). Nada es permanente todavía.",
+            "analogyText": "Imagina tu escritorio: cambias tu archivo útil (`app.conf`) junto a un borrador sucio (`notas.tmp`). Todavía nada es permanente ni se ha guardado en el álbum.",
             "gitTerm": "Working Tree (`git status`)"
           },
           {
@@ -87,7 +88,7 @@
             "label": "2. Elegir en bandeja",
             "actionLabel": "Subir solo app.conf a la bandeja",
             "zone": "bandeja",
-            "analogyText": "No metes basura de tu mesa a la caja de envío. Seleccionas únicamente `app.conf` para la siguiente entrega.",
+            "analogyText": "Antes de guardar una partida o enviar un paquete, eliges solo lo limpio: colocas `app.conf` en la bandeja y dejas afuera la basura (`notas.tmp`).",
             "gitTerm": "Staging Area (`git add app.conf`)"
           },
           {
@@ -95,7 +96,7 @@
             "label": "3. Sellar foto",
             "actionLabel": "Sellar cápsula con etiqueta",
             "zone": "boveda",
-            "analogyText": "Cierras la caja con fecha, autor y el porqué del cambio. Esa cápsula nunca se sobreescribe: si mañana algo falla, puedes volver a esta foto exacta.",
+            "analogyText": "¡Click! Sellas una foto con fecha y mensaje claro. Como guardar partida en un videojuego: pase lo que pase después, siempre puedes volver a este punto exacto.",
             "gitTerm": "Commit inmutable (`git commit -m \"...\"`)"
           },
           {
@@ -103,7 +104,7 @@
             "label": "4. Línea paralela",
             "actionLabel": "Abrir línea paralela segura",
             "zone": "rama",
-            "analogyText": "Colocas un marcador de color en otra mesa para experimentar un cambio arriesgado sin tocar la vitrina principal.",
+            "analogyText": "Si quieres experimentar un cambio arriesgado sin dañar lo que ya sirve, abres un camino paralelo con su propia etiqueta para probar tranquilo.",
             "gitTerm": "Rama (`git switch -c feat/puerto`)"
           }
         ]
@@ -112,16 +113,16 @@
         "blocks": [
           {
             "type": "p",
-            "text": "Git no es GitHub. Git es un motor local de instantáneas en tu máquina; GitHub o GitLab son las plazas públicas donde esas instantáneas se revisan y se despliegan."
+            "text": "¿Alguna vez guardaste un archivo como `proyecto_final_v2_ahora_si.zip`? **Git** evita ese caos: es una máquina del tiempo que guarda fotos ordenadas en tu máquina, mientras GitHub o GitLab son las plazas donde el equipo las revisa y publica."
           },
           {
             "type": "callout",
             "title": "Idea clave sin jerga",
-            "text": "Imagina que tu proyecto pasa por tres mesas: donde rayas borradores ([[Working Tree]]), la bandeja donde escoges qué sí vale la pena guardar ([[Staging Area]]) y el álbum de fotos selladas ([[Commit]])."
+            "text": "Todo cambio pasa por tres lugares simples: 1) donde editas borradores ([[Working Tree]]), 2) la bandeja donde escoges lo que sí sirve ([[Staging Area]]) y 3) tu álbum de fotos selladas ([[Commit]])."
           },
           {
             "type": "p",
-            "text": "Interactúa con las 4 acciones del taller a la derecha. Observa cómo `notas.tmp` queda fuera de la foto porque tú decides qué entra en la bandeja."
+            "text": "Toca los 4 botones de la derecha y observa cómo `app.conf` viaja en la escena animada mientras `notas.tmp` se queda fuera."
           }
         ]
       },
@@ -141,6 +142,7 @@
       "checkpoint": {
         "kind": "single-choice",
         "prompt": "Editaste `app.conf` y creaste un archivo temporal `debug.log` en tu carpeta. ¿Por qué existe la bandeja intermedia (`Staging Area`) antes de tomar la foto?",
+        "hint": "Piensa en tener borradores en tu escritorio: la bandeja intermedia te deja guardar solo el archivo limpio y dejar afuera el ruido.",
         "options": [
           "Para subir automáticamente todos los archivos al servidor remoto",
           "Para elegir exactamente qué cambios entran en el próximo commit sin incluir ruido",
@@ -158,7 +160,7 @@
       "stage": {
         "kind": "arch-diagram",
         "title": "Mapa interactivo: Del cambio local a `main`",
-        "subtitle": "Haz clic en un nodo para inspeccionarlo o activa «Simular fallo» para ver el impacto en cadena.",
+        "subtitle": "Haz clic en un nodo para ver viajar los datos y activa «Simular fallo» para observar el impacto en cadena.",
         "nodes": [
           {
             "id": "working-tree",
@@ -167,9 +169,9 @@
             "x": 66,
             "y": 95,
             "command": "git status",
-            "normal": "Contiene tus archivos editados en disco. Es el único lugar donde modificas código o Terraform antes de registrarlo.",
+            "normal": "Tu mesa de trabajo en disco: modificas código con calma antes de registrar una foto oficial.",
             "failureTitle": "Trabajo directo sobre main sin aislar",
-            "failure": "Mezclas experimentos sin terminar con código estable. Si surge una emergencia en producción, no puedes desplegar un hotfix limpio sin revertir trabajo a medias.",
+            "failure": "Mezclas experimentos a medias con código estable. Si surge un problema urgente, no puedes sacar una reparación limpia.",
             "cascade": ["staging-area", "local-repo"]
           },
           {
@@ -179,9 +181,9 @@
             "x": 200,
             "y": 95,
             "command": "git add <archivo>",
-            "normal": "Actúa como aduana de calidad: filtra qué cambios van juntos en un commit atómico con propósito único.",
+            "normal": "Tu aduana de calidad: filtra qué archivos limpios entran en la siguiente foto única.",
             "failureTitle": "`git add .` ciego con secretos",
-            "failure": "Empaquetas `.env`, llaves `.pem` o carpetas `node_modules/`. Quedan grabados en el snapshot local y viajan al remoto en el próximo push.",
+            "failure": "Empaquetas contraseñas `.env`, llaves `.pem` o basura gigante dentro de la foto local y luego viajan a internet.",
             "cascade": ["local-repo", "remote-plaza", "ci-gate"]
           },
           {
@@ -191,9 +193,9 @@
             "x": 334,
             "y": 95,
             "command": "git commit -m",
-            "normal": "Almacena instantáneas inmutables en tu máquina. Una rama (`feature/*`) permite avanzar sin contaminar `main`.",
+            "normal": "Tu álbum sellado en tu equipo: guarda cada versión y te deja abrir ramas (`feature/*`) sin tocar `main`.",
             "failureTitle": "Commits gigantes o force-push destructivo",
-            "failure": "Un commit de 40 archivos vuelve inútil `git bisect`. Un `git push --force` en rama compartida reescribe commits que tu equipo ya descargó.",
+            "failure": "Mezclar 40 archivos en una sola foto impide hallar qué falló; sobreescribir historia compartida confunde a todo el equipo.",
             "cascade": ["remote-plaza"]
           },
           {
@@ -203,9 +205,9 @@
             "x": 468,
             "y": 95,
             "command": "Pull Request",
-            "normal": "Espacio de revisión humana: muestra el diff exacto, habilita comentarios sobre diseño y exige aprobaciones antes de tocar `main`.",
+            "normal": "Sala de revisión compartida: muestra exactamente qué cambió para aprobar entre pares antes de entrar a `main`.",
             "failureTitle": "Fusión directa sin revisión (main sin proteger)",
-            "failure": "Un cambio sin revisar ni aprobar llega directo a la rama principal, rompiendo la trazabilidad y saltándose los controles de equipo.",
+            "failure": "Cambios sin revisar ni probar entran directo al muro principal rompiendo el trabajo estable.",
             "cascade": ["ci-gate"]
           },
           {
@@ -215,9 +217,9 @@
             "x": 602,
             "y": 95,
             "command": "CI Checks",
-            "normal": "Ejecuta pruebas automáticas, escáner de secretos y linters cada vez que actualizas la rama del PR.",
+            "normal": "Robot inspector automático: corre pruebas, busca llaves olvidadas y verifica formato en cada actualización.",
             "failureTitle": "Pipeline deshabilitado o en rojo ignorado",
-            "failure": "Las pruebas rotas y las credenciales filtradas llegan a producción sin alerta temprana.",
+            "failure": "Errores evidentes y credenciales filtradas llegan directo al sitio en vivo sin alerta previa.",
             "cascade": []
           }
         ],
@@ -232,20 +234,20 @@
         "blocks": [
           {
             "type": "p",
-            "text": "En DevOps, la regla de oro es separar **experimentación** de **integración**. Cada nodo del diagrama protege al siguiente."
+            "text": "Mira las bolitas de datos viajando a la derecha: en DevOps separamos **probar ideas** de **publicar al mundo**, poniendo cinco puntos de cuidado en cadena."
           },
           {
             "type": "ul",
             "items": [
-              "[[HEAD]] señala en qué rama o commit estás trabajando.",
-              "[[Pull Request]] no es burocracia: es el control de calidad antes de fusionar a `main`.",
-              "Si haces `git add .` sin `.gitignore`, el daño se propaga hasta el remoto."
+              "[[HEAD]] te dice sobre qué rama o foto estás parado ahora mismo.",
+              "[[Pull Request]] es revisar juntos antes de colgar el cambio en `main`.",
+              "Si metes todo con `git add .` sin `.gitignore`, el descuido viaja hasta la nube."
             ]
           },
           {
             "type": "callout",
             "title": "Prueba en el diagrama",
-            "text": "Haz clic en «Staging Area» y pulsa «Simular fallo» para ver cómo un error de preparación contamina el historial y dispara el guardia de CI."
+            "text": "Haz clic en «Staging Area» y pulsa «Simular fallo aquí» para ver cómo un error se propaga en cadena y detiene el flujo."
           }
         ]
       },
@@ -265,6 +267,7 @@
       "checkpoint": {
         "kind": "block-builder",
         "prompt": "Ordena los bloques para publicar una mejora en una rama limpia sin tocar `main` directamente:",
+        "hint": "Primero abres un camino nuevo (`switch -c`), metes el archivo limpio (`add`), sellas la foto (`commit`) y la envías (`push`).",
         "blocks": [
           { "id": "b1", "code": "git switch -c feat/healthcheck" },
           { "id": "b2", "code": "git add app.conf" },
@@ -282,29 +285,36 @@
       "id": "03-simulador-ramas",
       "title": "Laboratorio en vivo: Commits, ramas y fusión",
       "duration": "5 min",
-      "summary": "Ejecuta comandos Git reales en el simulador con autocompletado (Tab) y observa mutar el grafo DAG en tiempo real.",
+      "summary": "Ejecuta comandos Git reales en el simulador con autocompletado (Tab) o pasos guiados y observa mutar la escena 3D en tiempo real.",
       "stage": {
         "kind": "terminal-sandbox",
-        "title": "Simulador de Terminal Git + Grafo DAG",
-        "subtitle": "Usa Tab para autocompletar, ↑/↓ para historial y haz clic en cualquier nodo del grafo para inspeccionar su snapshot."
+        "title": "Simulador de Terminal Git + Escena 3D",
+        "subtitle": "Escribe comandos con Tab, toca chips rápidos o usa los pasos guiados de Bit para ver crecer tu grafo 3D en vivo.",
+        "guidedSteps": [
+          { "label": "Ver estado de archivos", "cmd": "git status", "why": "Bit revisa qué archivos están editados o listos." },
+          { "label": "Preparar README.md", "cmd": "git add README.md", "why": "Coloca README.md en la bandeja de envío." },
+          { "label": "Sellar primer commit", "cmd": "git commit -m \"docs: actualiza README\"", "why": "Crea una nueva esfera en tu grafo 3D." },
+          { "label": "Abrir rama feature", "cmd": "git switch -c feature", "why": "Abre un camino paralelo seguro." },
+          { "label": "Unir rama a main", "cmd": "git merge feature", "why": "Fusiona los avances en la rama principal." }
+        ]
       },
       "standard": {
         "blocks": [
           {
             "type": "p",
-            "text": "Una [[Rama]] no duplica archivos: solo crea un puntero móvil. Cuando fusionas (`merge`), Git elige automáticamente entre dos estrategias:"
+            "text": "Una [[Rama]] es solo una etiqueta móvil, no una copia pesada. Al unir caminos con `merge`, Git elige automáticamente entre dos formas:"
           },
           {
             "type": "ul",
             "items": [
-              "[[Fast-Forward]]: Si `main` no avanzó desde que abriste la rama, Git solo mueve el puntero hacia adelante.",
-              "Fusión de tres vías: Si ambas ramas tienen commits nuevos, Git busca el ancestro común y crea un commit con dos padres."
+              "[[Fast-Forward]]: Si nadie tocó `main` mientras trabajabas en tu rama, Git solo desliza el marcador hacia adelante.",
+              "Fusión de tres vías: Si ambos caminos tuvieron fotos nuevas, Git las une en un commit puente con dos padres."
             ]
           },
           {
             "type": "callout",
-            "title": "Meta en el simulador",
-            "text": "Completa las 4 misiones progresivas en la terminal derecha (usa los botones rápidos o `Tab` si necesitas velocidad)."
+            "title": "Cómo jugar en el simulador",
+            "text": "Escribe en la terminal (`Tab` completa por ti), toca los chips de comando o usa el botón **«Paso guiado con Bit»** para ver cada acción cobrar vida en 3D."
           }
         ]
       },
@@ -324,6 +334,7 @@
       "checkpoint": {
         "kind": "single-choice",
         "prompt": "Tienes un commit nuevo en `main` y un commit nuevo en `hotfix`, ambos partiendo de `c1`. ¿Qué ocurre al ejecutar `git merge hotfix` desde `main`?",
+        "hint": "Como hay fotos distintas en ambos caminos, Git crea una foto nueva que junta a ambos.",
         "options": [
           "Git mueve `main` con Fast-Forward sin crear commit adicional",
           "Git crea un nuevo commit de fusión con dos padres (`main` y `hotfix`) preservando ambas historias",
@@ -374,12 +385,12 @@
         "blocks": [
           {
             "type": "p",
-            "text": "Uno de los errores más caros en DevOps es subir `.env` o llaves `.pem` al repositorio. Cuando eso pasa, el pipeline de CI debe detener el cambio antes de que llegue a `main`."
+            "text": "Un descuido muy común y costoso es subir el archivo `.env` con contraseñas o llaves `.pem` al repositorio. Por suerte, el robot inspector (CI) frena el envío antes de que llegue a `main`."
           },
           {
             "type": "callout",
-            "title": "Cómo abordar el incidente",
-            "text": "1) Filtra los logs en la pestaña derecha por `ERROR`. 2) Corrige `.gitignore` para bloquear secretos y artefactos. 3) Endurece `.github/pr-check.yml` y pulsa «Ejecutar Pipeline CI»."
+            "title": "Cómo resolver el incidente",
+            "text": "1) Filtra los logs de la derecha por `ERROR` para leer qué falló. 2) En `.gitignore` agrega `.env`, `*.pem` y `__pycache__/`. 3) En `.github/pr-check.yml` activa `main`, `true` y `false`, y pulsa «Ejecutar Pipeline CI»."
           }
         ]
       },
@@ -399,6 +410,7 @@
       "checkpoint": {
         "kind": "single-choice",
         "prompt": "Alguien empujó por error una API key dentro de `.env` a una rama pública en GitHub. Ya la agregaste a `.gitignore` y la quitaste del último commit. ¿Qué falta obligatoriamente?",
+        "hint": "Aunque la quites de la foto nueva, la foto anterior del álbum sigue teniendo la contraseña: hay que cambiar la clave ya.",
         "options": [
           "Nada, al borrarla en el último commit nadie puede verla",
           "Rotar/revocar esa API key de inmediato y limpiar el historial si aplica, porque sigue en commits anteriores",
@@ -422,14 +434,14 @@
         "blocks": [
           {
             "type": "p",
-            "text": "Este curso no termina con preguntas sueltas: desde hoy construyes **status-board-devops**, un servicio pequeño, observable y reproducible que evolucionará contigo hasta el capítulo 13."
+            "text": "En lugar de ejercicios sueltos que se olvidan, desde hoy construyes **status-board-devops**: un tablero pequeño, visible y reproducible que crece contigo en los 13 capítulos."
           },
           {
             "type": "ul",
             "items": [
               "En el **Capítulo 1** nace su repositorio Git limpio con ramas y `.gitignore`.",
               "En el **Capítulo 2** le añadirás su primer script de verificación automática.",
-              "Revisa el panel derecho para verificar tus hitos de hoy y nombrar tu repositorio."
+              "Revisa el panel derecho para bautizar tu repositorio y ver tus hitos encendidos."
             ]
           }
         ]
@@ -450,6 +462,7 @@
       "checkpoint": {
         "kind": "single-choice",
         "prompt": "Según la rúbrica del curso (Correctitud, Diseño, Estilo), ¿qué define a un buen repositorio base para DevOps?",
+        "hint": "Busca la opción donde cada foto hace una cosa clara, los mensajes se entienden y no hay contraseñas.",
         "options": [
           "Un único commit inicial llamado `final` con todo mezclado",
           "Historial legible donde cada commit hace una sola cosa, mensajes en imperativo y cero secretos",
@@ -460,13 +473,13 @@
       }
     }
   ],
-  "feynman": "Explícale Git a alguien que nunca ha programado: qué problema resuelve, qué es un commit y por qué no trabajamos todos directo sobre `main`.",
+  "feynman": "Explícale Git en tus propias palabras a alguien que nunca ha programado: qué problema resuelve, qué es un commit y por qué no editamos todo directo en `main`.",
   "flash": [
-    ["¿Git es lo mismo que GitHub?", "No. Git es el motor local de versiones. GitHub o GitLab son plazas públicas para revisar y publicar esas versiones."],
-    ["¿Qué es un commit?", "Una instantánea inmutable del proyecto, con mensaje, autor y padre."],
-    ["¿Qué es una rama en Git?", "Un puntero móvil a un commit. Es un nombre, no una copia pesada del disco."],
-    ["¿Qué diferencia hay entre Fast-Forward y Fusión de tres vías?", "Fast-Forward solo avanza el puntero porque no hubo divergencia; tres vías crea un commit de merge con dos padres."],
-    ["¿Basta con borrar un secreto en el siguiente commit?", "No: el commit anterior sigue en el historial. Hay que revocar/rotar la credencial de inmediato."]
+    ["¿Git es lo mismo que GitHub?", "No. Git es el motor local de versiones en tu computadora. GitHub o GitLab son las plazas en internet para revisar y publicar esas versiones."],
+    ["¿Qué es un commit?", "Una instantánea inmutable (foto sellada) del proyecto, con mensaje, autor y referencia a la foto anterior."],
+    ["¿Qué es una rama en Git?", "Una etiqueta móvil hacia un commit. Es ligera y sirve para probar ideas sin dañar la rama principal."],
+    ["¿Qué diferencia hay entre Fast-Forward y Fusión de tres vías?", "Fast-Forward solo desliza el marcador porque no hubo cambios paralelos; tres vías crea una foto de unión con dos padres."],
+    ["¿Basta con borrar un secreto en el siguiente commit?", "No: la foto anterior sigue guardada en el historial. Hay que revocar y cambiar esa credencial de inmediato."]
   ],
   "resources": [
     ["Learn Git Branching", "https://learngitbranching.js.org/", "Interactivo"],

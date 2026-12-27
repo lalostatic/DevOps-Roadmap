@@ -1,6 +1,9 @@
 import * as THREE from "../vendor/three/three.module.js";
 import { computeGameStats } from "./game-state.mjs";
 import {
+  createAtmosphereDome,
+  createBloomPipeline,
+  createCircuitBumpMap,
   createCircuitFloorTexture,
   createContainerTexture,
   createEnergyTube,
@@ -9,6 +12,7 @@ import {
   createParticleField,
   createRackTexture,
   createStudioEnvMap,
+  createVolumetricBeacon,
 } from "./graphics-3d.mjs";
 
 function el(doc, tag, attrs = {}, text = "") {
@@ -66,10 +70,11 @@ function buildStationSculpture(station, isDark) {
   ring.position.y = 0.41;
   group.add(ring);
 
-  // Subtle vertical light aura
+  // Subtle vertical light aura & volumetric beacon beam
   const beaconGlow = createGlowSprite(statusColor, 2.7, station.solved ? 0.48 : 0.32);
   beaconGlow.position.y = 1.25;
-  group.add(beaconGlow);
+  const beam = createVolumetricBeacon(statusColor, 3.8, 1.2);
+  group.add(beaconGlow, beam);
 
   // Materials
   const coreMat = new THREE.MeshStandardMaterial({
@@ -197,7 +202,7 @@ function buildStationSculpture(station, isDark) {
   hitMesh.userData.stationId = station.id;
   group.add(hitMesh);
 
-  return { group, hitMesh, sculpture, ring, beaconGlow };
+  return { group, hitMesh, sculpture, ring, beaconGlow, beam, solved: station.solved };
 }
 
 function buildDrone() {
@@ -369,6 +374,7 @@ export function mountCampus3D(root, {
   let stationObjects = new Map();
   let droneTarget = new THREE.Vector3(0, 3.2, 6.5);
   let camTarget = new THREE.Vector3(0, 1.0, 0);
+  let desiredCamTarget = new THREE.Vector3(0, 1.0, 0);
   const spherical = new THREE.Spherical(27, 1.02, 0.25);
   const targetSpherical = spherical.clone();
   let drone = null;
@@ -381,7 +387,7 @@ export function mountCampus3D(root, {
     stats = computeGameStats(getStore());
     const st = stats.stations.find((item) => item.id === selectedId) || stats.stations[0];
 
-    rankLine.textContent = `Nivel ${stats.level} · ${stats.rankTitle}`;
+    rankLine.textContent = `Rango ${stats.level} · ${stats.rankTitle}`;
     xpLine.textContent = `${stats.totalXp} XP`;
     healthLine.textContent = `Sistema Vivo: ${stats.systemHealth}% (${stats.solvedStations}/${stats.totalStations} online)`;
 
@@ -392,9 +398,9 @@ export function mountCampus3D(root, {
 
     stationCard.replaceChildren();
     stationCard.append(
-      el(doc, "p", { className: "campus-hud-kicker" }, `Estación ${st.id} · ${st.solved ? "EN LÍNEA ✓" : "INCIDENTE ACTIVO"}`),
+      el(doc, "p", { className: "campus-hud-kicker" }, `Estación ${st.id} · ${st.solved ? "EN LÍNEA ✓" : "LISTA PARA EXPLORAR"}`),
       el(doc, "h2", { className: "campus-station-title" }, st.title),
-      el(doc, "p", { className: "campus-station-role" }, st.role),
+      el(doc, "p", { className: "campus-station-role" }, stats.mode === "hacker" ? st.role : (st.plainTip || st.role)),
       el(doc, "p", { className: "campus-station-meta" }, `Misiones: ${st.completedMissions}/${st.totalMissions} · Avance: ${st.pct}% · +${st.totalMissions * 140} XP`),
     );
     stationCard.append(el(doc, "a", { className: "btn campus-enter-btn", href: st.href }, st.solved ? "Rejugar estación 3D →" : "Entrar a misión 3D →"));
@@ -416,7 +422,7 @@ export function mountCampus3D(root, {
     const st = stats.stations.find((item) => item.id === id);
     if (st) {
       droneTarget.set(st.coords.x * 0.84, st.coords.y + 3.0, st.coords.z * 0.84);
-      camTarget.set(st.coords.x * 0.42, 1.1, st.coords.z * 0.42);
+      desiredCamTarget.set(st.coords.x * 0.42, 1.1, st.coords.z * 0.42);
     }
     fallbackCtrl?.focusStation(id);
     renderHud();
@@ -454,11 +460,16 @@ export function mountCampus3D(root, {
       const coreLight = new THREE.PointLight(0x38bdf8, 2.4, 38);
       coreLight.position.set(0, 7, 0);
       scene.add(hemiLight, dirLight, rimLight, coreLight);
+      const skyDome = createAtmosphereDome(90, true);
+      scene.add(skyDome);
 
       // Textured architectural circuit floor
+      const circuitBump = createCircuitBumpMap();
       const floorMat = new THREE.MeshStandardMaterial({
-        roughness: 0.48,
-        metalness: 0.42,
+        roughness: 0.36,
+        metalness: 0.52,
+        bumpMap: circuitBump,
+        bumpScale: 0.045,
       });
       const floor = new THREE.Mesh(new THREE.CircleGeometry(28, 72), floorMat);
       floor.rotation.x = -Math.PI / 2;
@@ -513,7 +524,9 @@ export function mountCampus3D(root, {
       coreSpire.position.y = 6.2;
       const coreGlow = createGlowSprite(0x10b981, 3.8, 0.55);
       coreGlow.position.y = 6.2;
-      coreGroup.add(coreSpire, coreGlow);
+      const coreBeam = createVolumetricBeacon(0x10b981, 8.2, 1.8);
+      coreBeam.material.uniforms.uOpacity.value = 0.24;
+      coreGroup.add(coreSpire, coreGlow, coreBeam);
 
       towerRings = [];
       for (let i = 0; i < 6; i += 1) {
@@ -577,17 +590,25 @@ export function mountCampus3D(root, {
       drone = buildDrone();
       scene.add(drone.group);
 
+      const pipeline = createBloomPipeline(renderer, scene, camera, {
+        strength: 0.44,
+        radius: 0.52,
+        threshold: 0.74,
+      });
+
       const syncSceneTheme = () => {
         const dark = doc.documentElement.dataset.theme === "dark";
-        const bgHex = dark ? 0x070c14 : 0xe4ecf5;
+        const bgHex = dark ? 0x070c14 : 0xdde7f3;
         scene.background = new THREE.Color(bgHex);
-        scene.fog = new THREE.FogExp2(bgHex, 0.017);
+        scene.fog = new THREE.FogExp2(bgHex, dark ? 0.011 : 0.0038);
+        skyDome.userData.updateTheme?.(dark);
         floorMat.map = createCircuitFloorTexture(dark);
-        floorMat.color.setHex(dark ? 0xffffff : 0xf1f5f9);
+        floorMat.color.setHex(0xffffff);
         floorMat.needsUpdate = true;
-        spireMat.color.setHex(dark ? 0x121d2e : 0xcbd5e1);
+        spireMat.color.setHex(dark ? 0x121d2e : 0x64748b);
         scene.environment = createStudioEnvMap(renderer, dark);
-        hemiLight.intensity = dark ? 0.75 : 1.25;
+        hemiLight.intensity = dark ? 0.8 : 1.15;
+        pipeline.setDark(dark);
       };
       syncSceneTheme();
 
@@ -651,6 +672,7 @@ export function mountCampus3D(root, {
         const w = Math.max(300, canvasHost.clientWidth);
         const h = Math.max(380, canvasHost.clientHeight);
         renderer.setSize(w, h, false);
+        pipeline.setSize(w, h);
         camera.aspect = w / h;
         camera.updateProjectionMatrix();
       };
@@ -672,7 +694,7 @@ export function mountCampus3D(root, {
         if (moveX || moveZ) {
           droneTarget.x = Math.max(-21, Math.min(21, droneTarget.x + moveX * dt * 11));
           droneTarget.z = Math.max(-21, Math.min(21, droneTarget.z + moveZ * dt * 11));
-          camTarget.lerp(new THREE.Vector3(droneTarget.x * 0.5, 1.1, droneTarget.z * 0.5), 0.1);
+          desiredCamTarget.set(droneTarget.x * 0.5, 1.1, droneTarget.z * 0.5);
           let closest = null;
           let bestDist = 4.5;
           stats.stations.forEach((st) => {
@@ -695,6 +717,7 @@ export function mountCampus3D(root, {
         drone.group.rotation.y += dt * 0.9;
         drone.rotors.children.forEach((r, idx) => { r.rotation.z = elapsed * (idx % 2 === 0 ? 12 : -12); });
 
+        camTarget.lerp(desiredCamTarget, 0.08);
         spherical.theta += (targetSpherical.theta - spherical.theta) * 0.1;
         spherical.phi += (targetSpherical.phi - spherical.phi) * 0.1;
         spherical.radius += (targetSpherical.radius - spherical.radius) * 0.1;
@@ -712,6 +735,9 @@ export function mountCampus3D(root, {
           const isSel = id === selectedId;
           obj.ring.scale.setScalar(isSel ? 1.16 + Math.sin(elapsed * 4) * 0.05 : 1);
           obj.beaconGlow.material.opacity = isSel ? 0.68 : 0.35;
+          if (obj.beam?.material?.uniforms?.uOpacity) {
+            obj.beam.material.uniforms.uOpacity.value = isSel ? 0.34 : (obj.solved ? 0.2 : 0.1);
+          }
         });
         towerRings.forEach((r, idx) => {
           r.rotation.z = elapsed * (0.4 + idx * 0.12);
@@ -721,7 +747,7 @@ export function mountCampus3D(root, {
           p.mesh.position.copy(p.curve.getPointAt(p.t));
         });
 
-        renderer.render(scene, camera);
+        pipeline.renderFrame();
         rafId = requestAnimationFrame(animate);
       };
       animate();
@@ -732,6 +758,7 @@ export function mountCampus3D(root, {
         themeObserver.disconnect();
         window.removeEventListener("keydown", onKeyDown);
         window.removeEventListener("keyup", onKeyUp);
+        pipeline.dispose();
         renderer.dispose();
       };
     } catch (error) {

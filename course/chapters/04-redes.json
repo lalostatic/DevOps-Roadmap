@@ -23,6 +23,7 @@
   },
   "glossary": {
     "DNS": "Jerarquía de nombres. El resolvers pregunta, los nameservers responden. TTL decide cuánto cacheas.",
+    "TLS": "El sello digital que cifra tus mensajes para que viajen seguros por internet.",
     "Puertos": "22 SSH, 53 DNS, 80 HTTP, 443 HTTPS. Un puerto cerrado es una puerta sin timbre.",
     "SSH": "Shell remoto cifrado. Autenticación por llave. Túneles y port forwarding son superpoderes.",
     "Firewall": "Reglas: de dónde, a dónde, qué protocolo. Deny by default es más sano que allow all.",
@@ -75,11 +76,12 @@
   "lessons": [
     {
       "id": "04-modelo-mental",
-      "title": "Modelo mental y analogía 3D",
+      "title": "Modelo mental y analogía animada",
       "duration": "3 min",
       "summary": "Dejar de tratar la red como magia. Empaquetar, nombrar, cifrar y filtrar con intención.",
       "stage": {
         "kind": "visual-analogy",
+        "visualTheme": "network",
         "title": "Analogía 3D: El Servicio Postal Cifrado",
         "subtitle": "Sigue el viaje de una petición desde el nombre de dominio hasta el apretón TLS.",
         "steps": [
@@ -120,13 +122,13 @@
       "standard": {
         "blocks": [
           {
-            "type": "p",
-            "text": "Cada despliegue es una conversación entre máquinas. Si no entiendes DNS, puertos, TLS y firewalls, vas a depurar a ciegas cuando 'la app no carga'."
+            "type": "callout",
+            "title": "De un vistazo",
+            "text": "Cada vez que abres una web ocurre un viaje rápido en cadena: la libreta de direcciones (DNS) encuentra la casa correcta, el portero (Firewall) abre solo la puerta segura 443 y el sobre lacrado (TLS) confirma que nadie espíe tus datos."
           },
           {
-            "type": "callout",
-            "title": "Antes de memorizar comandos",
-            "text": "Interactúa con los 4 pasos de la analogía a la derecha para construir el mapa mental sin jerga innecesaria."
+            "type": "p",
+            "text": "Cada despliegue es una conversación entre máquinas. Si no entiendes DNS, puertos, TLS y firewalls, vas a depurar a ciegas cuando 'la app no carga'."
           },
           {
             "type": "ul",
@@ -155,6 +157,7 @@
       "checkpoint": {
         "kind": "single-choice",
         "prompt": "Un protocolo de red sirve para:",
+        "hint": "DNS es la libreta que convierte nombres fáciles en direcciones IP.",
         "options": [
           "Enfriar el CPU",
           "Acordar cómo se transmiten datos entre dispositivos",
@@ -252,7 +255,7 @@
         "blocks": [
           {
             "type": "p",
-            "text": "Haz clic sobre cada nodo del diagrama para entender su función normal y activa «Simular fallo aquí» para observar el impacto en cascada."
+            "text": "Observa los datos viajando en tiempo real entre las cajas del diagrama. Haz clic en cualquiera y pulsa «Simular fallo aquí» para comprobar cómo se corta o propaga el flujo."
           },
           {
             "type": "ul",
@@ -282,6 +285,7 @@
       },
       "checkpoint": {
         "kind": "block-builder",
+        "hint": "Empieza desde la base hasta arriba: dirección (DNS) → puerta (puerto) → candado (TLS) → aplicación.",
         "prompt": "Ordena los pasos de diagnóstico cuando un usuario reporta «la web no carga»:",
         "blocks": [
           {
@@ -320,28 +324,45 @@
       "id": "04-mision-3d",
       "title": "Misión 3D en vivo: Redes y Seguridad",
       "duration": "5 min",
-      "summary": "Opera la consola real conectada a la escena 3D WebGL del capítulo y supera las 3 misiones.",
+      "summary": "Opera la consola conectada a la escena 3D WebGL del capítulo y observa cómo cobra vida con cada acción.",
       "stage": {
         "kind": "mission-3d",
         "labId": "network",
         "sceneKind": "network",
         "title": "Escenario 3D · Redes y Seguridad",
-        "subtitle": "Ejecuta comandos reales en el simulador; la escena 3D reacciona en vivo a cada cambio de estado.",
+        "subtitle": "Escribe comandos reales, usa chips rápidos o prueba un paso guiado con Bit para ver mutar el mundo 3D al instante.",
         "quickCommands": [
           "dig app.example.test",
           "curl -I https://app.example.test/health",
           "osi diagnose app.example.test"
+        ],
+        "guidedSteps": [
+          {
+            "label": "Consultar dirección DNS",
+            "cmd": "dig app.example.test",
+            "why": "Traduce el nombre fácil del sitio a su dirección numérica IP."
+          },
+          {
+            "label": "Comprobar candado HTTPS",
+            "cmd": "curl -I https://app.example.test/health",
+            "why": "Verifica el certificado y lee la respuesta HTTP del servidor."
+          },
+          {
+            "label": "Diagnosticar red por capas",
+            "cmd": "osi diagnose app.example.test",
+            "why": "Revisa en orden DNS, puerto, TLS y aplicación."
+          }
         ]
       },
       "standard": {
         "blocks": [
           {
             "type": "p",
-            "text": "La escena 3D de la derecha refleja en tiempo real el estado del sistema. Usa la terminal con autocompletado (`Tab`) o los chips de comando rápido para completar las 3 misiones."
+            "text": "La escena 3D de la derecha refleja en vivo todo lo que haces. Puedes escribir comandos con `Tab`, tocar los chips rápidos o usar **«Paso guiado con Bit»** para probar paso a paso."
           },
           {
             "type": "callout",
-            "title": "Problem set recomendado",
+            "title": "Objetivos de práctica",
             "text": "Mapa OSI · Diagnóstico · Fortaleza mínima · HTTP visible"
           }
         ]
@@ -362,6 +383,7 @@
       "checkpoint": {
         "kind": "single-choice",
         "prompt": "DNS convierte:",
+        "hint": "El puerto 443 es la puerta estándar para el tráfico web cifrado (HTTPS).",
         "options": [
           "JSON en YAML",
           "Nombres de dominio en direcciones IP (y más)",
@@ -417,6 +439,7 @@
       "checkpoint": {
         "kind": "single-choice",
         "prompt": "SSH debería autenticarse preferentemente con:",
+        "hint": "El certificado TLS prueba identidad y evita que terceros lean el mensaje en el camino.",
         "options": [
           "La contraseña root compartida",
           "Llaves públicas/privadas",

@@ -2,6 +2,7 @@ import { dispatch } from "../labs/engine/git-engine.mjs";
 import { missions, promptRef } from "../labs/missions/git-missions.mjs";
 import { progressStore } from "../labs/lab-core/progress-store.mjs";
 import { mountMissionScene3D } from "../game/mission-scene-3d.mjs";
+import { burstCelebration, playTone } from "./feedback-fx.mjs";
 
 const SVG_NS = "http://www.w3.org/2000/svg";
 const GIT_SUBCOMMANDS = ["status", "log", "add", "commit", "branch", "switch", "checkout", "merge"];
@@ -96,6 +97,7 @@ export function mountTerminalSandbox(container, stageData, {
   let gitState = getMission().setupState();
   let selectedCommitId = Object.keys(gitState.commits)[0] || "c1";
   let hintIndex = 0;
+  let guidedIdx = 0;
   let actions = 0;
   let secondsLeft = SLA_SECONDS;
   let timer = null;
@@ -180,6 +182,7 @@ export function mountTerminalSandbox(container, stageData, {
 
     terminalLog.push({ text: command, kind: "command" });
     actions += 1;
+    let justSolved = false;
     try {
       const result = dispatch(gitState, command);
       gitState = result.state;
@@ -195,17 +198,27 @@ export function mountTerminalSandbox(container, stageData, {
             text: `Objetivo alcanzado en ${actions} comandos (presupuesto Hacker: ${budget}). Reinicia para optimizar.`,
             kind: "warning",
           });
+          playTone("step");
         } else {
           stopTimer();
           progressStore.markMissionCompleted("01-git", selectedMissionId);
           terminalLog.push({ text: "¡Reto completado y guardado en tu progreso!", kind: "success" });
+          justSolved = true;
+          playTone("success");
           onProgressChange();
         }
+      } else {
+        playTone("step");
       }
     } catch (error) {
       terminalLog.push({ text: error.message, kind: "error" });
+      playTone("error");
     }
     render();
+    if (justSolved) {
+      const box = container.querySelector(".sandbox-mission-card");
+      if (box) burstCelebration(box, "#10b981");
+    }
   }
 
   function renderGraphSvg(svg) {
@@ -374,6 +387,23 @@ export function mountTerminalSandbox(container, stageData, {
       missionBox.append(hintBar);
       if (hintIndex > 0) {
         missionBox.append(el(doc, "p", { className: "git-hint-text" }, mission.hints[hintIndex - 1]));
+      }
+      if (stageData.guidedSteps?.length && !validation.completed) {
+        const step = stageData.guidedSteps[guidedIdx % stageData.guidedSteps.length];
+        const guidedCard = el(doc, "div", { className: "bit-guided-bar" });
+        const guidedMeta = el(doc, "div", { className: "bit-guided-copy" });
+        guidedMeta.append(
+          el(doc, "span", { className: "bit-guided-kicker" }, "Paso guiado con Bit"),
+          el(doc, "strong", {}, step.label),
+          el(doc, "small", {}, step.why),
+        );
+        const tryBtn = el(doc, "button", { type: "button", className: "btn btn-ghost stage-pill-btn bit-guided-btn" }, `▶ Probar: ${step.cmd}`);
+        tryBtn.addEventListener("click", () => {
+          guidedIdx += 1;
+          runCommand(step.cmd);
+        });
+        guidedCard.append(guidedMeta, tryBtn);
+        missionBox.append(guidedCard);
       }
     }
 

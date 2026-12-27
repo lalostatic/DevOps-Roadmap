@@ -1,4 +1,8 @@
 import * as THREE from "../vendor/three/three.module.js";
+import { EffectComposer } from "../vendor/three/postprocessing/EffectComposer.js";
+import { RenderPass } from "../vendor/three/postprocessing/RenderPass.js";
+import { UnrealBloomPass } from "../vendor/three/postprocessing/UnrealBloomPass.js";
+import { OutputPass } from "../vendor/three/postprocessing/OutputPass.js";
 
 export function createGlowTexture(hexColor = "#38bdf8") {
   const canvas = document.createElement("canvas");
@@ -6,9 +10,9 @@ export function createGlowTexture(hexColor = "#38bdf8") {
   canvas.height = 128;
   const ctx = canvas.getContext("2d");
   const grad = ctx.createRadialGradient(64, 64, 2, 64, 64, 62);
-  grad.addColorStop(0, "rgba(255, 255, 255, 1)");
-  grad.addColorStop(0.22, hexColor);
-  grad.addColorStop(0.55, `${hexColor}66`);
+  grad.addColorStop(0, `${hexColor}e6`);
+  grad.addColorStop(0.28, `${hexColor}88`);
+  grad.addColorStop(0.6, `${hexColor}33`);
   grad.addColorStop(1, "rgba(0, 0, 0, 0)");
   ctx.fillStyle = grad;
   ctx.fillRect(0, 0, 128, 128);
@@ -38,11 +42,11 @@ export function createCircuitFloorTexture(isDark = true) {
   canvas.height = 512;
   const ctx = canvas.getContext("2d");
 
-  ctx.fillStyle = isDark ? "#0d1522" : "#dce5f0";
+  ctx.fillStyle = isDark ? "#0b1320" : "#cbd8e8";
   ctx.fillRect(0, 0, 512, 512);
 
-  // Subtle metallic panel seams
-  ctx.strokeStyle = isDark ? "rgba(148, 163, 184, 0.14)" : "rgba(30, 41, 59, 0.12)";
+  // Architectural metal deck plates
+  ctx.strokeStyle = isDark ? "rgba(148, 163, 184, 0.16)" : "rgba(15, 23, 42, 0.22)";
   ctx.lineWidth = 2;
   for (let i = 0; i <= 512; i += 64) {
     ctx.beginPath();
@@ -55,9 +59,9 @@ export function createCircuitFloorTexture(isDark = true) {
     ctx.stroke();
   }
 
-  // Subtle circuit traces & nodes
-  ctx.strokeStyle = isDark ? "rgba(56, 189, 248, 0.22)" : "rgba(14, 165, 233, 0.24)";
-  ctx.lineWidth = 2;
+  // Glowing micro-circuit traces & bus nodes
+  ctx.strokeStyle = isDark ? "rgba(56, 189, 248, 0.28)" : "rgba(3, 105, 161, 0.36)";
+  ctx.lineWidth = 2.2;
   for (let y = 32; y < 512; y += 128) {
     ctx.beginPath();
     ctx.moveTo(0, y);
@@ -66,10 +70,10 @@ export function createCircuitFloorTexture(isDark = true) {
     ctx.lineTo(512, y + 64);
     ctx.stroke();
 
-    ctx.fillStyle = isDark ? "rgba(56, 189, 248, 0.45)" : "rgba(2, 132, 199, 0.4)";
+    ctx.fillStyle = isDark ? "rgba(56, 189, 248, 0.55)" : "rgba(3, 105, 161, 0.62)";
     ctx.beginPath();
-    ctx.arc(160, y, 4, 0, Math.PI * 2);
-    ctx.arc(224, y + 64, 4, 0, Math.PI * 2);
+    ctx.arc(160, y, 4.2, 0, Math.PI * 2);
+    ctx.arc(224, y + 64, 4.2, 0, Math.PI * 2);
     ctx.fill();
   }
 
@@ -78,6 +82,48 @@ export function createCircuitFloorTexture(isDark = true) {
   tex.wrapT = THREE.RepeatWrapping;
   tex.repeat.set(6, 6);
   tex.colorSpace = THREE.SRGBColorSpace;
+  return tex;
+}
+
+export function createCircuitBumpMap() {
+  const canvas = document.createElement("canvas");
+  canvas.width = 512;
+  canvas.height = 512;
+  const ctx = canvas.getContext("2d");
+
+  ctx.fillStyle = "#808080";
+  ctx.fillRect(0, 0, 512, 512);
+
+  // Recessed seams between tiles
+  ctx.strokeStyle = "#353535";
+  ctx.lineWidth = 4;
+  for (let i = 0; i <= 512; i += 64) {
+    ctx.beginPath();
+    ctx.moveTo(i, 0);
+    ctx.lineTo(i, 512);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(0, i);
+    ctx.lineTo(512, i);
+    ctx.stroke();
+  }
+
+  // Raised conduit ridges & bolts
+  ctx.strokeStyle = "#d0d0d0";
+  ctx.lineWidth = 3;
+  for (let y = 32; y < 512; y += 128) {
+    ctx.beginPath();
+    ctx.moveTo(0, y);
+    ctx.lineTo(160, y);
+    ctx.lineTo(224, y + 64);
+    ctx.lineTo(512, y + 64);
+    ctx.stroke();
+  }
+
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.wrapS = THREE.RepeatWrapping;
+  tex.wrapT = THREE.RepeatWrapping;
+  tex.repeat.set(6, 6);
   return tex;
 }
 
@@ -152,41 +198,168 @@ export function createLabelSprite(title, subtitle = "", accentColor = 0x38bdf8, 
   const ctx = canvas.getContext("2d");
   const hex = `#${new THREE.Color(accentColor).getHexString()}`;
 
-  // Rounded pill background
   const r = 24;
   ctx.beginPath();
   ctx.roundRect(8, 8, 368, 96, r);
-  ctx.fillStyle = isDark ? "rgba(11, 18, 28, 0.88)" : "rgba(255, 255, 255, 0.92)";
+  ctx.fillStyle = isDark ? "rgba(10, 17, 29, 0.92)" : "rgba(15, 23, 42, 0.88)";
   ctx.fill();
   ctx.lineWidth = 3;
   ctx.strokeStyle = hex;
   ctx.stroke();
 
-  // Accent dot
   ctx.fillStyle = hex;
   ctx.beginPath();
   ctx.arc(36, 42, 8, 0, Math.PI * 2);
   ctx.fill();
 
-  // Title
-  ctx.fillStyle = isDark ? "#f1f5f9" : "#0f172a";
+  // Balanced sRGB luminance stays sharp beneath HDR UnrealBloomPass
+  ctx.fillStyle = "#cfdbe8";
   ctx.font = "700 28px system-ui, -apple-system, sans-serif";
   ctx.textBaseline = "middle";
   ctx.fillText(String(title).slice(0, 22), 56, subtitle ? 42 : 56);
 
   if (subtitle) {
-    ctx.fillStyle = isDark ? "#94a3b8" : "#475569";
+    ctx.fillStyle = "#94a3b8";
     ctx.font = "600 20px monospace";
     ctx.fillText(String(subtitle).slice(0, 28), 32, 78);
   }
 
   const tex = new THREE.CanvasTexture(canvas);
   tex.colorSpace = THREE.SRGBColorSpace;
-  const mat = new THREE.SpriteMaterial({ map: tex, transparent: true, depthTest: false });
+  const mat = new THREE.SpriteMaterial({
+    map: tex,
+    transparent: true,
+    depthTest: false,
+    toneMapped: false,
+  });
   const sprite = new THREE.Sprite(mat);
   sprite.scale.set(2.8, 0.82, 1);
   sprite.renderOrder = 10;
   return sprite;
+}
+
+export function createAtmosphereDome(radius = 85, isDark = true) {
+  const mat = new THREE.ShaderMaterial({
+    side: THREE.BackSide,
+    depthWrite: false,
+    uniforms: {
+      topColor: { value: new THREE.Color(isDark ? 0x050b16 : 0xbfd4ea) },
+      horizonColor: { value: new THREE.Color(isDark ? 0x102238 : 0xe5edf6) },
+      accentGlow: { value: new THREE.Color(isDark ? 0x1d4ed8 : 0x93c5fd) },
+    },
+    vertexShader: `
+      varying vec3 vWorldPos;
+      void main() {
+        vec4 wp = modelMatrix * vec4(position, 1.0);
+        vWorldPos = wp.xyz;
+        gl_Position = projectionMatrix * viewMatrix * wp;
+      }
+    `,
+    fragmentShader: `
+      uniform vec3 topColor;
+      uniform vec3 horizonColor;
+      uniform vec3 accentGlow;
+      varying vec3 vWorldPos;
+      void main() {
+        float h = clamp(normalize(vWorldPos).y * 0.85 + 0.25, 0.0, 1.0);
+        vec3 col = mix(horizonColor, topColor, smoothstep(0.0, 0.78, h));
+        float band = smoothstep(0.28, 0.0, abs(h - 0.26));
+        col += accentGlow * band * 0.14;
+        gl_FragColor = vec4(col, 1.0);
+      }
+    `,
+  });
+  const mesh = new THREE.Mesh(new THREE.SphereGeometry(radius, 32, 20), mat);
+  mesh.userData.updateTheme = (dark) => {
+    mat.uniforms.topColor.value.setHex(dark ? 0x050b16 : 0xbfd4ea);
+    mat.uniforms.horizonColor.value.setHex(dark ? 0x102238 : 0xe5edf6);
+    mat.uniforms.accentGlow.value.setHex(dark ? 0x1d4ed8 : 0x93c5fd);
+  };
+  return mesh;
+}
+
+export function createVolumetricBeacon(colorInt = 0x38bdf8, height = 4.6, radius = 1.05) {
+  const mat = new THREE.ShaderMaterial({
+    transparent: true,
+    depthWrite: false,
+    side: THREE.DoubleSide,
+    blending: THREE.AdditiveBlending,
+    uniforms: {
+      uColor: { value: new THREE.Color(colorInt) },
+      uOpacity: { value: 0.22 },
+    },
+    vertexShader: `
+      varying vec2 vUv;
+      void main() {
+        vUv = uv;
+        gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+      }
+    `,
+    fragmentShader: `
+      uniform vec3 uColor;
+      uniform float uOpacity;
+      varying vec2 vUv;
+      void main() {
+        float fade = pow(1.0 - vUv.y, 1.6);
+        gl_FragColor = vec4(uColor, fade * uOpacity);
+      }
+    `,
+  });
+  const geo = new THREE.CylinderGeometry(radius * 1.15, radius * 0.45, height, 24, 1, true);
+  const mesh = new THREE.Mesh(geo, mat);
+  mesh.position.y = height / 2 + 0.3;
+  return mesh;
+}
+
+export function createBloomPipeline(renderer, scene, camera, {
+  strength = 0.46,
+  radius = 0.52,
+  threshold = 0.88,
+} = {}) {
+  try {
+    const composer = new EffectComposer(renderer);
+    const renderPass = new RenderPass(scene, camera);
+    const bloomPass = new UnrealBloomPass(
+      new THREE.Vector2(800, 480),
+      strength,
+      radius,
+      threshold,
+    );
+    const outputPass = new OutputPass();
+    composer.addPass(renderPass);
+    composer.addPass(bloomPass);
+    composer.addPass(outputPass);
+
+    return {
+      isBloomActive: true,
+      setSize(w, h) {
+        composer.setSize(w, h);
+        bloomPass.resolution.set(w, h);
+      },
+      setDark(isDark) {
+        // Keep light theme razor crisp and bloom only HDR emissives in dark theme
+        bloomPass.threshold = isDark ? 0.88 : 0.98;
+        bloomPass.strength = isDark ? strength : 0.14;
+        bloomPass.radius = isDark ? radius : 0.34;
+      },
+      renderFrame() {
+        composer.render();
+      },
+      dispose() {
+        composer.dispose();
+      },
+    };
+  } catch {
+    return {
+      isBloomActive: false,
+      setSize() {},
+      setDark() {},
+      renderFrame() {
+        renderer.render(scene, camera);
+      },
+      dispose() {},
+    };
+  }
 }
 
 export function createStudioEnvMap(renderer, isDark = true) {
@@ -245,7 +418,7 @@ export function createEnergyTube(points, color = 0x38bdf8, radius = 0.06, opacit
   const tubeMat = new THREE.MeshStandardMaterial({
     color,
     emissive: color,
-    emissiveIntensity: 0.55,
+    emissiveIntensity: 0.65,
     roughness: 0.2,
     transparent: true,
     opacity,

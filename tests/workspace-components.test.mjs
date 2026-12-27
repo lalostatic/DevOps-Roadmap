@@ -87,7 +87,7 @@ test("game-state computes 13 stations, XP, level progression, and live system he
   assert.ok(active.systemHealth > 10);
 });
 
-test("universal lab autocomplete and live project milestone detection work across chapters", () => {
+test("universal lab autocomplete and live project milestone detection work across chapters", async () => {
   const auto = autocompleteLabCommand("kub", ["kubectl get pods", "docker ps"]);
   assert.equal(auto.completed, "kubectl get pods");
 
@@ -103,4 +103,9 @@ test("universal lab autocomplete and live project milestone detection work acros
     }, { labId: "containers" }),
     false,
   );
+
+  assert.equal(STATIONS.every((s) => typeof s.plainTip === "string" && s.plainTip.length > 20), true);
+  const { playTone, isSoundEnabled } = await import("../course/static/components/feedback-fx.mjs");
+  assert.doesNotThrow(() => playTone("success"));
+  assert.equal(typeof isSoundEnabled(), "boolean");
 });

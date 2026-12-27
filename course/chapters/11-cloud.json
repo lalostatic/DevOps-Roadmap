@@ -22,6 +22,7 @@
   },
   "glossary": {
     "IAM": "Quién puede qué sobre cuál recurso. El error más caro es una llave de admin en un repo.",
+    "Multi-AZ": "Repartir tu aplicación en varios centros de datos independientes para resistir fallos físicos.",
     "Región y zona": "La región es un geografía; la zona es un edificio (casi). Multi-AZ no es multi-región.",
     "Security group": "Firewall de instancias. Egress también importa.",
     "Cuenta y organización": "Separa prod de sandbox. El blast radius es un diseño, no un accidente.",
@@ -74,11 +75,12 @@
   "lessons": [
     {
       "id": "11-modelo-mental",
-      "title": "Modelo mental y analogía 3D",
+      "title": "Modelo mental y analogía animada",
       "duration": "3 min",
       "summary": "Pensar en APIs de infraestructura, no en un único servidor bajo el escritorio.",
       "stage": {
         "kind": "visual-analogy",
+        "visualTheme": "cloud",
         "title": "Analogía 3D: El Campus Nube Multi-Zona",
         "subtitle": "Separa red pública de privada, otorga mínimo privilegio IAM y cuida el presupuesto.",
         "steps": [
@@ -119,13 +121,13 @@
       "standard": {
         "blocks": [
           {
-            "type": "p",
-            "text": "Los proveedores exponen APIs para crear recursos con fronteras de seguridad y de cobro. La nube corre en centros de datos, pero se siente como una plataforma. Saber provisionar, configurar y asegurar es el corazón del DevOps moderno — y de su complejidad."
+            "type": "callout",
+            "title": "De un vistazo",
+            "text": "Trabajar en la nube significa rentar capacidad segura en centros de datos globales: separas barrios privados de puertas públicas (VPC), das llaves pequeñas por rol (IAM), pones respaldo en dos zonas y apagas lo que ya no usas."
           },
           {
-            "type": "callout",
-            "title": "Antes de memorizar comandos",
-            "text": "Interactúa con los 4 pasos de la analogía a la derecha para construir el mapa mental sin jerga innecesaria."
+            "type": "p",
+            "text": "Los proveedores exponen APIs para crear recursos con fronteras de seguridad y de cobro. La nube corre en centros de datos, pero se siente como una plataforma. Saber provisionar, configurar y asegurar es el corazón del DevOps moderno — y de su complejidad."
           },
           {
             "type": "ul",
@@ -154,6 +156,7 @@
       "checkpoint": {
         "kind": "single-choice",
         "prompt": "Un cloud provider ofrece:",
+        "hint": "Mínimo privilegio entrega solo los permisos indispensables para la tarea.",
         "options": [
           "Solo laptops",
           "APIs que abstraen infraestructura con límites de seguridad y facturación",
@@ -249,7 +252,7 @@
         "blocks": [
           {
             "type": "p",
-            "text": "Haz clic sobre cada nodo del diagrama para entender su función normal y activa «Simular fallo aquí» para observar el impacto en cascada."
+            "text": "Observa los datos viajando en tiempo real entre las cajas del diagrama. Haz clic en cualquiera y pulsa «Simular fallo aquí» para comprobar cómo se corta o propaga el flujo."
           },
           {
             "type": "ul",
@@ -279,6 +282,7 @@
       },
       "checkpoint": {
         "kind": "block-builder",
+        "hint": "Asegura identidades IAM → separa red privada → configura respaldo Multi-AZ → optimiza gasto.",
         "prompt": "Ordena los pasos para desplegar una carga cloud con seguridad y disponibilidad:",
         "blocks": [
           {
@@ -317,30 +321,57 @@
       "id": "11-mision-3d",
       "title": "Misión 3D en vivo: Cloud",
       "duration": "5 min",
-      "summary": "Opera la consola real conectada a la escena 3D WebGL del capítulo y supera las 3 misiones.",
+      "summary": "Opera la consola conectada a la escena 3D WebGL del capítulo y observa cómo cobra vida con cada acción.",
       "stage": {
         "kind": "mission-3d",
         "labId": "cloud",
         "sceneKind": "cloud",
         "title": "Escenario 3D · Cloud",
-        "subtitle": "Ejecuta comandos reales en el simulador; la escena 3D reacciona en vivo a cada cambio de estado.",
+        "subtitle": "Escribe comandos reales, usa chips rápidos o prueba un paso guiado con Bit para ver mutar el mundo 3D al instante.",
         "quickCommands": [
           "topology connect public-subnet private-subnet",
           "iam revoke dev admin",
           "iam grant deploy read-only",
           "sla set 99.9 2",
           "cost optimize web-tier"
+        ],
+        "guidedSteps": [
+          {
+            "label": "Unir subred pública y privada",
+            "cmd": "topology connect public-subnet private-subnet",
+            "why": "Conecta de forma controlada sin exponer bases de datos a internet."
+          },
+          {
+            "label": "Quitar permiso administrador",
+            "cmd": "iam revoke dev admin",
+            "why": "Elimina privilegios totales innecesarios."
+          },
+          {
+            "label": "Dar acceso mínimo necesario",
+            "cmd": "iam grant deploy read-only",
+            "why": "Otorga exactamente la capacidad requerida para operar."
+          },
+          {
+            "label": "Activar respaldo Multi-AZ",
+            "cmd": "sla set 99.9 2",
+            "why": "Distribuye la carga en al menos dos zonas independientes."
+          },
+          {
+            "label": "Optimizar costo de instancias",
+            "cmd": "cost optimize web-tier",
+            "why": "Ajusta recursos ociosos sin perder estabilidad."
+          }
         ]
       },
       "standard": {
         "blocks": [
           {
             "type": "p",
-            "text": "La escena 3D de la derecha refleja en tiempo real el estado del sistema. Usa la terminal con autocompletado (`Tab`) o los chips de comando rápido para completar las 3 misiones."
+            "text": "La escena 3D de la derecha refleja en vivo todo lo que haces. Puedes escribir comandos con `Tab`, tocar los chips rápidos o usar **«Paso guiado con Bit»** para probar paso a paso."
           },
           {
             "type": "callout",
-            "title": "Problem set recomendado",
+            "title": "Objetivos de práctica",
             "text": "Identidad · Red · Cómputo · Costo"
           }
         ]
@@ -361,6 +392,7 @@
       "checkpoint": {
         "kind": "single-choice",
         "prompt": "Los más citados en el temario:",
+        "hint": "Usar dos zonas (Multi-AZ) evita caídas si falla un centro de datos entero.",
         "options": [
           "AWS, Azure y Google Cloud",
           "Solo Heroku",
@@ -416,6 +448,7 @@
       "checkpoint": {
         "kind": "single-choice",
         "prompt": "Debes saber gestionar:",
+        "hint": "Las bases de datos y cargas internas viven siempre en subredes privadas.",
         "options": [
           "Solo CSS",
           "Usuarios, redes, servidores virtuales",

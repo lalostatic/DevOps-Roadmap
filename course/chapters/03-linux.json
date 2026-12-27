@@ -22,6 +22,8 @@
     "style": "El Bash tiene set -euo pipefail y nombres claros."
   },
   "glossary": {
+    "Linux": "El sistema operativo que impulsa la gran mayoría de servidores, contenedores y nubes por su estabilidad y control.",
+    "PID": "El número único con el que el sistema identifica cada programa en marcha.",
     "Shell": "Un intérprete que lee tu texto y habla con el kernel. Bash es el más común en servidores.",
     "Permisos": "rwx para usuario, grupo y otros. 644 y 755 no son magia: son bits.",
     "Procesos": "PID, señales, systemd. Si no sabes matar un proceso, no sabes operar.",
@@ -73,11 +75,12 @@
   "lessons": [
     {
       "id": "03-modelo-mental",
-      "title": "Modelo mental y analogía 3D",
+      "title": "Modelo mental y analogía animada",
       "duration": "3 min",
       "summary": "Sentirte en casa en un servidor Ubuntu. La terminal deja de ser un lugar hostil.",
       "stage": {
         "kind": "visual-analogy",
+        "visualTheme": "linux",
         "title": "Analogía 3D: El Edificio Linux",
         "subtitle": "Comprende carpetas del sistema, permisos rwx y procesos antes de operar servidores.",
         "steps": [
@@ -118,13 +121,13 @@
       "standard": {
         "blocks": [
           {
-            "type": "p",
-            "text": "La mayoría de los servidores del mundo no tienen escritorio. Si no puedes moverte en Linux, DevOps se convierte en apuntar y rezar en una consola web."
+            "type": "callout",
+            "title": "De un vistazo",
+            "text": "Una computadora por dentro funciona como una casa con cuartos ordenados: un cuarto para las reglas (/etc), un diario con todo lo que ocurre (/var/log), llaves específicas por persona (permisos) y control para pausar programas trabados."
           },
           {
-            "type": "callout",
-            "title": "Antes de memorizar comandos",
-            "text": "Interactúa con los 4 pasos de la analogía a la derecha para construir el mapa mental sin jerga innecesaria."
+            "type": "p",
+            "text": "La mayoría de los servidores del mundo no tienen escritorio. Si no puedes moverte en Linux, DevOps se convierte en apuntar y rezar en una consola web."
           },
           {
             "type": "ul",
@@ -153,6 +156,7 @@
       "checkpoint": {
         "kind": "single-choice",
         "prompt": "¿Por qué Linux en DevOps?",
+        "hint": "`pwd` muestra dónde estás parado y `ls` enseña qué hay dentro de la carpeta.",
         "options": [
           "Porque es el único SO",
           "Porque la mayoría de servidores lo usan y se operan por CLI",
@@ -248,7 +252,7 @@
         "blocks": [
           {
             "type": "p",
-            "text": "Haz clic sobre cada nodo del diagrama para entender su función normal y activa «Simular fallo aquí» para observar el impacto en cascada."
+            "text": "Observa los datos viajando en tiempo real entre las cajas del diagrama. Haz clic en cualquiera y pulsa «Simular fallo aquí» para comprobar cómo se corta o propaga el flujo."
           },
           {
             "type": "ul",
@@ -278,6 +282,7 @@
       },
       "checkpoint": {
         "kind": "block-builder",
+        "hint": "Siempre miras los registros en `/var/log` antes de decidir qué proceso detener.",
         "prompt": "Ordena la secuencia correcta para diagnosticar un incidente en un servidor Linux sin escritorio:",
         "blocks": [
           {
@@ -316,30 +321,57 @@
       "id": "03-mision-3d",
       "title": "Misión 3D en vivo: Linux y Procesos",
       "duration": "5 min",
-      "summary": "Opera la consola real conectada a la escena 3D WebGL del capítulo y supera las 3 misiones.",
+      "summary": "Opera la consola conectada a la escena 3D WebGL del capítulo y observa cómo cobra vida con cada acción.",
       "stage": {
         "kind": "mission-3d",
         "labId": "linux",
         "sceneKind": "linux",
         "title": "Escenario 3D · Linux y Procesos",
-        "subtitle": "Ejecuta comandos reales en el simulador; la escena 3D reacciona en vivo a cada cambio de estado.",
+        "subtitle": "Escribe comandos reales, usa chips rápidos o prueba un paso guiado con Bit para ver mutar el mundo 3D al instante.",
         "quickCommands": [
           "pwd",
           "ls /var/log",
           "cat /var/log/app.log",
           "mkdir /tmp/diag",
           "ps"
+        ],
+        "guidedSteps": [
+          {
+            "label": "Ver en qué carpeta estoy",
+            "cmd": "pwd",
+            "why": "Muestra tu ubicación exacta dentro del árbol de carpetas."
+          },
+          {
+            "label": "Listar diarios del sistema",
+            "cmd": "ls /var/log",
+            "why": "Muestra los registros guardados por la máquina."
+          },
+          {
+            "label": "Leer el archivo de incidentes",
+            "cmd": "cat /var/log/app.log",
+            "why": "Abre el registro para descubrir qué falló."
+          },
+          {
+            "label": "Crear carpeta de diagnóstico",
+            "cmd": "mkdir /tmp/diag",
+            "why": "Crea un espacio temporal limpio para tus reportes."
+          },
+          {
+            "label": "Ver procesos encendidos",
+            "cmd": "ps",
+            "why": "Lista los programas activos con su número de proceso (PID)."
+          }
         ]
       },
       "standard": {
         "blocks": [
           {
             "type": "p",
-            "text": "La escena 3D de la derecha refleja en tiempo real el estado del sistema. Usa la terminal con autocompletado (`Tab`) o los chips de comando rápido para completar las 3 misiones."
+            "text": "La escena 3D de la derecha refleja en vivo todo lo que haces. Puedes escribir comandos con `Tab`, tocar los chips rápidos o usar **«Paso guiado con Bit»** para probar paso a paso."
           },
           {
             "type": "callout",
-            "title": "Problem set recomendado",
+            "title": "Objetivos de práctica",
             "text": "Casa nueva · Mapa · Salud · Cron"
           }
         ]
@@ -360,6 +392,7 @@
       "checkpoint": {
         "kind": "single-choice",
         "prompt": "POSIX es:",
+        "hint": "`grep` funciona como un colador rápido que deja pasar únicamente las líneas que coinciden.",
         "options": [
           "Un proveedor cloud",
           "Una familia de estándares Unix para APIs y shells",
@@ -415,6 +448,7 @@
       "checkpoint": {
         "kind": "single-choice",
         "prompt": "¿Qué hace chmod?",
+        "hint": "Evita dar permiso total (`chmod 777`); entrega solo la llave necesaria a cada usuario.",
         "options": [
           "Cambia el dueño de la red",
           "Cambia permisos de un archivo",

@@ -21,6 +21,8 @@
     "style": "La configuración está en Git, no solo en el servidor."
   },
   "glossary": {
+    "Proxy Inverso": "Servidor frontal que recibe peticiones de usuarios y las reparte de forma segura hacia adentro.",
+    "UFW": "Firewall amigable para abrir únicamente los puertos necesarios como 22, 80 y 443.",
     "Reverse proxy": "El mundo habla con Nginx; Nginx habla con tu app en 127.0.0.1:3000.",
     "Caché": "No recalcules lo que no cambió. Ojo: invalidar caché es el problema difícil.",
     "Firewall": "El servidor no necesita 65535 puertas abiertas. Abre las que el diseño pide.",
@@ -73,11 +75,12 @@
   "lessons": [
     {
       "id": "05-modelo-mental",
-      "title": "Modelo mental y analogía 3D",
+      "title": "Modelo mental y analogía animada",
       "duration": "3 min",
       "summary": "Mantener un servidor rápido, vivo y aburrido — lo aburrido es un cumplido en operaciones.",
       "stage": {
         "kind": "visual-analogy",
+        "visualTheme": "server",
         "title": "Analogía 3D: La Recepción del Hotel",
         "subtitle": "Entiende por qué Nginx actúa como fachada frente a tus procesos internos.",
         "steps": [
@@ -118,13 +121,13 @@
       "standard": {
         "blocks": [
           {
-            "type": "p",
-            "text": "El código no sirve si el proceso se cae, el disco se llena o el certificado caduca. Administrar servidores es el oficio de la confiabilidad cotidiana."
+            "type": "callout",
+            "title": "De un vistazo",
+            "text": "En vez de dejar que todo el público entre directo a la cocina de tu aplicación, colocas una recepción veloz al frente (Nginx). La recepción revisa las reglas antes de colgarlas y cierra todas las puertas traseras con un firewall."
           },
           {
-            "type": "callout",
-            "title": "Antes de memorizar comandos",
-            "text": "Interactúa con los 4 pasos de la analogía a la derecha para construir el mapa mental sin jerga innecesaria."
+            "type": "p",
+            "text": "El código no sirve si el proceso se cae, el disco se llena o el certificado caduca. Administrar servidores es el oficio de la confiabilidad cotidiana."
           },
           {
             "type": "ul",
@@ -153,6 +156,7 @@
       "checkpoint": {
         "kind": "single-choice",
         "prompt": "El objetivo de administrar servidores NO es:",
+        "hint": "Un proxy inverso recibe todas las visitas por delante y protege los servicios internos.",
         "options": [
           "Reducir caídas",
           "Hacer el entorno seguro",
@@ -246,7 +250,7 @@
         "blocks": [
           {
             "type": "p",
-            "text": "Haz clic sobre cada nodo del diagrama para entender su función normal y activa «Simular fallo aquí» para observar el impacto en cascada."
+            "text": "Observa los datos viajando en tiempo real entre las cajas del diagrama. Haz clic en cualquiera y pulsa «Simular fallo aquí» para comprobar cómo se corta o propaga el flujo."
           },
           {
             "type": "ul",
@@ -276,6 +280,7 @@
       },
       "checkpoint": {
         "kind": "block-builder",
+        "hint": "Edita → valida sintaxis → recarga sin caída → cierra puertos internos en UFW.",
         "prompt": "Ordena los pasos seguros para cambiar el upstream de Nginx en producción:",
         "blocks": [
           {
@@ -314,30 +319,57 @@
       "id": "05-mision-3d",
       "title": "Misión 3D en vivo: Servidores y Proxy",
       "duration": "5 min",
-      "summary": "Opera la consola real conectada a la escena 3D WebGL del capítulo y supera las 3 misiones.",
+      "summary": "Opera la consola conectada a la escena 3D WebGL del capítulo y observa cómo cobra vida con cada acción.",
       "stage": {
         "kind": "mission-3d",
         "labId": "server",
         "sceneKind": "server",
         "title": "Escenario 3D · Servidores y Proxy",
-        "subtitle": "Ejecuta comandos reales en el simulador; la escena 3D reacciona en vivo a cada cambio de estado.",
+        "subtitle": "Escribe comandos reales, usa chips rápidos o prueba un paso guiado con Bit para ver mutar el mundo 3D al instante.",
         "quickCommands": [
           "nginx set server_name app.example.test",
           "nginx set proxy_pass http://127.0.0.1:3000",
           "nginx test",
           "nginx reload",
           "ufw status"
+        ],
+        "guidedSteps": [
+          {
+            "label": "Configurar nombre del sitio",
+            "cmd": "nginx set server_name app.example.test",
+            "why": "Indica a qué dominio responde esta recepción."
+          },
+          {
+            "label": "Conectar backend interno",
+            "cmd": "nginx set proxy_pass http://127.0.0.1:3000",
+            "why": "Enruta pedidos limpios hacia tu app oculta detrás."
+          },
+          {
+            "label": "Validar sintaxis antes",
+            "cmd": "nginx test",
+            "why": "Comprueba cero errores antes de aplicar cambios."
+          },
+          {
+            "label": "Recargar sin desconectar",
+            "cmd": "nginx reload",
+            "why": "Actualiza el servidor en caliente sin tirar el servicio."
+          },
+          {
+            "label": "Revisar reglas de firewall",
+            "cmd": "ufw status",
+            "why": "Verifica qué puertas quedan abiertas al público."
+          }
         ]
       },
       "standard": {
         "blocks": [
           {
             "type": "p",
-            "text": "La escena 3D de la derecha refleja en tiempo real el estado del sistema. Usa la terminal con autocompletado (`Tab`) o los chips de comando rápido para completar las 3 misiones."
+            "text": "La escena 3D de la derecha refleja en vivo todo lo que haces. Puedes escribir comandos con `Tab`, tocar los chips rápidos o usar **«Paso guiado con Bit»** para probar paso a paso."
           },
           {
             "type": "callout",
-            "title": "Problem set recomendado",
+            "title": "Objetivos de práctica",
             "text": "Fachada · Caché · Salud · Endurecer"
           }
         ]
@@ -358,6 +390,7 @@
       "checkpoint": {
         "kind": "single-choice",
         "prompt": "Un reverse proxy:",
+        "hint": "Error 502 indica que Nginx contestó al frente, pero el programa de atrás está apagado o en otro puerto.",
         "options": [
           "Es un cliente Tor",
           "Recibe tráfico externo y lo envía a servicios internos",
@@ -413,6 +446,7 @@
       "checkpoint": {
         "kind": "single-choice",
         "prompt": "Nginx, Apache e IIS son ejemplos de:",
+        "hint": "Siempre ejecuta `nginx test` antes de recargar configuración en producción.",
         "options": [
           "Orquestadores",
           "Servidores web",

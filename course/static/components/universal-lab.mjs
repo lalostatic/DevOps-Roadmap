@@ -3,6 +3,7 @@ import { definitions as defs0609 } from "../labs/chapters/chapters-06-09.mjs";
 import { definitions as defs1013 } from "../labs/chapters/chapters-10-13.mjs";
 import { progressStore } from "../labs/lab-core/progress-store.mjs";
 import { mountMissionScene3D } from "../game/mission-scene-3d.mjs";
+import { burstCelebration, playTone } from "./feedback-fx.mjs";
 
 const ALL_LABS = Object.freeze({
   ...defs0205,
@@ -51,6 +52,7 @@ export function mountUniversalLab(container, stageData, {
 
   let simState = getMission().setupState();
   let hintIndex = 0;
+  let guidedIdx = 0;
   let secondsLeft = SLA_SECONDS;
   let timer = null;
   let expired = false;
@@ -129,13 +131,22 @@ export function mountUniversalLab(container, stageData, {
     logs.push({ text: res.output, kind: res.ok ? "success" : "error" });
     scene3d?.updateState(simState);
     const val = getMission().validate(simState);
+    let justSolved = false;
     if (val.completed) {
       stopTimer();
       progressStore.markMissionCompleted(def.chapterId, selectedMissionId);
       logs.push({ text: "¡Misión 3D completada! +140 XP ganados.", kind: "success" });
+      justSolved = true;
+      playTone("success");
       onProgressChange();
+    } else {
+      playTone(res.ok ? "step" : "error");
     }
     render();
+    if (justSolved) {
+      const box = container.querySelector(".sandbox-mission-card");
+      if (box) burstCelebration(box, "#10b981");
+    }
   }
 
   function runCommand(rawCmd) {
@@ -242,6 +253,23 @@ export function mountUniversalLab(container, stageData, {
       hintBar.append(hintBtn, hintCount);
       missionBox.append(hintBar);
       if (hintIndex > 0) missionBox.append(el(doc, "p", { className: "git-hint-text" }, mission.hints[hintIndex - 1]));
+      if (stageData.guidedSteps?.length && !val.completed) {
+        const step = stageData.guidedSteps[guidedIdx % stageData.guidedSteps.length];
+        const guidedCard = el(doc, "div", { className: "bit-guided-bar" });
+        const guidedMeta = el(doc, "div", { className: "bit-guided-copy" });
+        guidedMeta.append(
+          el(doc, "span", { className: "bit-guided-kicker" }, "Paso guiado con Bit"),
+          el(doc, "strong", {}, step.label),
+          el(doc, "small", {}, step.why),
+        );
+        const tryBtn = el(doc, "button", { type: "button", className: "btn btn-ghost stage-pill-btn bit-guided-btn" }, `▶ Probar: ${step.cmd}`);
+        tryBtn.addEventListener("click", () => {
+          guidedIdx += 1;
+          runCommand(step.cmd);
+        });
+        guidedCard.append(guidedMeta, tryBtn);
+        missionBox.append(guidedCard);
+      }
     }
 
     if (val.completed && done[mission.id]) {

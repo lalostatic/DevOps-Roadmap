@@ -6,6 +6,7 @@ import json
 from pathlib import Path
 
 from content import WEEKS
+from domain_stories import DOMAIN_STORIES
 from schema import validate_chapter_data
 
 ROOT = Path(__file__).resolve().parent
@@ -641,6 +642,9 @@ DOMAIN_PACKS = {
 
 def make_glossary(week: dict) -> dict[str, str]:
     glossary = {}
+    story = DOMAIN_STORIES.get(week["id"], {})
+    for term, defn in story.get("glossaryExtra", {}).items():
+        glossary[term] = defn
     for title, desc in week["shorts"]:
         glossary[title] = desc
     for q, a in week["flash"]:
@@ -654,6 +658,7 @@ def build_chapter(week: dict) -> dict:
     wid = week["id"]
     lab_id, slug, short_title = LAB_META[wid]
     pack = DOMAIN_PACKS[wid]
+    story = DOMAIN_STORIES[wid]
     rub_c, rub_d, rub_s = week["rubric"]
     q0 = week["quiz"][0]
     q1 = week["quiz"][1]
@@ -662,19 +667,20 @@ def build_chapter(week: dict) -> dict:
     lessons = [
         {
             "id": f"{wid}-modelo-mental",
-            "title": "Modelo mental y analogía 3D",
+            "title": "Modelo mental y analogía animada",
             "duration": "3 min",
             "summary": week["goal"],
             "stage": {
                 "kind": "visual-analogy",
+                "visualTheme": story["visualTheme"],
                 "title": pack["analogy"]["title"],
                 "subtitle": pack["analogy"]["subtitle"],
                 "steps": pack["analogy"]["steps"],
             },
             "standard": {
                 "blocks": [
+                    {"type": "callout", "title": "De un vistazo", "text": story["storyLead"]},
                     {"type": "p", "text": week["why"]},
-                    {"type": "callout", "title": "Antes de memorizar comandos", "text": "Interactúa con los 4 pasos de la analogía a la derecha para construir el mapa mental sin jerga innecesaria."},
                     {"type": "ul", "items": [f"**{t}**: {b}" for t, b in week["shorts"]]},
                 ],
             },
@@ -687,6 +693,7 @@ def build_chapter(week: dict) -> dict:
             "checkpoint": {
                 "kind": "single-choice",
                 "prompt": q0[0],
+                "hint": story["hints"]["q0"],
                 "options": q0[1],
                 "answer": q0[2],
                 "explain": q0[3],
@@ -706,7 +713,7 @@ def build_chapter(week: dict) -> dict:
             },
             "standard": {
                 "blocks": [
-                    {"type": "p", "text": "Haz clic sobre cada nodo del diagrama para entender su función normal y activa «Simular fallo aquí» para observar el impacto en cascada."},
+                    {"type": "p", "text": "Observa los datos viajando en tiempo real entre las cajas del diagrama. Haz clic en cualquiera y pulsa «Simular fallo aquí» para comprobar cómo se corta o propaga el flujo."},
                     {"type": "ul", "items": week["walkthrough"]},
                 ],
             },
@@ -716,26 +723,31 @@ def build_chapter(week: dict) -> dict:
                     {"type": "ul", "items": [f"**{t}**: {b}" for t, b in week["pset_hack"]]},
                 ],
             },
-            "checkpoint": {"kind": "block-builder", **pack["builder"]},
+            "checkpoint": {
+                "kind": "block-builder",
+                "hint": story["hints"]["builder"],
+                **pack["builder"],
+            },
         },
         {
             "id": f"{wid}-mision-3d",
             "title": f"Misión 3D en vivo: {short_title}",
             "duration": "5 min",
-            "summary": "Opera la consola real conectada a la escena 3D WebGL del capítulo y supera las 3 misiones.",
+            "summary": "Opera la consola conectada a la escena 3D WebGL del capítulo y observa cómo cobra vida con cada acción.",
             "stage": {
                 "kind": "mission-3d",
                 "labId": lab_id,
                 "sceneKind": lab_id,
                 "title": f"Escenario 3D · {short_title}",
-                "subtitle": "Ejecuta comandos reales en el simulador; la escena 3D reacciona en vivo a cada cambio de estado.",
+                "subtitle": "Escribe comandos reales, usa chips rápidos o prueba un paso guiado con Bit para ver mutar el mundo 3D al instante.",
                 "quickCommands": pack["quickCommands"],
+                "guidedSteps": story["guidedSteps"],
                 **({"editorPreset": pack["editorPreset"]} if "editorPreset" in pack else {}),
             },
             "standard": {
                 "blocks": [
-                    {"type": "p", "text": "La escena 3D de la derecha refleja en tiempo real el estado del sistema. Usa la terminal con autocompletado (`Tab`) o los chips de comando rápido para completar las 3 misiones."},
-                    {"type": "callout", "title": "Problem set recomendado", "text": " · ".join(t for t, _ in week["pset_std"])},
+                    {"type": "p", "text": "La escena 3D de la derecha refleja en vivo todo lo que haces. Puedes escribir comandos con `Tab`, tocar los chips rápidos o usar **«Paso guiado con Bit»** para probar paso a paso."},
+                    {"type": "callout", "title": "Objetivos de práctica", "text": " · ".join(t for t, _ in week["pset_std"])},
                 ],
             },
             "hacker": {
@@ -747,6 +759,7 @@ def build_chapter(week: dict) -> dict:
             "checkpoint": {
                 "kind": "single-choice",
                 "prompt": q1[0],
+                "hint": story["hints"]["q1"],
                 "options": q1[1],
                 "answer": q1[2],
                 "explain": q1[3],
@@ -777,6 +790,7 @@ def build_chapter(week: dict) -> dict:
             "checkpoint": {
                 "kind": "single-choice",
                 "prompt": q2[0],
+                "hint": story["hints"]["q2"],
                 "options": q2[1],
                 "answer": q2[2],
                 "explain": q2[3],

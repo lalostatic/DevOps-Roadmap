@@ -15,10 +15,19 @@ class ChapterSchemaTests(unittest.TestCase):
         expected_ids = [f"{i:02d}" for i in range(1, 14)]
         self.assertEqual(sorted(chapters.keys()), expected_ids)
         self.assertEqual(len(chapters["01"]["lessons"]), 5)
+        self.assertTrue(chapters["01"]["lessons"][2]["stage"].get("guidedSteps"))
+        for cid in expected_ids:
+            blob = (ROOT / "course" / "chapters" / f"{cid}-{chapters[cid]['slug']}.json").read_text(encoding="utf-8").lower()
+            self.assertNotIn("niños de primaria", blob)
+            self.assertNotIn("modo primaria", blob)
+            self.assertEqual(chapters[cid]["lessons"][0]["stage"].get("kind"), "visual-analogy")
+            self.assertTrue(chapters[cid]["lessons"][0]["stage"].get("visualTheme"))
         for cid in expected_ids[1:]:
             self.assertEqual(len(chapters[cid]["lessons"]), 4)
             stage_kinds = [lesson["stage"]["kind"] for lesson in chapters[cid]["lessons"]]
             self.assertIn("mission-3d", stage_kinds)
+            mission_lesson = next(l for l in chapters[cid]["lessons"] if l["stage"]["kind"] == "mission-3d")
+            self.assertTrue(mission_lesson["stage"].get("guidedSteps"))
 
     def test_schema_rejects_missing_required_keys(self):
         with self.assertRaises(schema.ChapterSchemaError):

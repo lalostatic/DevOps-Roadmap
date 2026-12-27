@@ -1,5 +1,8 @@
 import * as THREE from "../vendor/three/three.module.js";
 import {
+  createAtmosphereDome,
+  createBloomPipeline,
+  createCircuitBumpMap,
   createCircuitFloorTexture,
   createContainerTexture,
   createEnergyTube,
@@ -533,11 +536,27 @@ export function mountMissionScene3D(container, {
     rim.position.set(-5, 4, -5);
     scene.add(hemi, dir, rim);
 
-    const floorMat = new THREE.MeshStandardMaterial({ roughness: 0.42, metalness: 0.45 });
+    const skyDome = createAtmosphereDome(34, true);
+    scene.add(skyDome);
+
+    const floorMat = new THREE.MeshStandardMaterial({
+      roughness: 0.38,
+      metalness: 0.52,
+      bumpMap: createCircuitBumpMap(),
+      bumpScale: 0.035,
+    });
     const floor = new THREE.Mesh(new THREE.CylinderGeometry(5.8, 6.1, 0.14, 48), floorMat);
     floor.position.y = -0.08;
     floor.receiveShadow = true;
     scene.add(floor);
+
+    const holoRing = new THREE.Mesh(
+      new THREE.RingGeometry(5.55, 5.78, 64),
+      new THREE.MeshBasicMaterial({ color: 0x38bdf8, side: THREE.DoubleSide, transparent: true, opacity: 0.42 }),
+    );
+    holoRing.rotation.x = -Math.PI / 2;
+    holoRing.position.y = -0.005;
+    scene.add(holoRing);
 
     const particles = createParticleField(65, 14, 0x76d8ff);
     scene.add(particles);
@@ -545,15 +564,23 @@ export function mountMissionScene3D(container, {
     dynamicGroup = new THREE.Group();
     scene.add(dynamicGroup);
 
+    const pipeline = createBloomPipeline(renderer, scene, camera, {
+      strength: 0.4,
+      radius: 0.46,
+      threshold: 0.88,
+    });
+
     const syncTheme = () => {
       const dark = doc.documentElement.dataset.theme === "dark";
-      const bgHex = dark ? 0x070e17 : 0xe9f0f7;
+      const bgHex = dark ? 0x070e17 : 0xdde7f3;
       scene.background = new THREE.Color(bgHex);
-      scene.fog = new THREE.FogExp2(bgHex, 0.045);
+      scene.fog = new THREE.FogExp2(bgHex, dark ? 0.036 : 0.012);
+      skyDome.userData.updateTheme(dark);
       floorMat.map = createCircuitFloorTexture(dark);
-      floorMat.color.setHex(dark ? 0xffffff : 0xf1f5f9);
+      floorMat.color.setHex(0xffffff);
       floorMat.needsUpdate = true;
       scene.environment = createStudioEnvMap(renderer, dark);
+      pipeline.setDark(dark);
       rebuildGroup();
     };
     syncTheme();
@@ -608,6 +635,7 @@ export function mountMissionScene3D(container, {
       const w = Math.max(260, canvasBox.clientWidth);
       const h = 285;
       renderer.setSize(w, h, false);
+      pipeline.setSize(w, h);
       camera.aspect = w / h;
       camera.updateProjectionMatrix();
     };
@@ -615,16 +643,33 @@ export function mountMissionScene3D(container, {
     ro.observe(canvasBox);
     resize();
 
+    let pulseBoost = 0;
+    const origRebuild = rebuildGroup;
+    rebuildGroup = () => {
+      origRebuild();
+      pulseBoost = 1;
+    };
+
     const clock = new THREE.Clock();
     const tick = () => {
       const dt = Math.min(0.05, clock.getDelta());
       const t = clock.elapsedTime;
       if (autoOrbit && !dragging) spherical.theta += dt * 0.28;
+      if (pulseBoost > 0) {
+        pulseBoost = Math.max(0, pulseBoost - dt * 2.2);
+        const scalePop = 1 + Math.sin(pulseBoost * Math.PI) * 0.065;
+        dynamicGroup.scale.setScalar(scalePop);
+        holoRing.material.opacity = 0.42 + pulseBoost * 0.48;
+      } else {
+        dynamicGroup.scale.setScalar(1);
+        holoRing.material.opacity = 0.35 + Math.sin(t * 2) * 0.08;
+      }
+      holoRing.rotation.z = t * 0.2;
       particles.rotation.y = t * 0.05;
       animated.forEach((fn) => fn(t));
       camera.position.copy(target).add(new THREE.Vector3().setFromSpherical(spherical));
       camera.lookAt(target);
-      renderer.render(scene, camera);
+      pipeline.renderFrame();
       rafId = requestAnimationFrame(tick);
     };
     tick();
@@ -633,6 +678,7 @@ export function mountMissionScene3D(container, {
       cancelAnimationFrame(rafId);
       ro.disconnect();
       obs.disconnect();
+      pipeline.dispose();
       renderer.dispose();
     };
   } catch {

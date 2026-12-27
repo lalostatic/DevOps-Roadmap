@@ -21,10 +21,11 @@
     "style": "Los logs no contienen secretos."
   },
   "glossary": {
+    "Latencia p99": "El tiempo que tarda el 99% más lento de las visitas; revela problemas que el promedio esconde.",
+    "OpenTelemetry": "API + SDK + collectors para no casarte con un vendor de tracing.",
     "Prometheus": "Pull de métricas. PromQL. Alertmanager.",
     "Grafana": "El lienzo. No es la fuente de verdad; es la vista.",
     "Logs": "Demasiados son basura. Demasiado pocos son ceguera. Estructura (JSON) gana a prosa.",
-    "OpenTelemetry": "API + SDK + collectors para no casarte con un vendor de tracing.",
     "Qué es el monitoreo": "Vigilar aplicaciones, servicios e infraestructura en tiempo real, con umbrales y alertas.",
     "Qué es Prometheus": "Un sistema de métricas por pull: raspa endpoints y guarda series temporales.",
     "Qué es Grafana": "Una herramienta para visualizar métricas, logs y trazas en tableros.",
@@ -75,11 +76,12 @@
   "lessons": [
     {
       "id": "10-modelo-mental",
-      "title": "Modelo mental y analogía 3D",
+      "title": "Modelo mental y analogía animada",
       "duration": "3 min",
       "summary": "Ver el sistema en tiempo real. Si duele, que duela con datos, no con intuición.",
       "stage": {
         "kind": "visual-analogy",
+        "visualTheme": "observability",
         "title": "Analogía 3D: El Tablero de Cabina de Vuelo",
         "subtitle": "Correlaciona Métricas (qué falla), Logs (por qué) y Trazas (dónde se atascó).",
         "steps": [
@@ -120,13 +122,13 @@
       "standard": {
         "blocks": [
           {
-            "type": "p",
-            "text": "Monitorear es vigilar el ciclo completo: planear, desarrollar, integrar, desplegar y operar. En producción necesitas una vista viva de apps, servicios e infraestructura."
+            "type": "callout",
+            "title": "De un vistazo",
+            "text": "Observar un sistema es como ser piloto o médico con tres instrumentos en vivo: métricas (el termómetro que avisa si algo tarda), logs (el diario con la razón exacta) y trazas (el mapa que muestra en qué salto se atoró una visita)."
           },
           {
-            "type": "callout",
-            "title": "Antes de memorizar comandos",
-            "text": "Interactúa con los 4 pasos de la analogía a la derecha para construir el mapa mental sin jerga innecesaria."
+            "type": "p",
+            "text": "Monitorear es vigilar el ciclo completo: planear, desarrollar, integrar, desplegar y operar. En producción necesitas una vista viva de apps, servicios e infraestructura."
           },
           {
             "type": "ul",
@@ -155,6 +157,7 @@
       "checkpoint": {
         "kind": "single-choice",
         "prompt": "La observabilidad busca:",
+        "hint": "Métricas detectan el síntoma; logs y trazas revelan dónde y por qué ocurrió.",
         "options": [
           "Más reuniones de status",
           "Una vista completa y en tiempo real del estado en producción",
@@ -249,7 +252,7 @@
         "blocks": [
           {
             "type": "p",
-            "text": "Haz clic sobre cada nodo del diagrama para entender su función normal y activa «Simular fallo aquí» para observar el impacto en cascada."
+            "text": "Observa los datos viajando en tiempo real entre las cajas del diagrama. Haz clic en cualquiera y pulsa «Simular fallo aquí» para comprobar cómo se corta o propaga el flujo."
           },
           {
             "type": "ul",
@@ -279,6 +282,7 @@
       },
       "checkpoint": {
         "kind": "block-builder",
+        "hint": "Primero miras la métrica lenta, investigas logs y trazas, mitigas y cierras la alerta.",
         "prompt": "Ordena la secuencia correcta de investigación durante un incidente de latencia alta en producción:",
         "blocks": [
           {
@@ -317,30 +321,57 @@
       "id": "10-mision-3d",
       "title": "Misión 3D en vivo: Observabilidad",
       "duration": "5 min",
-      "summary": "Opera la consola real conectada a la escena 3D WebGL del capítulo y supera las 3 misiones.",
+      "summary": "Opera la consola conectada a la escena 3D WebGL del capítulo y observa cómo cobra vida con cada acción.",
       "stage": {
         "kind": "mission-3d",
         "labId": "observability",
         "sceneKind": "observability",
         "title": "Escenario 3D · Observabilidad",
-        "subtitle": "Ejecuta comandos reales en el simulador; la escena 3D reacciona en vivo a cada cambio de estado.",
+        "subtitle": "Escribe comandos reales, usa chips rápidos o prueba un paso guiado con Bit para ver mutar el mundo 3D al instante.",
         "quickCommands": [
           "logs filter pool",
           "trace inspect checkout",
           "alert set api-latency 300",
           "metrics set checkout latency 180",
           "alert resolve api-latency"
+        ],
+        "guidedSteps": [
+          {
+            "label": "Filtrar errores en bitácora",
+            "cmd": "logs filter pool",
+            "why": "Encuentra las líneas exactas donde fallaron conexiones."
+          },
+          {
+            "label": "Trazar camino de petición",
+            "cmd": "trace inspect checkout",
+            "why": "Descubre cuántos milisegundos consumió cada servicio."
+          },
+          {
+            "label": "Calibrar alerta útil",
+            "cmd": "alert set api-latency 300",
+            "why": "Define un aviso accionable basado en experiencia real."
+          },
+          {
+            "label": "Confirmar mejora de latencia",
+            "cmd": "metrics set checkout latency 180",
+            "why": "Registra la recuperación tras aplicar la solución."
+          },
+          {
+            "label": "Cerrar alerta resuelta",
+            "cmd": "alert resolve api-latency",
+            "why": "Deja limpio el tablero una vez verificada la salud."
+          }
         ]
       },
       "standard": {
         "blocks": [
           {
             "type": "p",
-            "text": "La escena 3D de la derecha refleja en tiempo real el estado del sistema. Usa la terminal con autocompletado (`Tab`) o los chips de comando rápido para completar las 3 misiones."
+            "text": "La escena 3D de la derecha refleja en vivo todo lo que haces. Puedes escribir comandos con `Tab`, tocar los chips rápidos o usar **«Paso guiado con Bit»** para probar paso a paso."
           },
           {
             "type": "callout",
-            "title": "Problem set recomendado",
+            "title": "Objetivos de práctica",
             "text": "Tablero · Log útil · Alerta · Runbook"
           }
         ]
@@ -361,6 +392,7 @@
       "checkpoint": {
         "kind": "single-choice",
         "prompt": "Pareja de herramientas más citada:",
+        "hint": "Silenciar una alarma sin arreglar el problema oculta una falla activa.",
         "options": [
           "Photoshop y Excel",
           "Prometheus y Grafana",
@@ -416,6 +448,7 @@
       "checkpoint": {
         "kind": "single-choice",
         "prompt": "OpenTelemetry es:",
+        "hint": "Correlacionar señales evita adivinar y acorta el tiempo de recuperación.",
         "options": [
           "Un cloud",
           "Un estándar/proyecto para telemetría (métricas, trazas, logs)",

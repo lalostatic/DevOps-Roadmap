@@ -20,6 +20,8 @@
     "style": "YAML legible; nombres de jobs que un extraño entiende."
   },
   "glossary": {
+    "Pipeline": "Cadena automática de pasos en orden que valida y publica cambios de código.",
+    "Lint": "Revisor automático veloz que detecta errores de formato y reglas básicas al instante.",
     "Artefacto": "El binario, imagen o paquete que desplegarás. No redespliegues 'lo que había en la laptop'.",
     "Gates": "No despliegues si fallan tests, linters o el escaneo de secretos.",
     "Ambientes": "dev → staging → prod. Promueve el mismo artefacto; no reconstruyas en prod.",
@@ -73,11 +75,12 @@
   "lessons": [
     {
       "id": "09-modelo-mental",
-      "title": "Modelo mental y analogía 3D",
+      "title": "Modelo mental y analogía animada",
       "duration": "3 min",
       "summary": "Cada cambio en main se construye, se prueba y puede llegar a un entorno sin un ritual heroico.",
       "stage": {
         "kind": "visual-analogy",
+        "visualTheme": "cicd",
         "title": "Analogía 3D: La Línea de Ensamblaje con Escáneres",
         "subtitle": "Un solo artefacto verificado viaja desde el push hasta producción sin reconstruirse a mano.",
         "steps": [
@@ -118,13 +121,13 @@
       "standard": {
         "blocks": [
           {
-            "type": "p",
-            "text": "CI/CD introduce automatización y monitoreo continuo desde la integración hasta el despliegue. Es la respuesta al miedo de juntar código el viernes."
+            "type": "callout",
+            "title": "De un vistazo",
+            "text": "Un pipeline CI/CD es una línea de revisión automática que acompaña cada cambio: primero revisa escritura (`lint`), empaca una sola caja reutilizable (`build`), corre pruebas automáticas (`test`) y solo entrega (`deploy`) desde `main` con secretos seguros."
           },
           {
-            "type": "callout",
-            "title": "Antes de memorizar comandos",
-            "text": "Interactúa con los 4 pasos de la analogía a la derecha para construir el mapa mental sin jerga innecesaria."
+            "type": "p",
+            "text": "CI/CD introduce automatización y monitoreo continuo desde la integración hasta el despliegue. Es la respuesta al miedo de juntar código el viernes."
           },
           {
             "type": "ul",
@@ -153,6 +156,7 @@
       "checkpoint": {
         "kind": "single-choice",
         "prompt": "CI/CD introduce, sobre todo:",
+        "hint": "Integración y entrega continua automatizan las revisiones para evitar errores humanos.",
         "options": [
           "Más reuniones",
           "Automatización en las etapas de desarrollo y entrega",
@@ -250,7 +254,7 @@
         "blocks": [
           {
             "type": "p",
-            "text": "Haz clic sobre cada nodo del diagrama para entender su función normal y activa «Simular fallo aquí» para observar el impacto en cascada."
+            "text": "Observa los datos viajando en tiempo real entre las cajas del diagrama. Haz clic en cualquiera y pulsa «Simular fallo aquí» para comprobar cómo se corta o propaga el flujo."
           },
           {
             "type": "ul",
@@ -280,6 +284,7 @@
       },
       "checkpoint": {
         "kind": "block-builder",
+        "hint": "Orden seguro: revisar sintaxis (`lint`) → construir una vez (`build`) → probar (`test`) → desplegar (`deploy`).",
         "prompt": "Ordena la cadena de entrega continua respetando dependencias y seguridad:",
         "blocks": [
           {
@@ -318,17 +323,34 @@
       "id": "09-mision-3d",
       "title": "Misión 3D en vivo: Pipelines CI/CD",
       "duration": "5 min",
-      "summary": "Opera la consola real conectada a la escena 3D WebGL del capítulo y supera las 3 misiones.",
+      "summary": "Opera la consola conectada a la escena 3D WebGL del capítulo y observa cómo cobra vida con cada acción.",
       "stage": {
         "kind": "mission-3d",
         "labId": "cicd",
         "sceneKind": "cicd",
         "title": "Escenario 3D · Pipelines CI/CD",
-        "subtitle": "Ejecuta comandos reales en el simulador; la escena 3D reacciona en vivo a cada cambio de estado.",
+        "subtitle": "Escribe comandos reales, usa chips rápidos o prueba un paso guiado con Bit para ver mutar el mundo 3D al instante.",
         "quickCommands": [
           "pipeline validate",
           "pipeline run push feature",
           "pipeline run push main"
+        ],
+        "guidedSteps": [
+          {
+            "label": "Validar flujo del pipeline",
+            "cmd": "pipeline validate",
+            "why": "Verifica dependencias entre etapas y manejo seguro de secretos."
+          },
+          {
+            "label": "Probar en rama temporal",
+            "cmd": "pipeline run push feature",
+            "why": "Ejecuta lint, build y test sin tocar producción."
+          },
+          {
+            "label": "Ejecutar entrega desde main",
+            "cmd": "pipeline run push main",
+            "why": "Completa todas las etapas hasta el despliegue protegido."
+          }
         ],
         "editorPreset": {
           "type": "workflow",
@@ -340,11 +362,11 @@
         "blocks": [
           {
             "type": "p",
-            "text": "La escena 3D de la derecha refleja en tiempo real el estado del sistema. Usa la terminal con autocompletado (`Tab`) o los chips de comando rápido para completar las 3 misiones."
+            "text": "La escena 3D de la derecha refleja en vivo todo lo que haces. Puedes escribir comandos con `Tab`, tocar los chips rápidos o usar **«Paso guiado con Bit»** para probar paso a paso."
           },
           {
             "type": "callout",
-            "title": "Problem set recomendado",
+            "title": "Objetivos de práctica",
             "text": "Verde · PR check · Artefacto · README del tubo"
           }
         ]
@@ -365,6 +387,7 @@
       "checkpoint": {
         "kind": "single-choice",
         "prompt": "Un pipeline conecta:",
+        "hint": "Las credenciales deben inyectarse desde el almacén secreto de CI, nunca escritas en YAML.",
         "options": [
           "Solo el diseño",
           "Integración, pruebas, entrega y despliegue",
@@ -420,6 +443,7 @@
       "checkpoint": {
         "kind": "single-choice",
         "prompt": "Debes aprender a:",
+        "hint": "Despliegas exactamente el mismo artefacto que superó las pruebas automáticas.",
         "options": [
           "Montar el CI, integrar código y disparar pipelines, más herramientas de build",
           "Solo Jira",

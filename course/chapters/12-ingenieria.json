@@ -22,6 +22,8 @@
     "style": "El lenguaje es preciso, sin jerga de adorno."
   },
   "glossary": {
+    "Límite WIP": "Tope de tareas simultáneas en curso para evitar bloqueos y cambios constantes de foco.",
+    "Postmortem blameless": "Análisis abierto tras un incidente enfocado en mejorar el sistema, no en buscar culpables.",
     "Backlog": "Lista ordenada de valor. Si todo es P0, nada es P0.",
     "Definición de Terminado": "En producción, observable, con rollback. No 'en mi rama'.",
     "Pirámide de tests": "Muchos unitarios, menos de integración, pocos E2E caros.",
@@ -76,11 +78,12 @@
   "lessons": [
     {
       "id": "12-modelo-mental",
-      "title": "Modelo mental y analogía 3D",
+      "title": "Modelo mental y analogía animada",
       "duration": "3 min",
       "summary": "Trabajar en un equipo ágil sin ser el cuello de botella ni el héroe solitario.",
       "stage": {
         "kind": "visual-analogy",
+        "visualTheme": "workflow",
         "title": "Analogía 3D: El Taller con Flujo Kanban",
         "subtitle": "Limitar trabajo en curso (WIP), revisar PRs y hacer postmortems sin culpas.",
         "steps": [
@@ -121,13 +124,13 @@
       "standard": {
         "blocks": [
           {
-            "type": "p",
-            "text": "Vas a convivir con desarrollo en un mundo Scrum (o similar). Necesitas el ciclo de vida del software, las herramientas de ese ciclo, y cómo se prueba en automático para poder meterlo al pipeline."
+            "type": "callout",
+            "title": "De un vistazo",
+            "text": "Incluso con buenas herramientas, el flujo humano marca la diferencia: limitar tareas abiertas a la vez (WIP) termina más rápido cada entrega, los checks garantizan calidad y las revisiones tras fallos buscan arreglar el sistema sin culpar personas."
           },
           {
-            "type": "callout",
-            "title": "Antes de memorizar comandos",
-            "text": "Interactúa con los 4 pasos de la analogía a la derecha para construir el mapa mental sin jerga innecesaria."
+            "type": "p",
+            "text": "Vas a convivir con desarrollo en un mundo Scrum (o similar). Necesitas el ciclo de vida del software, las herramientas de ese ciclo, y cómo se prueba en automático para poder meterlo al pipeline."
           },
           {
             "type": "ul",
@@ -156,6 +159,7 @@
       "checkpoint": {
         "kind": "single-choice",
         "prompt": "En este temario, Scrum es:",
+        "hint": "Limitar el trabajo abierto en progreso acelera las entregas terminadas de verdad.",
         "options": [
           "Un servidor web",
           "Un marco ágil de trabajo en equipo",
@@ -251,7 +255,7 @@
         "blocks": [
           {
             "type": "p",
-            "text": "Haz clic sobre cada nodo del diagrama para entender su función normal y activa «Simular fallo aquí» para observar el impacto en cascada."
+            "text": "Observa los datos viajando en tiempo real entre las cajas del diagrama. Haz clic en cualquiera y pulsa «Simular fallo aquí» para comprobar cómo se corta o propaga el flujo."
           },
           {
             "type": "ul",
@@ -281,6 +285,7 @@
       },
       "checkpoint": {
         "kind": "block-builder",
+        "hint": "Prioriza → mueve con límite WIP → corre checks → aprueba revisión → integra.",
         "prompt": "Ordena el ciclo correcto para llevar una historia hasta producción con calidad integrada:",
         "blocks": [
           {
@@ -319,30 +324,57 @@
       "id": "12-mision-3d",
       "title": "Misión 3D en vivo: Ingeniería de Software",
       "duration": "5 min",
-      "summary": "Opera la consola real conectada a la escena 3D WebGL del capítulo y supera las 3 misiones.",
+      "summary": "Opera la consola conectada a la escena 3D WebGL del capítulo y observa cómo cobra vida con cada acción.",
       "stage": {
         "kind": "mission-3d",
         "labId": "workflow",
         "sceneKind": "workflow",
         "title": "Escenario 3D · Ingeniería de Software",
-        "subtitle": "Ejecuta comandos reales en el simulador; la escena 3D reacciona en vivo a cada cambio de estado.",
+        "subtitle": "Escribe comandos reales, usa chips rápidos o prueba un paso guiado con Bit para ver mutar el mundo 3D al instante.",
         "quickCommands": [
           "backlog prioritize API-42 1",
           "kanban move API-42 in-progress",
           "pr checks PR-12 pass",
           "review approve PR-12",
           "pr merge PR-12"
+        ],
+        "guidedSteps": [
+          {
+            "label": "Priorizar primera tarea",
+            "cmd": "backlog prioritize API-42 1",
+            "why": "Ordena qué aporta mayor valor primero."
+          },
+          {
+            "label": "Mover respetando límite WIP",
+            "cmd": "kanban move API-42 in-progress",
+            "why": "Evita saturar al equipo con trabajo a medio terminar."
+          },
+          {
+            "label": "Validar checks automáticos",
+            "cmd": "pr checks PR-12 pass",
+            "why": "Confirma calidad integrada antes de revisar."
+          },
+          {
+            "label": "Aprobar revisión entre pares",
+            "cmd": "review approve PR-12",
+            "why": "Comparte contexto y valida diseño con otro ingeniero."
+          },
+          {
+            "label": "Completar fusión limpia",
+            "cmd": "pr merge PR-12",
+            "why": "Cierra la entrega cumpliendo la Definition of Done."
+          }
         ]
       },
       "standard": {
         "blocks": [
           {
             "type": "p",
-            "text": "La escena 3D de la derecha refleja en tiempo real el estado del sistema. Usa la terminal con autocompletado (`Tab`) o los chips de comando rápido para completar las 3 misiones."
+            "text": "La escena 3D de la derecha refleja en vivo todo lo que haces. Puedes escribir comandos con `Tab`, tocar los chips rápidos o usar **«Paso guiado con Bit»** para probar paso a paso."
           },
           {
             "type": "callout",
-            "title": "Problem set recomendado",
+            "title": "Objetivos de práctica",
             "text": "Mapa SDLC · Historia de usuario · Calidad en el tubo · Incidente"
           }
         ]
@@ -363,6 +395,7 @@
       "checkpoint": {
         "kind": "single-choice",
         "prompt": "SDLC es:",
+        "hint": "Un postmortem sin culpas mejora procesos y alertas para que el error no vuelva a ocurrir.",
         "options": [
           "Un firewall",
           "El ciclo de vida del desarrollo de software",
@@ -418,6 +451,7 @@
       "checkpoint": {
         "kind": "single-choice",
         "prompt": "La calidad integrada implica:",
+        "hint": "Las métricas DORA miden velocidad estable de entrega y rapidez de recuperación.",
         "options": [
           "Probar solo al final, a mano",
           "Meter pruebas y revisión en el flujo diario y en CI/CD",

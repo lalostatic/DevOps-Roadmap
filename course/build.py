@@ -474,14 +474,35 @@ def layout(title: str, active: str, body: str, extra_head: str = "", body_class:
 """
 
 
+STATION_VISUALS = {
+    "01": ("#e63946", '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="8" r="2.5"/><circle cx="6" cy="18" r="2.5"/><path d="M6 8.5v7M8.5 17C13 17 18 14.5 18 10.5"/></svg>'),
+    "02": ("#2b8cbe", '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg>'),
+    "03": ("#d97706", '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M7 10l3 2.5L7 15M12 15h5"/></svg>'),
+    "04": ("#0ea5e9", '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a13 13 0 010 18M12 3a13 13 0 000 18"/></svg>'),
+    "05": ("#10b981", '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4" width="16" height="6" rx="2"/><rect x="4" y="14" width="16" height="6" rx="2"/><path d="M8 7h.01M8 17h.01M12 10v4"/></svg>'),
+    "06": ("#06b6d4", '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12l9-5 9 5-9 5-9-5z"/><path d="M3 16.5l9 5 9-5M3 7.5l9-5 9 5"/></svg>'),
+    "07": ("#2563eb", '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="4" r="2"/><circle cx="19" cy="16" r="2"/><circle cx="5" cy="16" r="2"/><path d="M12 6v3M14.5 13.5l3 1.5M9.5 13.5l-3 1.5"/></svg>'),
+    "08": ("#14b8a6", '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7l5 3v6l-5-3V7zM10 3l5 3v6l-5-3V3zM15 11l5 3v6l-5-3v-6z"/></svg>'),
+    "09": ("#f59e0b", '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="5" cy="12" r="2.5"/><circle cx="12" cy="12" r="2.5"/><circle cx="19" cy="12" r="2.5"/><path d="M7.5 12h2M14.5 12h2"/></svg>'),
+    "10": ("#ec4899", '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 13h4l2.5-6 4 10 2.5-4H21"/></svg>'),
+    "11": ("#38bdf8", '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6.5 18h11a4 4 0 00.5-7.95A5.5 5.5 0 007.2 8.8 3.8 3.8 0 006.5 18z"/></svg>'),
+    "12": ("#84cc16", '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4" width="4" height="14" rx="1"/><rect x="10" y="4" width="4" height="10" rx="1"/><rect x="16" y="4" width="4" height="16" rx="1"/></svg>'),
+    "13": ("#f43f5e", '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l7 3v5c0 4.5-3 8.2-7 9.8C8 19.2 5 15.5 5 11V6l7-3z"/><path d="M9.5 12l1.8 1.8 3.7-3.8"/></svg>'),
+}
+
+
 def week_cards() -> str:
     cards = []
     for w in WEEKS:
+        accent, icon_svg = STATION_VISUALS.get(w["id"], ("#a20d27", ""))
         skills = "".join(f'<span class="chip">{e(s)}</span>' for s in w["skills"][:3])
         lab_status = '<span class="tiny lab-map-status" data-lab-status>Reto pendiente</span>' if w["id"] in LABS else ""
         cards.append(
-            f"""<a class="week-card" href="semana-{w['id']}.html">
-  <span class="week-num">{e(week_num(w))}</span>
+            f"""<a class="week-card" href="semana-{w['id']}.html" style="--station-accent:{accent}">
+  <div class="week-card-head">
+    <span class="week-num">{e(week_num(w))}</span>
+    <span class="station-badge-icon" aria-hidden="true">{icon_svg}</span>
+  </div>
   <span class="n">{e(week_label(w))} · {e(w['hours'])}</span>
   <h3>{e(w['title'])}</h3>
   <p>{e(w['goal'])}</p>
@@ -655,19 +676,28 @@ def metodo() -> str:
 <section class="page-head"><div class="wrap">
   <p class="kicker">Prólogo · pedagogía</p>
   <h1>Cómo se enseña aquí</h1>
-  <p class="lede">Harvard CS50 baja el piso y conserva el rigor. La ciencia del aprendizaje añade recuerdo activo y repetición espaciada. Juntos, evitan el mural de herramientas que se olvida en una semana.</p>
+  <p class="lede">Empezamos siempre con historias visuales cotidianas para bajar la barrera al mínimo y conservamos el rigor técnico para construir sistemas reales. Junto con recuerdo activo y escenas 3D en vivo, lo aprendido no se olvida en una semana.</p>
 </div></section>
 <section class="section"><div class="wrap">
   <div class="method-grid">{cards}</div>
 </div></section>
 <section class="section"><div class="wrap">
-  <h2>La semana tipo</h2>
-  <div class="three-col">
-    <article class="panel"><h3>1. Conferencia</h3><p>La idea grande, primero como caja negra, después por dentro. Lee con calma. No copies aún.</p></article>
-    <article class="panel"><h3>2. Cortos</h3><p>Piezas de dos minutos. Un concepto, un gancho mental. Luego el recorrido guiado.</p></article>
-    <article class="panel"><h3>3. Problem set</h3><p>La vía estándar o la hacker. Rúbrica: correctitud, diseño, estilo. El aprendizaje ocurre aquí.</p></article>
+  <h2>El circuito interactivo de cada capítulo</h2>
+  <div class="flow-path" aria-label="Ciclo interactivo de cada capítulo">
+    <span class="flow-node is-restored">1. Analogía animada</span>
+    <span class="flow-arrow" aria-hidden="true">→</span>
+    <span class="flow-node">2. Mapa de fallos</span>
+    <span class="flow-arrow" aria-hidden="true">→</span>
+    <span class="flow-node">3. Escena 3D y Consola</span>
+    <span class="flow-arrow" aria-hidden="true">→</span>
+    <span class="flow-node">4. Proyecto Vivo + Repaso</span>
   </div>
-  <p class="muted" style="margin-top:24px">Después: quiz de recuerdo, Feynman (cerrar y enseñar) y tarjetas. El progreso se conserva localmente en este navegador; no hay cuentas.</p>
+  <div class="three-col">
+    <article class="panel"><h3>1. Analogía antes de la jerga</h3><p>Observas animaciones claras con situaciones de la vida diaria y solo revelas nombres técnicos cuando ya entiendes la idea.</p></article>
+    <article class="panel"><h3>2. Escenas 3D con guía o reto libre</h3><p>En <strong>Estándar</strong> cuentas con pistas, glosario y pasos guiados de 1 clic con Bit; en <strong>Hacker</strong> operas sin ayudas bajo SLA simulado.</p></article>
+    <article class="panel"><h3>3. Tu sistema crece en vivo</h3><p>Cada misión suma un artefacto real a <code>status-board-devops</code> y guarda tarjetas espaciadas para consolidarlo en memoria.</p></article>
+  </div>
+  <p class="muted" style="margin-top:24px">Tu progreso, puntos XP y tarjetas espaciadas se conservan en este navegador; no necesitas crear cuenta.</p>
 </div></section>
 """
 
@@ -950,9 +980,20 @@ def proyecto() -> str:
     )
     return f"""
 <section class="page-head"><div class="wrap">
-  <p class="kicker">Capstone</p>
+  <p class="kicker">Capstone · Sistema Vivo</p>
   <h1>Proyecto final</h1>
-  <p class="lede">Como en CS50: al final no hay un examen de trivia. Hay un sistema que existe. Pequeño, observable, reproducible.</p>
+  <p class="lede">Al terminar el recorrido no hay un examen de memoria: existe tu propio sistema <code>status-board-devops</code> funcionando, observable y seguro.</p>
+  <div class="flow-path" aria-label="Evolución del proyecto integrador">
+    <span class="flow-node is-restored">1. Repo Git limpio</span>
+    <span class="flow-arrow" aria-hidden="true">→</span>
+    <span class="flow-node">2. Scripts y Linux</span>
+    <span class="flow-arrow" aria-hidden="true">→</span>
+    <span class="flow-node">3. Red + Nginx + Docker</span>
+    <span class="flow-arrow" aria-hidden="true">→</span>
+    <span class="flow-node">4. K8s + Terraform</span>
+    <span class="flow-arrow" aria-hidden="true">→</span>
+    <span class="flow-node">5. CI/CD + Monitor + Seguridad</span>
+  </div>
 </div></section>
 <section class="section"><div class="wrap">
   <div class="two-col">
@@ -962,7 +1003,7 @@ def proyecto() -> str:
     </article>
     <article class="panel">
       <h3>Restricciones</h3>
-      <p>Sin secretos en el repo. Infraestructura como código o al menos un script de creación/destrucción. README que un extraño pueda seguir un sábado. Rúbrica: correctitud (corre), diseño (se puede operar), estilo (se puede leer).</p>
+      <p>Sin secretos en el repo. Infraestructura como código o al menos un script de creación/destrucción. README que cualquier persona pueda seguir sin ayuda. Rúbrica: correctitud (corre), diseño (se puede operar), estilo (se puede leer).</p>
     </article>
   </div>
   <h2 style="margin-top:36px">Ideas si te quedas en blanco</h2>
@@ -971,7 +1012,10 @@ def proyecto() -> str:
     <article class="panel"><h3>Acortador interno</h3><p>API diminuta, SQLite o Redis, Compose, métricas de peticiones.</p></article>
     <article class="panel"><h3>Laboratorio Terraform</h3><p>Red + VM + inventario documentado. Destroy es parte de la demo.</p></article>
   </div>
-  <p style="margin-top:28px"><a class="btn" href="semana-01.html">Volver a la semana 1</a></p>
+  <div class="actions" style="margin-top:28px">
+    <a class="btn" href="index.html">← Volver al Campus 3D</a>
+    <a class="btn btn-ghost" href="semana-01.html">Ir al Capítulo 01</a>
+  </div>
 </div></section>
 <section class="section certificate-section" data-certificate-area>
   <div class="wrap">

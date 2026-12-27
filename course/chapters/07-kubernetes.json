@@ -22,6 +22,8 @@
     "style": "Sin kubectl apply de objetos sueltos sin etiqueta ni namespace."
   },
   "glossary": {
+    "Pod": "La unidad más pequeña en Kubernetes que envuelve uno o más contenedores compartiendo red.",
+    "ReadinessProbe": "Prueba de salud automática que decide cuándo un Pod está listo para atender usuarios.",
     "Estado deseado": "Tú no 'arrancas' tanto como 'declaras'. El clúster reconcilia.",
     "kubectl": "El CLI. Habla con el API server. Casi todo es un objeto YAML.",
     "Namespace": "No es un firewall mágico, pero organiza y aplica cuotas y RBAC.",
@@ -75,11 +77,12 @@
   "lessons": [
     {
       "id": "07-modelo-mental",
-      "title": "Modelo mental y analogía 3D",
+      "title": "Modelo mental y analogía animada",
       "duration": "3 min",
       "summary": "Dejar de cuidar contenedores a mano. Kubernetes (o similar) declara el estado deseado y el clúster se esfuerza por cumplirlo.",
       "stage": {
         "kind": "visual-analogy",
+        "visualTheme": "orchestration",
         "title": "Analogía 3D: El Director de Orquesta",
         "subtitle": "Cómo un estado deseado en YAML mantiene vivos tus Pods sin intervención manual.",
         "steps": [
@@ -120,13 +123,13 @@
       "standard": {
         "blocks": [
           {
-            "type": "p",
-            "text": "Un contenedor es un proceso. Diez contenedores son un sistema. Cuando hay que reiniciar, escalar, sanar y exponer servicios, aparece el orquestador."
+            "type": "callout",
+            "title": "De un vistazo",
+            "text": "Kubernetes funciona como un director de flota automático: le dices en un archivo «mantén siempre listos 2 o 3 barcos» (Pods), les hace un chequeo de salud antes de subir pasajeros y reemplaza cualquiera que falle sin detener el viaje."
           },
           {
-            "type": "callout",
-            "title": "Antes de memorizar comandos",
-            "text": "Interactúa con los 4 pasos de la analogía a la derecha para construir el mapa mental sin jerga innecesaria."
+            "type": "p",
+            "text": "Un contenedor es un proceso. Diez contenedores son un sistema. Cuando hay que reiniciar, escalar, sanar y exponer servicios, aparece el orquestador."
           },
           {
             "type": "ul",
@@ -155,6 +158,7 @@
       "checkpoint": {
         "kind": "single-choice",
         "prompt": "La orquestación automatiza:",
+        "hint": "Kubernetes vigila todo el tiempo que el sistema real coincida con tu archivo YAML.",
         "options": [
           "Solo el diseño gráfico",
           "Despliegue, gestión, escala y red de contenedores",
@@ -251,7 +255,7 @@
         "blocks": [
           {
             "type": "p",
-            "text": "Haz clic sobre cada nodo del diagrama para entender su función normal y activa «Simular fallo aquí» para observar el impacto en cascada."
+            "text": "Observa los datos viajando en tiempo real entre las cajas del diagrama. Haz clic en cualquiera y pulsa «Simular fallo aquí» para comprobar cómo se corta o propaga el flujo."
           },
           {
             "type": "ul",
@@ -281,6 +285,7 @@
       },
       "checkpoint": {
         "kind": "block-builder",
+        "hint": "Declaras límites y chequeo médico → aplicas YAML → verificas Pods → confirmas rollout.",
         "prompt": "Ordena la secuencia correcta para desplegar y verificar una actualización en Kubernetes:",
         "blocks": [
           {
@@ -319,18 +324,40 @@
       "id": "07-mision-3d",
       "title": "Misión 3D en vivo: Kubernetes",
       "duration": "5 min",
-      "summary": "Opera la consola real conectada a la escena 3D WebGL del capítulo y supera las 3 misiones.",
+      "summary": "Opera la consola conectada a la escena 3D WebGL del capítulo y observa cómo cobra vida con cada acción.",
       "stage": {
         "kind": "mission-3d",
         "labId": "orchestration",
         "sceneKind": "orchestration",
         "title": "Escenario 3D · Kubernetes",
-        "subtitle": "Ejecuta comandos reales en el simulador; la escena 3D reacciona en vivo a cada cambio de estado.",
+        "subtitle": "Escribe comandos reales, usa chips rápidos o prueba un paso guiado con Bit para ver mutar el mundo 3D al instante.",
         "quickCommands": [
           "kubectl get deployments",
           "kubectl get pods",
           "kubectl apply -f deployment.yaml",
           "kubectl rollout status deployment/api"
+        ],
+        "guidedSteps": [
+          {
+            "label": "Listar despliegues activos",
+            "cmd": "kubectl get deployments",
+            "why": "Muestra las flotas declaradas en el clúster."
+          },
+          {
+            "label": "Aplicar plano YAML",
+            "cmd": "kubectl apply -f deployment.yaml",
+            "why": "Entrega el estado deseado al servidor API."
+          },
+          {
+            "label": "Ver estado de los Pods",
+            "cmd": "kubectl get pods",
+            "why": "Comprueba cuáles ya están en estado Running y Ready."
+          },
+          {
+            "label": "Confirmar avance sin cortes",
+            "cmd": "kubectl rollout status deployment/api",
+            "why": "Verifica que la nueva versión reemplazó a la anterior con salud."
+          }
         ],
         "editorPreset": {
           "type": "manifest",
@@ -343,11 +370,11 @@
         "blocks": [
           {
             "type": "p",
-            "text": "La escena 3D de la derecha refleja en tiempo real el estado del sistema. Usa la terminal con autocompletado (`Tab`) o los chips de comando rápido para completar las 3 misiones."
+            "text": "La escena 3D de la derecha refleja en vivo todo lo que haces. Puedes escribir comandos con `Tab`, tocar los chips rápidos o usar **«Paso guiado con Bit»** para probar paso a paso."
           },
           {
             "type": "callout",
-            "title": "Problem set recomendado",
+            "title": "Objetivos de práctica",
             "text": "Declarar · Sanar · Namespace · Sonda"
           }
         ]
@@ -368,6 +395,7 @@
       "checkpoint": {
         "kind": "single-choice",
         "prompt": "Kubernetes te pide, sobre todo:",
+        "hint": "`readinessProbe` comprueba si un Pod ya está sano para empezar a recibir tráfico real.",
         "options": [
           "Hacer clic en 40 pantallas cada viernes",
           "Administrar el clúster y desplegar aplicaciones en él",
@@ -423,6 +451,7 @@
       "checkpoint": {
         "kind": "single-choice",
         "prompt": "Un namespace sirve para:",
+        "hint": "Un `Service` ofrece una dirección estable aunque los Pods cambien de IP al reiniciarse.",
         "options": [
           "Cifrar discos",
           "Aislar lógicamente objetos dentro del clúster",

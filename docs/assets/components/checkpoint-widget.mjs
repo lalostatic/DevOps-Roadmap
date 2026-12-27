@@ -1,4 +1,5 @@
 import { appendFormattedText } from "./inline-format.mjs";
+import { burstCelebration, playTone } from "./feedback-fx.mjs";
 
 function el(doc, tag, attrs = {}, text = "") {
   const node = doc.createElement(tag);
@@ -24,6 +25,8 @@ export function mountCheckpoint(container, checkpoint, {
 } = {}) {
   const doc = container.ownerDocument;
   let isSolved = Boolean(solved);
+  let showHint = false;
+  let celebrateOnRender = false;
   let selectedChoice = isSolved && checkpoint.kind === "single-choice" ? checkpoint.answer : null;
   let placedIds = isSolved && checkpoint.kind === "block-builder"
     ? [...checkpoint.expectedOrder]
@@ -36,7 +39,6 @@ export function mountCheckpoint(container, checkpoint, {
     const items = mode === "hacker"
       ? [...base, ...(checkpoint.distractors || [])]
       : base;
-    // Deterministic interleaving so blocks are not already in solved order
     if (items.length <= 2) return [...items].reverse();
     return [items[2], items[0], ...items.slice(3), items[1]].filter(Boolean);
   }
@@ -61,14 +63,17 @@ export function mountCheckpoint(container, checkpoint, {
         selectedChoice = index;
         if (isAnswer) {
           isSolved = true;
+          celebrateOnRender = true;
           feedbackKind = "success";
           feedbackText = checkpoint.explain;
+          playTone("success");
           onPass();
         } else {
           feedbackKind = "error";
           feedbackText = mode === "hacker"
-            ? "Incorrecto. Revisa el grafo de commits e inténtalo otra vez."
-            : "Aún no. Piensa en qué resuelve ese paso antes de tocar la rama principal.";
+            ? "Incorrecto. Revisa el flujo técnico e inténtalo otra vez."
+            : "Casi lo tienes. Mira el diagrama o la analogía de la derecha e intenta otra vez.";
+          playTone("error");
           onFail();
         }
         render();
@@ -101,6 +106,7 @@ export function mountCheckpoint(container, checkpoint, {
       if (blockId && blockMap.has(blockId) && !placedIds.includes(blockId)) {
         placedIds = [...placedIds, blockId];
         feedbackText = "";
+        playTone("step");
         render();
       }
     });
@@ -123,6 +129,7 @@ export function mountCheckpoint(container, checkpoint, {
             const copy = [...placedIds];
             [copy[idx - 1], copy[idx]] = [copy[idx], copy[idx - 1]];
             placedIds = copy;
+            playTone("step");
             render();
           });
           const down = el(doc, "button", { type: "button", className: "builder-mini-btn", "aria-label": `Bajar bloque ${idx + 1}`, disabled: idx === placedIds.length - 1 ? "" : null }, "↓");
@@ -131,6 +138,7 @@ export function mountCheckpoint(container, checkpoint, {
             const copy = [...placedIds];
             [copy[idx], copy[idx + 1]] = [copy[idx + 1], copy[idx]];
             placedIds = copy;
+            playTone("step");
             render();
           });
           const remove = el(doc, "button", { type: "button", className: "builder-mini-btn", "aria-label": `Quitar ${block.code}` }, "×");
@@ -162,6 +170,7 @@ export function mountCheckpoint(container, checkpoint, {
         if (isSolved || placedIds.includes(block.id)) return;
         placedIds = [...placedIds, block.id];
         feedbackText = "";
+        playTone("step");
         render();
       });
       pool.append(chip);
@@ -177,15 +186,18 @@ export function mountCheckpoint(container, checkpoint, {
       if (isSolved) return;
       if (validateBlockBuilder(placedIds, checkpoint.expectedOrder)) {
         isSolved = true;
+        celebrateOnRender = true;
         feedbackKind = "success";
         feedbackText = checkpoint.explain;
+        playTone("success");
         onPass();
       } else {
         feedbackKind = "error";
         const hasDistractor = (checkpoint.distractors || []).some((d) => placedIds.includes(d.id));
         feedbackText = hasDistractor
-          ? "Detectado comando peligroso (`--force` a `main`). Quítalo y ordena el flujo seguro."
-          : "El orden todavía no coincide con el flujo limpio: recuerda aislar la rama antes de preparar y confirmar.";
+          ? "Detectado bloque peligroso en tu secuencia. Quítalo y ordena el flujo seguro."
+          : "El orden todavía no coincide con el flujo limpio: revisa qué paso prepara o valida antes de publicar.";
+        playTone("error");
         onFail();
       }
       render();
@@ -224,6 +236,27 @@ export function mountCheckpoint(container, checkpoint, {
     if (checkpoint.kind === "single-choice") renderSingleChoice(wrap);
     else if (checkpoint.kind === "block-builder") renderBlockBuilder(wrap);
 
+    if (mode === "standard" && checkpoint.hint && !isSolved) {
+      const hintWrap = el(doc, "div", { className: "checkpoint-hint-row" });
+      const hintBtn = el(doc, "button", {
+        type: "button",
+        className: "btn btn-ghost stage-pill-btn",
+        "aria-expanded": showHint ? "true" : "false",
+      }, showHint ? "Ocultar pista de Bit" : "Pedir pista a Bit");
+      hintBtn.addEventListener("click", () => {
+        showHint = !showHint;
+        playTone("step");
+        render();
+      });
+      hintWrap.append(hintBtn);
+      if (showHint) {
+        const clue = el(doc, "p", { className: "git-hint-text" });
+        appendFormattedText(clue, checkpoint.hint);
+        hintWrap.append(clue);
+      }
+      wrap.append(hintWrap);
+    }
+
     if (feedbackText) {
       const fb = el(doc, "p", {
         className: `checkpoint-feedback${feedbackKind ? ` is-${feedbackKind}` : ""}`,
@@ -232,6 +265,10 @@ export function mountCheckpoint(container, checkpoint, {
       wrap.append(fb);
     }
     container.append(wrap);
+    if (celebrateOnRender) {
+      celebrateOnRender = false;
+      burstCelebration(wrap, "#10b981");
+    }
   }
 
   render();

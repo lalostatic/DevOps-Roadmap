@@ -1,4 +1,5 @@
 import { appendFormattedText } from "./inline-format.mjs";
+import { burstCelebration, playTone } from "./feedback-fx.mjs";
 
 const SLA_SECONDS = 5 * 60;
 
@@ -236,12 +237,17 @@ export function mountTroubleshootLab(container, stageData, {
       lastResult = validateTroubleshootFix(fileContents, mode);
       if (lastResult.passed) {
         isSolved = true;
-        stopTimer();
+        playTone("success");
         onSolve();
       } else {
+        playTone("error");
         onFail("cicd:lint");
       }
       render();
+      if (lastResult.passed) {
+        const solvedWrap = container.querySelector(".troubleshoot-lab");
+        if (solvedWrap) burstCelebration(solvedWrap, "#10b981");
+      }
     });
 
     const resetBtn = el(doc, "button", { type: "button", className: "btn btn-ghost" }, "Restaurar incidente");

@@ -1,4 +1,5 @@
 import { appendFormattedText } from "./inline-format.mjs";
+import { playTone } from "./feedback-fx.mjs";
 
 const SVG_NS = "http://www.w3.org/2000/svg";
 
@@ -24,7 +25,7 @@ export function mountArchDiagram(container, stageData, { mode = "standard", onIn
 
   function render() {
     container.replaceChildren();
-    const wrap = el(doc, "div", { className: "arch-lab" });
+    const wrap = el(doc, "div", { className: "arch-lab fx-stage-enter" });
     const selected = getSelectedNode();
     const failingNode = stageData.nodes.find((n) => n.id === failingId) || null;
     const cascadeSet = new Set(failingNode?.cascade || []);
@@ -36,7 +37,7 @@ export function mountArchDiagram(container, stageData, { mode = "standard", onIn
     const subP = el(doc, "p", { className: "stage-subtitle" });
     appendFormattedText(subP, stageData.subtitle);
     titles.append(
-      el(doc, "p", { className: "stage-kicker" }, "Diagrama de arquitectura interactivo"),
+      el(doc, "p", { className: "stage-kicker" }, failingId ? "Diagrama interactivo · Fallo simulado activo" : "Diagrama de arquitectura en vivo"),
       h3,
       subP,
     );
@@ -47,6 +48,7 @@ export function mountArchDiagram(container, stageData, { mode = "standard", onIn
     }, "Restaurar sistema");
     resetChaos.addEventListener("click", () => {
       failingId = null;
+      playTone("success");
       render();
     });
     head.append(titles, resetChaos);
@@ -75,19 +77,37 @@ export function mountArchDiagram(container, stageData, { mode = "standard", onIn
     svg.append(defs);
 
     const nodeMap = new Map(stageData.nodes.map((n) => [n.id, n]));
-    stageData.edges.forEach(([fromId, toId]) => {
+    stageData.edges.forEach(([fromId, toId], edgeIdx) => {
       const from = nodeMap.get(fromId);
       const to = nodeMap.get(toId);
       if (!from || !to) return;
-      const impacted = failingId && (fromId === failingId || cascadeSet.has(fromId)) && cascadeSet.has(toId);
-      const line = doc.createElementNS(SVG_NS, "line");
-      line.setAttribute("x1", String(from.x + 54));
-      line.setAttribute("y1", String(from.y));
-      line.setAttribute("x2", String(to.x - 56));
-      line.setAttribute("y2", String(to.y));
-      line.setAttribute("marker-end", "url(#arch-arrow)");
-      line.setAttribute("class", `arch-edge${impacted ? " is-impacted" : ""}`);
-      svg.append(line);
+      const impacted = Boolean(failingId && (fromId === failingId || cascadeSet.has(fromId)) && cascadeSet.has(toId));
+      const blocked = Boolean(failingId && fromId === failingId && !impacted);
+      const x1 = from.x + 54;
+      const y1 = from.y;
+      const x2 = to.x - 56;
+      const y2 = to.y;
+      const midX = (x1 + x2) / 2;
+      const d = `M ${x1} ${y1} Q ${midX} ${y1 === y2 ? y1 - 14 : (y1 + y2) / 2}, ${x2} ${y2}`;
+
+      const edgePath = doc.createElementNS(SVG_NS, "path");
+      edgePath.setAttribute("d", d);
+      edgePath.setAttribute("fill", "none");
+      edgePath.setAttribute("marker-end", "url(#arch-arrow)");
+      edgePath.setAttribute("class", `arch-edge${impacted ? " is-impacted" : " is-live"}`);
+      svg.append(edgePath);
+
+      if (!blocked) {
+        const packet = doc.createElementNS(SVG_NS, "circle");
+        packet.setAttribute("r", impacted ? "4.2" : "3.6");
+        packet.setAttribute("class", `arch-packet${impacted ? " is-impacted" : ""}`);
+        const motion = doc.createElementNS(SVG_NS, "animateMotion");
+        motion.setAttribute("dur", impacted ? "1.05s" : `${1.8 + (edgeIdx % 2) * 0.4}s`);
+        motion.setAttribute("repeatCount", "indefinite");
+        motion.setAttribute("path", d);
+        packet.append(motion);
+        svg.append(packet);
+      }
     });
 
     stageData.nodes.forEach((node) => {
@@ -109,6 +129,7 @@ export function mountArchDiagram(container, stageData, { mode = "standard", onIn
       const activate = () => {
         selectedId = node.id;
         inspectedNodes.add(node.id);
+        playTone("step");
         onInspect(node.id, Boolean(failingId), inspectedNodes.size);
         render();
       };
@@ -127,6 +148,14 @@ export function mountArchDiagram(container, stageData, { mode = "standard", onIn
       rect.setAttribute("height", "68");
       rect.setAttribute("rx", "11");
       group.append(rect);
+
+      // Top status LED dot
+      const led = doc.createElementNS(SVG_NS, "circle");
+      led.setAttribute("cx", String(node.x + 41));
+      led.setAttribute("cy", String(node.y - 23));
+      led.setAttribute("r", "4");
+      led.setAttribute("class", `arch-node-led${isFailing ? " is-failing" : isCascade ? " is-cascade" : ""}`);
+      group.append(led);
 
       const title = doc.createElementNS(SVG_NS, "text");
       title.setAttribute("x", String(node.x));
@@ -162,6 +191,7 @@ export function mountArchDiagram(container, stageData, { mode = "standard", onIn
     }, isCurrentFailing ? "Reparar este nodo" : "Simular fallo aquí");
     faultBtn.addEventListener("click", () => {
       failingId = isCurrentFailing ? null : selected.id;
+      playTone(failingId ? "error" : "success");
       onInspect(selected.id, Boolean(failingId), inspectedNodes.size);
       render();
     });
@@ -171,17 +201,17 @@ export function mountArchDiagram(container, stageData, { mode = "standard", onIn
     const normalCol = el(doc, "article", { className: `arch-state-box${!isCurrentFailing ? " is-active" : ""}` });
     const normalText = el(doc, "p");
     appendFormattedText(normalText, selected.normal);
-    normalCol.append(el(doc, "p", { className: "arch-state-kicker" }, "Función normal"), normalText);
+    normalCol.append(el(doc, "p", { className: "arch-state-kicker" }, "Qué hace normalmente"), normalText);
 
     const failCol = el(doc, "article", { className: `arch-state-box is-danger${isCurrentFailing ? " is-active" : ""}` });
     const failKicker = el(doc, "p", { className: "arch-state-kicker" });
-    appendFormattedText(failKicker, `¿Qué pasa si falla? · ${selected.failureTitle}`);
+    appendFormattedText(failKicker, `Si falla · ${selected.failureTitle}`);
     const failText = el(doc, "p");
     appendFormattedText(failText, selected.failure);
     failCol.append(failKicker, failText);
     if (selected.cascade?.length) {
       const names = selected.cascade.map((id) => nodeMap.get(id)?.label || id).join(" → ");
-      failCol.append(el(doc, "p", { className: "arch-cascade-note" }, `Propagación en cadena: ${names}`));
+      failCol.append(el(doc, "p", { className: "arch-cascade-note" }, `Efecto dominó: ${names}`));
     }
     insBody.append(normalCol, failCol);
 

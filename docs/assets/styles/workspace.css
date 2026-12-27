@@ -1346,3 +1346,279 @@ html[data-theme="dark"] .ws-guide-card .callout strong {
   align-self: center;
 }
 
+/* Kinetic visual animations & interactive Bit guides */
+@keyframes fxStageEnter {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.992);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes railFlow {
+  to {
+    stroke-dashoffset: -32;
+  }
+}
+
+@keyframes rippleGlow {
+  0% {
+    transform: scale(0.92);
+    opacity: 0.72;
+  }
+  100% {
+    transform: scale(1.22);
+    opacity: 0;
+  }
+}
+
+@keyframes bitHover {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-3px);
+  }
+}
+
+@keyframes fxSparkOut {
+  0% {
+    transform: translate(0, 0) scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(var(--fx-dx, 0px), var(--fx-dy, -40px)) scale(0.1);
+    opacity: 0;
+  }
+}
+
+@keyframes ledPulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+
+.fx-stage-enter {
+  animation: fxStageEnter 0.28s var(--ease);
+}
+
+.fx-celebration-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 6;
+}
+
+.fx-spark {
+  position: absolute;
+  left: 50%;
+  top: 42%;
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--fx-color, var(--ok));
+  box-shadow: 0 0 10px var(--fx-color, var(--ok));
+  animation: fxSparkOut 0.85s var(--ease) var(--fx-delay, 0ms) forwards;
+}
+
+.analogy-svg-stage {
+  margin-bottom: 14px;
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: radial-gradient(circle at 50% 0%, color-mix(in oklab, var(--focus-ring) 10%, transparent), var(--bg-subtle));
+  overflow: hidden;
+}
+
+.analogy-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.analogy-rail-base {
+  stroke: var(--border-strong);
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+
+.analogy-rail-active {
+  stroke-width: 4;
+  stroke-linecap: round;
+  transition: all 0.4s var(--ease);
+}
+
+.analogy-rail-pulse {
+  stroke-width: 2;
+  stroke-dasharray: 6 10;
+  opacity: 0.72;
+  animation: railFlow 1.6s linear infinite;
+}
+
+.analogy-svg-num {
+  fill: var(--fg);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 700;
+  text-anchor: middle;
+}
+
+.analogy-svg-num.is-active {
+  fill: #ffffff;
+}
+
+.analogy-svg-lbl {
+  fill: var(--fg-muted);
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 600;
+  text-anchor: middle;
+}
+
+.analogy-node-ripple {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: rippleGlow 1.6s ease-out infinite;
+}
+
+.analogy-shuttle {
+  transition: transform 0.45s var(--ease);
+}
+
+.analogy-bit-bubble {
+  border-left: 3px solid var(--focus-ring);
+}
+
+.analogy-bit-row {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr);
+  gap: 12px;
+  align-items: start;
+}
+
+.bit-mini-svg {
+  width: 40px;
+  height: 40px;
+  animation: bitHover 2.8s ease-in-out infinite;
+}
+
+.bit-halo-ring {
+  opacity: 0.55;
+}
+
+.analogy-zone {
+  transition: transform var(--motion-fast) var(--ease), border-color var(--motion-fast) var(--ease), box-shadow var(--motion-fast) var(--ease);
+}
+
+.analogy-zone.is-highlighted {
+  transform: translateY(-2px);
+}
+
+.analogy-zone.is-explored {
+  border-color: color-mix(in oklab, var(--ok) 45%, var(--border));
+}
+
+.arch-edge.is-live {
+  stroke: color-mix(in oklab, var(--ok) 55%, var(--border-strong));
+  stroke-dasharray: 7 5;
+  animation: railFlow 2.6s linear infinite;
+}
+
+.arch-packet {
+  fill: var(--ok);
+  filter: drop-shadow(0 0 4px var(--ok));
+}
+
+.arch-packet.is-impacted {
+  fill: var(--accent);
+  filter: drop-shadow(0 0 5px var(--accent));
+}
+
+.arch-node-led {
+  fill: var(--ok);
+}
+
+.arch-node-led.is-failing {
+  fill: var(--accent);
+  animation: ledPulse 0.7s ease-in-out infinite;
+}
+
+.arch-node-led.is-cascade {
+  fill: var(--warn);
+  animation: ledPulse 0.9s ease-in-out infinite;
+}
+
+.checkpoint-hint-row {
+  margin-top: 12px;
+  display: grid;
+  gap: 8px;
+  justify-items: start;
+}
+
+.bit-guided-bar {
+  margin-top: 12px;
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  border: 1px solid color-mix(in oklab, var(--ok) 45%, var(--border));
+  border-left: 3px solid var(--ok);
+  background: color-mix(in oklab, var(--ok) 8%, var(--bg-elevated));
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.bit-guided-copy {
+  display: grid;
+  gap: 2px;
+  min-width: 180px;
+  flex: 1;
+}
+
+.bit-guided-kicker {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ok);
+  font-weight: 700;
+}
+
+.bit-guided-copy strong {
+  font-size: var(--text-xs);
+}
+
+.bit-guided-copy small {
+  font-size: var(--text-xs);
+  color: var(--fg-muted);
+}
+
+.bit-guided-btn {
+  border-color: color-mix(in oklab, var(--ok) 55%, var(--border)) !important;
+  color: var(--ok) !important;
+  font-family: var(--font-mono) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fx-stage-enter,
+  .analogy-rail-pulse,
+  .analogy-node-ripple,
+  .bit-mini-svg,
+  .arch-edge.is-live,
+  .arch-node-led,
+  .fx-spark {
+    animation: none !important;
+  }
+  .analogy-shuttle {
+    transition: none;
+  }
+}
+
